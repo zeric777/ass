@@ -2,11 +2,15 @@ import { useEffect, useState } from 'react';
 import reactLogo from './assets/react.svg';
 import viteLogo from '/vite.svg';
 import styles from "./App.module.css"
-import { Routes, Route, Link } from "react-router-dom"
+import { Routes, Route, Link, useNavigate } from "react-router-dom"
 import Login from "./Login.jsx"
 import Register from './Register.jsx';
 import Dashboard from './Dashboard.jsx';
 import {Hostlist, Alllist} from './listings';
+import Button from '@mui/material/Button'
+import axios from 'axios'
+
+
 
 function App() {
   const [token, setToken] = useState(null);
@@ -14,6 +18,23 @@ function App() {
     const lsToken = localStorage.getItem('token');
     setToken(lsToken);
   },[]);
+  const navigate = useNavigate();
+  const logout = async()=>{
+        const token = localStorage.getItem('token');
+        try {
+            const response = await axios.post('http://localhost:5005/user/auth/logout',{},
+                { headers: { Authorization: `Bearer ${token}` } }
+            );
+            localStorage.removeItem('token');
+            localStorage.removeItem('email');
+            setToken(null);
+            navigate('/')
+            }
+        catch (error){
+            console.log(error);
+            alert(error.response?.data?.error || 'Something went wrong')
+        } 
+     }
   return (
     <div>
       <nav>
@@ -22,6 +43,7 @@ function App() {
           <>
             <Link to="/">HOME</Link>|
             <Link to="/Dashboard">Dashboard</Link>
+            <Button variant='contained' onClick={logout} >Logout</Button>
           </>
         ) : (
           <>
