@@ -20,6 +20,7 @@ function Login(prop) {
             navigate('/Dashboard')
             }catch (error){
             console.log(error);
+            alert(error.response?.data?.error || 'Something went wrong')
         }
         
      }
