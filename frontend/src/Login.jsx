@@ -1,19 +1,23 @@
 import React, { useState } from 'react';
+import { Link, useNavigate } from "react-router-dom"
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button'
 import axios from 'axios'
 
-function Login() {
+function Login(prop) {
      const [email, setEmail] = React.useState('');
      const [password, setPassword] = React.useState('');
+     const navigate = useNavigate();
      const submit = async()=>{
         console.log("email:",email,"password",password)
         try {
-            const response = await axios.post('http://localhost:5005/user/auth/register',{
+            const response = await axios.post('http://localhost:5005/user/auth/login',{
                     email,
                     password,
                 });
             localStorage.setItem('token',response.data.token);
+            prop.setToken(response.data.token);
+            navigate('/Dashboard')
             }catch (error){
             console.log(error);
         }

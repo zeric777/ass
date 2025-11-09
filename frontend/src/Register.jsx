@@ -1,15 +1,22 @@
 import { useState } from 'react';
+import { Link, useNavigate } from "react-router-dom"
 import React from 'react';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 import axios from 'axios' ;
 
-function Register() {
+function Register(prop) {
     const [email, setEmail] = React.useState('');
     const [password, setPassword] = React.useState('');
     const [Confirmpassword, setConfirmpassword] = React.useState('');
     const [name, setName] = React.useState('');
+    const navigate = useNavigate();
     const submit = async()=>{
+        if (password != Confirmpassword){
+            alert("Password not same!!!")
+        }else if(password === ""){
+            alert("Please enter Password")
+        }
         console.log("email:",email,"password",password)
         try {
             const response = await axios.post('http://localhost:5005/user/auth/register',{
@@ -17,6 +24,8 @@ function Register() {
                     password,
                     name
                 });
+            prop.setToken(response.data.token);
+            navigate('/Dashboard')
             }catch (error){
             console.log(error);
         }

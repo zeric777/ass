@@ -1,24 +1,39 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import reactLogo from './assets/react.svg';
 import viteLogo from '/vite.svg';
 import styles from "./App.module.css"
 import { Routes, Route, Link } from "react-router-dom"
 import Login from "./Login.jsx"
 import Register from './Register.jsx';
+import Dashboard from './Dashboard.jsx';
 
 function App() {
-  
+  const [token, setToken] = useState(null);
+  useEffect(() => {
+    const lsToken = localStorage.getItem('token');
+    setToken(lsToken);
+  },[]);
   return (
     <div>
       <nav>
-        <Link to="/">HOME</Link>|
-        <Link to="/LOGIN">Login</Link>|
-        <Link to="/REGISTER">Register</Link>
+        
+        {token ? (
+          <>
+            <Link to="/Dashboard">Dashboard</Link>
+          </>
+        ) : (
+          <>
+            <Link to="/">HOME</Link>|
+            <Link to="/Login">Login</Link>|
+            <Link to="/Register">Register</Link>
+          </>
+        )}
       </nav>
       <Routes>
         <Route path='/' element={<b>Home</b>} />
-        <Route path='/LOGIN' element={<Login />} />
-        <Route path='/REGISTER' element={<Register />} />
+        <Route path='/Login' element={<Login setToken={setToken}/>} />
+        <Route path='/Register' element={<Register setToken={setToken}/>} />
+        <Route path='/Dashboard' element={<Dashboard token={token} />} />
       </Routes>
         
     </div>
