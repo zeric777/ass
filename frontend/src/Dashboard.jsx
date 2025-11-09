@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from "react-router-dom"
 import Button from '@mui/material/Button'
 import axios from 'axios'
+import {Hostlist, Alllist} from './listings'
 
 function Dashboard(props) {
     const navigate = useNavigate();
@@ -18,18 +19,21 @@ function Dashboard(props) {
                 { headers: { Authorization: `Bearer ${token}` } }
             );
             localStorage.removeItem('token');
+            localStorage.removeItem('email');
             props.setToken(null);
             navigate('/')
             }
         catch (error){
             console.log(error);
-            error.response?.data?.error || 'Something went wrong'
+            alert(error.response?.data?.error || 'Something went wrong')
         }
         
      }
     return(
         <>
-            hello!!!!!
+            hello!!!!!<br />
+            <Button color="secondary" onClick={() => navigate('/Host_listings')}>host list</Button>|
+            <Button color="secondary" onClick={() => navigate('/All_listings')}>all list</Button><br />
             <Button variant='contained' onClick={logout} >Logout</Button>
         </>
     )

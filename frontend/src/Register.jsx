@@ -11,11 +11,14 @@ function Register(prop) {
     const [Confirmpassword, setConfirmpassword] = React.useState('');
     const [name, setName] = React.useState('');
     const navigate = useNavigate();
-    const submit = async()=>{
+    const submit = async(e)=>{
+        e.preventDefault();
         if (password != Confirmpassword){
             alert("Password not same!!!")
+            return;
         }else if(password === ""){
             alert("Please enter Password")
+            return;
         }
         console.log("email:",email,"password",password)
         try {
@@ -24,6 +27,8 @@ function Register(prop) {
                     password,
                     name
                 });
+            localStorage.setItem('token',response.data.token);
+            localStorage.setItem('email', email);
             prop.setToken(response.data.token);
             navigate('/Dashboard')
             }catch (error){
@@ -34,12 +39,14 @@ function Register(prop) {
      }
     return(
         <div>
-            Register!<br />
-            <TextField id="reigister-email" label="Email" variant="outlined" value={email} onChange={(event) => setEmail(event.target.value)}/><br></br>
-            <TextField id="register-password" label="Password" type="password" variant="outlined" value={password} onChange={(event) => setPassword(event.target.value)}/><br></br>
-            <TextField id="register-confirm_password" label="Confirm_Password" type="password" variant="outlined" value={Confirmpassword} onChange={(event) => setConfirmpassword(event.target.value)}/><br></br>
-            <TextField id="reigister-name" label="name" variant="outlined" value={name} onChange={(event) => setName(event.target.value)}/><br></br>
-            <Button variant='contained' onClick={submit}>Register</Button>
+            <form onSubmit={submit}>
+                Register!<br />
+                <TextField id="reigister-email" label="Email" variant="outlined" value={email} onChange={(event) => setEmail(event.target.value)}/><br></br>
+                <TextField id="register-password" label="Password" type="password" variant="outlined" value={password} onChange={(event) => setPassword(event.target.value)}/><br></br>
+                <TextField id="register-confirm_password" label="Confirm_Password" type="password" variant="outlined" value={Confirmpassword} onChange={(event) => setConfirmpassword(event.target.value)}/><br></br>
+                <TextField id="reigister-name" label="name" variant="outlined" value={name} onChange={(event) => setName(event.target.value)}/><br></br>
+                <Button type='submit' variant='contained' >Register</Button>
+            </form>
         </div>
     )
 }

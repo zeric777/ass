@@ -8,14 +8,17 @@ function Login(prop) {
      const [email, setEmail] = React.useState('');
      const [password, setPassword] = React.useState('');
      const navigate = useNavigate();
-     const submit = async()=>{
+     const submit = async(e)=>{
+        e.preventDefault();
         console.log("email:",email,"password",password)
         try {
             const response = await axios.post('http://localhost:5005/user/auth/login',{
                     email,
                     password,
                 });
+            console.log(response)
             localStorage.setItem('token',response.data.token);
+            localStorage.setItem('email', email);
             prop.setToken(response.data.token);
             navigate('/Dashboard')
             }catch (error){
@@ -26,10 +29,12 @@ function Login(prop) {
      }
     return(
         <div>
-            Welcome to Airbrb!<br />
-            <TextField id="login-email" label="Email" variant="outlined" value={email} onChange={(event) => setEmail(event.target.value)} /><br />
-            <TextField id="login-password" label="Password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} variant="outlined" /><br />
-            <Button variant='contained' onClick={submit}>Submit</Button>
+            <form onSubmit={submit}>
+                Welcome to Airbrb!<br />
+                <TextField id="login-email" label="Email" variant="outlined" value={email} onChange={(event) => setEmail(event.target.value)} /><br />
+                <TextField id="login-password" label="Password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} variant="outlined" /><br />
+                <Button variant='contained' type='submit'>Submit</Button>
+            </form>
         </div>
     )
 }

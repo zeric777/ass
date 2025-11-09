@@ -6,6 +6,7 @@ import { Routes, Route, Link } from "react-router-dom"
 import Login from "./Login.jsx"
 import Register from './Register.jsx';
 import Dashboard from './Dashboard.jsx';
+import {Hostlist, Alllist} from './listings';
 
 function App() {
   const [token, setToken] = useState(null);
@@ -35,6 +36,8 @@ function App() {
         <Route path='/Login' element={<Login setToken={setToken}/>} />
         <Route path='/Register' element={<Register setToken={setToken}/>} />
         <Route path='/Dashboard' element={<Dashboard token={token} setToken={setToken} />} />
+        <Route path="/All_listings" element={<Alllist />} />
+        <Route path="/Host_listings" element={<Hostlist />} />  
       </Routes>
         
     </div>
