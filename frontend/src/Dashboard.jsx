@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom"
 import Button from '@mui/material/Button'
 import axios from 'axios'
 import {Hostlist, Alllist} from './listings'
+import guide from './App.module.css'
 
 function Dashboard(props) {
     const navigate = useNavigate();
@@ -13,11 +14,10 @@ function Dashboard(props) {
         }
     }, [props.token, navigate]);
     return(
-        <>
-            <Button color="secondary" onClick={() => navigate('/Host_listings')}>host list</Button>|
-            <Button color="secondary" onClick={() => navigate('/All_listings')}>all list</Button><br />
-            
-        </>
+        <div className={guide.guide}>
+            <button className={guide.button_left} onClick={() => navigate('/Host_listings')}>host list</button>
+            <button className={guide.button_right} onClick={() => navigate('/All_listings')}>all list</button>
+        </div>
     )
 }
 

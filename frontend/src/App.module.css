@@ -79,6 +79,72 @@
   color: #1E6AE1;
   text-decoration: underline;
 }
+/*host list*/
+.choose_list{
+    background-color: #def0ff;
+    height: 40px;
+    flex-direction: row;
+    align-items: center;
+    justify-content:center;
+    display: flex;
+}
+.choose_list button{
+    font-size: 16px;
+    background-color: transparent;
+    border: transparent;
+    color: black;
+}
+.choose_list button:hover{
+    color: #1E6AE1;
+}
+.show_list{
+    background-color: white;
+}
+.show_list h2{
+  margin: 0 0 16px;           
+  font-weight: 800;
+}
+/*dashboard*/
+.guide{
+    height: calc(100vh - 80px);
+    padding: 80px 80px 20px 20px;
+    background-color: #F7FAFF;
+    flex-direction: row;
+    align-items: center;
+    justify-content:center;
+    display: flex;
+    gap: 80px;
+}
+.button_left{
+    width: 35vw;
+    height: 50vh;
+    font-size:40px;
+    font-weight: 900;
+    background-color: #FFFFFF;
+    border: 5px  #BFDBFE;
+    color: #1E6AE1;
+    border-radius: 25px;
+}
+.button_left:hover{
+    background-color: #DBEAFE;
+    border-color: #BFDBFE;
+    color: #04132b;
+}
+.button_right{
+    width: 35vw;
+    height: 50vh;
+    font-size:40px;
+    font-weight: 900;
+    background-color: #F8F5E7;
+    border: 5px  #E9E2C7;
+    color: #7C6F57;
+    border-radius: 25px;
+}
+.button_right:hover{
+    background-color: #F2EBD5;
+    border-color: #E9E2C7;
+    color: #1E40AF;
+}
 /*mobile*/
 @media(max-width:600px){
     /*title*/
