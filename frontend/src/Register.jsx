@@ -4,6 +4,7 @@ import React from 'react';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 import axios from 'axios' ;
+import style_register from './App.module.css'
 
 function Register(prop) {
     const [email, setEmail] = React.useState('');
@@ -38,13 +39,13 @@ function Register(prop) {
         
      }
     return(
-        <div>
-            <form onSubmit={submit}>
-                Register!<br />
-                <TextField id="reigister-email" label="Email" variant="outlined" value={email} onChange={(event) => setEmail(event.target.value)}/><br></br>
-                <TextField id="register-password" label="Password" type="password" variant="outlined" value={password} onChange={(event) => setPassword(event.target.value)}/><br></br>
-                <TextField id="register-confirm_password" label="Confirm_Password" type="password" variant="outlined" value={Confirmpassword} onChange={(event) => setConfirmpassword(event.target.value)}/><br></br>
-                <TextField id="reigister-name" label="name" variant="outlined" value={name} onChange={(event) => setName(event.target.value)}/><br></br>
+        <div className={style_register.register}>
+            <form onSubmit={submit} className={style_register.form_style}>
+                <a className={style_register.word_style}>Register!</a>
+                <TextField id="reigister-email" label="Email" variant="outlined" value={email} onChange={(event) => setEmail(event.target.value)}/>
+                <TextField id="register-password" label="Password" type="password" variant="outlined" value={password} onChange={(event) => setPassword(event.target.value)}/>
+                <TextField id="register-confirm_password" label="Confirm_Password" type="password" variant="outlined" value={Confirmpassword} onChange={(event) => setConfirmpassword(event.target.value)}/>
+                <TextField id="reigister-name" label="name" variant="outlined" value={name} onChange={(event) => setName(event.target.value)}/>
                 <Button type='submit' variant='contained' >Register</Button>
             </form>
         </div>

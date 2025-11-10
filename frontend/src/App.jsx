@@ -60,7 +60,7 @@ function App() {
         </div>
       </nav>
       <Routes>
-        <Route path='/' element={<b>Home</b>} />
+        <Route path='/' element={<b className={style_tit.homepage}>Home</b>} />
         <Route path='/Login' element={<Login setToken={setToken}/>} />
         <Route path='/Register' element={<Register setToken={setToken}/>} />
         <Route path='/Dashboard' element={<Dashboard token={token} setToken={setToken} />} />
