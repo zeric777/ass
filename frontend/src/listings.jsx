@@ -22,7 +22,7 @@ function Hcreate() {
   const [amenities, setAmenities] = useState('');
   const [youtubeUrl, setYoutubeUrl] = useState(''); 
 
-  async function createListing(e) {
+    const createListing= async(e)=> {
     e.preventDefault(); 
     if (title === '' || price === '' || propertyType === '') {
       alert('Please fill in Title, Price, and Property Type');
@@ -36,12 +36,9 @@ function Hcreate() {
       metadata: {
         propertyType: propertyType,
         bathrooms: Number(bathrooms) || 0,
-        bedrooms: [
-          {
-            number: bedrooms,
-            beds: [{ type: bedtype, count: Number(beds) || 0 }],
-          },
-        ],
+        bedrooms: bedrooms||0,
+        beds:beds || 0 ,
+        type:bedtype||'Single',
         amenities: amenities ? amenities.split(',') : [],
         youtubeUrl: youtubeUrl,
       },
