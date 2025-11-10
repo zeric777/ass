@@ -243,6 +243,8 @@ function Hostlist(){
     }
   return (
     <div>
+        <Button color="secondary" onClick={() => navigate('/Host_listings')}>host list</Button>|
+        <Button color="secondary" onClick={() => navigate('/All_listings')}>all list</Button><br />
       <h2>My Hosted Listings</h2>
       <Button variant="outlined" color="primary" onClick={() => navigate('/Host_listings/Create')}>create</Button>
       {hlist.map(item => (
@@ -266,6 +268,7 @@ function Hostlist(){
 }
 
 function Alllist(){
+    const navigate = useNavigate();
     const [alist,setalist] = useState([])
     const myEmail = localStorage.getItem('email') || '';
     useEffect(() => {
@@ -296,6 +299,8 @@ function Alllist(){
   }, []);
   return (
     <div>
+      <Button color="secondary" onClick={() => navigate('/Host_listings')}>host list</Button>|
+      <Button color="secondary" onClick={() => navigate('/All_listings')}>all list</Button><br />
       <h2>All Listings</h2>
       {alist.map(item => (
         <div key={item.id} style={{border:'1px solid #ddd', borderRadius:8, padding:12, marginBottom:12}}>

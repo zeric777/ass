@@ -14,7 +14,6 @@ function Dashboard(props) {
     }, [props.token, navigate]);
     return(
         <>
-            hello!!!!!<br />
             <Button color="secondary" onClick={() => navigate('/Host_listings')}>host list</Button>|
             <Button color="secondary" onClick={() => navigate('/All_listings')}>all list</Button><br />
             
