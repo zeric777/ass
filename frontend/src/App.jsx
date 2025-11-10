@@ -39,20 +39,25 @@ function App() {
   return (
     <div>
       <nav className={style_tit.title}>
-        
-        {token ? (
-          <>
-            <Link to="/">HOME</Link>|
-            <Link to="/Dashboard">Dashboard</Link>
-            <Button variant='contained' onClick={logout} >Logout</Button>
-          </>
-        ) : (
-          <>
-            <Link to="/">HOME</Link>|
-            <Link to="/Login">Login</Link>|
-            <Link to="/Register">Register</Link>
-          </>
-        )}
+        <div className={style_tit.inner_buttonandlink}>
+          <div className={style_tit.link}>
+            {token ? (
+              <>
+                <Link to="/">HOME</Link>|
+                <Link to="/Dashboard">Dashboard</Link>
+              </>
+            ) : (
+              <>
+                <Link to="/">HOME</Link>|
+                <Link to="/Login">Login</Link>|
+                <Link to="/Register">Register</Link>
+              </>
+            )}
+          </div>
+          {token && (
+            <Button variant="contained" onClick={logout} className={style_tit.logoutBtn}>Logout</Button>
+          )}
+        </div>
       </nav>
       <Routes>
         <Route path='/' element={<b>Home</b>} />
