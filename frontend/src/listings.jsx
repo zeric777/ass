@@ -3,6 +3,7 @@ import { Link, useNavigate,useParams } from "react-router-dom"
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button'
 import axios from 'axios'
+import style_list from './App.module.css'
 
 function Hcreate() {
   const navigate = useNavigate();
@@ -243,26 +244,30 @@ function Hostlist(){
     }
   return (
     <div>
-        <Button color="secondary" onClick={() => navigate('/Host_listings')}>host list</Button>|
-        <Button color="secondary" onClick={() => navigate('/All_listings')}>all list</Button><br />
-      <h2>My Hosted Listings</h2>
-      <Button variant="outlined" color="primary" onClick={() => navigate('/Host_listings/Create')}>create</Button>
-      {hlist.map(item => (
-        <div key={item.id} style={{border:'1px solid #ddd', borderRadius:8, padding:12, marginBottom:12}}>
-          <h3 style={{margin:'4px 0'}}>{item.title}</h3>
-          <div><b>Property type:</b> {item.metadata.propertyType}</div>
-          <div><b>Beds number/Beds Type:</b> {item.metadata.beds} / {item.metadata.type}</div>
-          <div><b>Bathrooms number:</b> {item.metadata.bathrooms}</div>
-          <div><b>Price(per night):</b> ${item.price}</div>
-          {/* <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div> */}
-          <div><b>Total reviews:</b> {item.reviews.length}</div>
-          {item.thumbnail && (
-            <img src={item.thumbnail} alt={item.title} style={{width:200,height:150, marginTop:8, borderRadius:6}} />
-          )}
-          <Button variant="outlined" color="primary" onClick={() => navigate(`/Host_listings/${item.id}/edit`)} >Edit</Button>
-          <Button variant="outlined" color="primary" onClick={() => Delete(item.id)} >Delete</Button>
-        </div>
-      ))}
+      <div className={style_list.choose_list}>
+        <button  onClick={() => navigate('/Host_listings')}>host list</button>|
+        <button  onClick={() => navigate('/All_listings')}>all list</button>
+      </div>
+      <div className={style_list.show_list}>
+        <h2>My Hosted Listings</h2>
+        <Button variant="outlined" color="primary" onClick={() => navigate('/Host_listings/Create')}>create</Button>
+        {hlist.map(item => (
+          <div key={item.id} style={{border:'1px solid #ddd', borderRadius:8, padding:12, marginBottom:12}}>
+            <h3 style={{margin:'4px 0'}}>{item.title}</h3>
+            <div><b>Property type:</b> {item.metadata.propertyType}</div>
+            <div><b>Beds number/Beds Type:</b> {item.metadata.beds} / {item.metadata.type}</div>
+            <div><b>Bathrooms number:</b> {item.metadata.bathrooms}</div>
+            <div><b>Price(per night):</b> ${item.price}</div>
+            {/* <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div> */}
+            <div><b>Total reviews:</b> {item.reviews.length}</div>
+            {item.thumbnail && (
+              <img src={item.thumbnail} alt={item.title} style={{width:200,height:150, marginTop:8, borderRadius:6}} />
+            )}
+            <Button variant="outlined" color="primary" onClick={() => navigate(`/Host_listings/${item.id}/edit`)} >Edit</Button>
+            <Button variant="outlined" color="primary" onClick={() => Delete(item.id)} >Delete</Button>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -298,23 +303,27 @@ function Alllist(){
   }, []);
   return (
     <div>
-      <Button color="secondary" onClick={() => navigate('/Host_listings')}>host list</Button>|
-      <Button color="secondary" onClick={() => navigate('/All_listings')}>all list</Button><br />
-      <h2>All Listings</h2>
-      {alist.map(item => (
-        <div key={item.id} style={{border:'1px solid #ddd', borderRadius:8, padding:12, marginBottom:12}}>
-          <h3 style={{margin:'4px 0'}}>{item.title}</h3>
-          <div><b>Property type:</b> {item.metadata.propertyType}</div>
-          <div><b>Beds number/Beds Type:</b> {item.metadata.beds} / {item.metadata.type}</div>
-          <div><b>Bathrooms number:</b> {item.metadata.bathrooms}</div>
-          <div><b>Price(per night):</b> ${item.price}</div>
-          {/* <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div> */}
-          <div><b>Total reviews:</b> {item.reviews.length}</div>
-          {item.thumbnail && (
-            <img src={item.thumbnail} alt={item.title} style={{width:200,height:150, marginTop:8, borderRadius:6}} />
-          )}
-        </div>
-      ))}
+      <div className={style_list.choose_list}>
+        <button  onClick={() => navigate('/Host_listings')}>host list</button>|
+        <button  onClick={() => navigate('/All_listings')}>all list</button>
+      </div>
+      <div className={style_list.show_list}>
+        <h2>All Listings</h2>
+        {alist.map(item => (
+          <div key={item.id} style={{border:'1px solid #ddd', borderRadius:8, padding:12, marginBottom:12}}>
+            <h3 style={{margin:'4px 0'}}>{item.title}</h3>
+            <div><b>Property type:</b> {item.metadata.propertyType}</div>
+            <div><b>Beds number/Beds Type:</b> {item.metadata.beds} / {item.metadata.type}</div>
+            <div><b>Bathrooms number:</b> {item.metadata.bathrooms}</div>
+            <div><b>Price(per night):</b> ${item.price}</div>
+            {/* <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div> */}
+            <div><b>Total reviews:</b> {item.reviews.length}</div>
+            {item.thumbnail && (
+              <img src={item.thumbnail} alt={item.title} style={{width:200,height:150, marginTop:8, borderRadius:6}} />
+            )}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
