@@ -31,9 +31,9 @@ function Login(prop) {
     return(
         <div className={style.login}>
             <form onSubmit={submit} className={style.form_style}>
-                <a className={style.word_style}>Welcome to Airbrb!</a><br />
-                <TextField id="login-email" className={style.login_emailandpassword} label="Email" variant="outlined" value={email} onChange={(event) => setEmail(event.target.value)} /><br />
-                <TextField id="login-password" className={style.login_emailandpassword} label="Password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} variant="outlined" /><br />
+                <a className={style.word_style}>Welcome to Airbrb!</a>
+                <TextField id="login-email" className={style.login_emailandpassword} label="Email" variant="outlined" value={email} onChange={(event) => setEmail(event.target.value)} />
+                <TextField id="login-password" className={style.login_emailandpassword} label="Password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} variant="outlined" />
                 <Button variant='contained' type='submit'>Submit</Button>
             </form>
         </div>
