@@ -274,6 +274,7 @@ function Hostlist(){
 
 function Alllist(){
     const [alist,setalist] = useState([])
+    const navigate = useNavigate();
     const myEmail = localStorage.getItem('email') || '';
     useEffect(() => {
     (async () => {
