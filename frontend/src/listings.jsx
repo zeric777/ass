@@ -1,5 +1,5 @@
 import React, { useState,useEffect } from 'react';
-import { Link, useNavigate } from "react-router-dom"
+import { Link, useNavigate,useParams } from "react-router-dom"
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button'
 import axios from 'axios'
@@ -87,7 +87,105 @@ function Hcreate() {
   );
 }
 
+function Hedit(){
+    const { id } = useParams();
+    const navigate = useNavigate();
+    const token = localStorage.getItem('token');
+    const [title, setTitle] = useState('');
+    const [street, setStreet] = useState('');
+    const [city, setCity] = useState('');
+    const [country, setCountry] = useState('');
+    const [price, setPrice] = useState('');
+    const [thumbnail, setThumbnail] = useState('');
+    const [propertyType, setPropertyType] = useState('');
+    const [bathrooms, setBathrooms] = useState('');
+    const [bedrooms, setBedrooms] = useState('');
+    const [bedtype, setBedtype] = useState('');
+    const [beds, setBeds] = useState('');
+    const [amenities, setAmenities] = useState('');
+    const [youtubeUrl, setYoutubeUrl] = useState(''); 
+    useEffect(() => {
+        (async () => {
+        try {
+            const res = await axios.get(`http://localhost:5005/listings/${id}`);
+            const all = res.data?.listing || {};
 
+            setTitle(all.title || '');
+            setStreet(all.address?.street || '');
+            setCity(all.address?.city || '');
+            setCountry(all.address?.country || '');
+            setPrice(all.price ?? '');                   
+            setThumbnail(all.thumbnail || '');
+
+            const meta = all.metadata || {};
+            setPropertyType(meta.propertyType || '');
+            setBathrooms(meta.bathrooms ?? '');
+            setBedrooms(meta.bedrooms ?? '');
+            setBeds(meta.beds ?? '');
+            setBedtype(meta.type ?? '');               
+            setAmenities(Array.isArray(meta.amenities) ? meta.amenities.join(',') : '');
+            setYoutubeUrl(meta.youtubeUrl || '');
+        } catch (err) {
+            console.log(err);
+            alert(err.response?.data?.error || 'Loading information failed');
+        } 
+        })();
+    }, [id]);
+    const collect = async(e)=>{
+        e.preventDefault(); 
+        try {
+            const body = {
+                title: title,
+                address: {street: street,city: city,country: country,},
+                price: Number(price),
+                thumbnail: thumbnail ? thumbnail : 'https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg',
+                metadata: {
+                    propertyType: propertyType,
+                    bathrooms: Number(bathrooms) || 0,
+                    bedrooms: bedrooms||0,
+                    beds:beds || 0 ,
+                    type:bedtype||'Single',
+                    amenities: amenities ? amenities.split(',') : [],
+                    youtubeUrl: youtubeUrl,
+                },
+            };
+            console.log("body",body)
+            const response = await axios.put(`http://localhost:5005/listings/${id}`, body, {
+                headers: { Authorization: `Bearer ${token}` },
+                });
+            const mess = response.data
+            console.log("body change",body)
+            alert('Listing changed successfully!');
+            navigate('/Host_listings'); 
+            } catch (error) {
+                console.log(error);
+                alert(error.response?.data?.error || 'Edit failed');
+        }
+
+
+    }
+    return(
+        <form onSubmit={collect}>
+            <div>Title: <input value={title} onChange={(e) => setTitle(e.target.value)} /></div>
+            <div>Street: <input value={street} onChange={(e) => setStreet(e.target.value)} /></div>
+            <div>City: <input value={city} onChange={(e) => setCity(e.target.value)} /></div>
+            <div>Country: <input value={country} onChange={(e) => setCountry(e.target.value)} /></div>
+            <div>Price per night: <input type="number" value={price} onChange={(e) => setPrice(e.target.value)} /></div>
+            <div>Thumbnail: <input value={thumbnail} onChange={(e) => setThumbnail(e.target.value)} /></div>
+            <div>Property Type: <input value={propertyType} onChange={(e) => setPropertyType(e.target.value)} /></div>
+            <div>Bathrooms: <input type="number" value={bathrooms} onChange={(e) => setBathrooms(e.target.value)} /></div>
+            <div>Number of bedrooms: <input type="number" value={bedrooms} onChange={(e) => setBedrooms(e.target.value)} /></div>
+            <div>Number of beds: <input type="number" value={beds} onChange={(e) => setBeds(e.target.value)} />
+                type:<input value={bedtype} onChange={(e) => setBedtype(e.target.value)} />
+            </div>
+            <div>Amenities (comma separated): <input value={amenities} onChange={(e) => setAmenities(e.target.value)} /></div>
+            <div>YouTube embed URL (optional): <input value={youtubeUrl} onChange={(e) => setYoutubeUrl(e.target.value)} /></div>
+
+            <button type="submit">Change</button>
+            <button type="button" onClick={() => navigate('/Host_listings')}>Cancel</button>
+        </form>
+    )
+}
 
 function Hostlist(){
     const [hlist,sethlist] = useState([])
@@ -99,7 +197,7 @@ function Hostlist(){
         (async () => {
         try {
                 const response = await axios.get('http://localhost:5005/listings',{});
-                console.log("myemail",myEmail)
+                // console.log("myemail",myEmail)
                 // console.log(response.data.listings)
                 const host = (response.data.listings || []).filter(
                     (item) => item.owner === myEmail)
@@ -115,7 +213,7 @@ function Hostlist(){
                 })
                 );
                 sethlist(details);
-                console.log("details",details)
+                // console.log("details",details)
 
 
 
@@ -157,7 +255,7 @@ function Hostlist(){
           {item.thumbnail && (
             <img src={item.thumbnail} alt={item.title} style={{width:200,height:150, marginTop:8, borderRadius:6}} />
           )}
-          <Button variant="outlined" color="primary" >Edit</Button>
+          <Button variant="outlined" color="primary" onClick={() => navigate(`/Host_listings/${item.id}/edit`)} >Edit</Button>
           <Button variant="outlined" color="primary" onClick={() => Delete(item.id)} >Delete</Button>
         </div>
       ))}
@@ -215,4 +313,4 @@ function Alllist(){
   );
 }
 
-export  {Hostlist,Alllist,Hcreate}
+export  {Hostlist,Alllist,Hcreate,Hedit}
