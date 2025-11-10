@@ -29,6 +29,20 @@
     color: #334155;
     padding: 5px 1px;
 }
+/*register*/
+.register{
+    background-color: #def0ff;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    min-height: calc(100vh - 80px);
+}
+.register_fullin{
+    background-color: white;
+    color: black;
+    padding: 8px 14px;
+    border-radius: 8px;
+}
 /*dashboard and login and register title*/
 .title{
     position: sticky; 
