@@ -9,6 +9,7 @@ import Dashboard from './Dashboard.jsx';
 import {Hostlist, Alllist, Hcreate} from './listings.jsx';
 import Button from '@mui/material/Button'
 import axios from 'axios'
+import style_tit from './App.module.css'
 
 
 
@@ -37,7 +38,7 @@ function App() {
      }
   return (
     <div>
-      <nav>
+      <nav className={style_tit.title}>
         
         {token ? (
           <>

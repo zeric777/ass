@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom"
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button'
 import axios from 'axios'
+import style from './App.module.css'
 
 function Login(prop) {
      const [email, setEmail] = React.useState('');
@@ -28,11 +29,11 @@ function Login(prop) {
         
      }
     return(
-        <div>
-            <form onSubmit={submit}>
-                Welcome to Airbrb!<br />
-                <TextField id="login-email" label="Email" variant="outlined" value={email} onChange={(event) => setEmail(event.target.value)} /><br />
-                <TextField id="login-password" label="Password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} variant="outlined" /><br />
+        <div className={style.login}>
+            <form onSubmit={submit} className={style.form_style}>
+                <a className={style.word_style}>Welcome to Airbrb!</a><br />
+                <TextField id="login-email" className={style.login_emailandpassword} label="Email" variant="outlined" value={email} onChange={(event) => setEmail(event.target.value)} /><br />
+                <TextField id="login-password" className={style.login_emailandpassword} label="Password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} variant="outlined" /><br />
                 <Button variant='contained' type='submit'>Submit</Button>
             </form>
         </div>
