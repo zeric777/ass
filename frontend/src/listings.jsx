@@ -167,6 +167,7 @@ function Hedit(){
     }
     return(
         <form onSubmit={collect}>
+            <h2>Change Listing information</h2>
             <div>Title: <input value={title} onChange={(e) => setTitle(e.target.value)} /></div>
             <div>Street: <input value={street} onChange={(e) => setStreet(e.target.value)} /></div>
             <div>City: <input value={city} onChange={(e) => setCity(e.target.value)} /></div>
