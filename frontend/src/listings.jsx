@@ -89,25 +89,40 @@ function Hcreate() {
 
 function Hostlist(){
     const [hlist,sethlist] = useState([])
+    const [hid,sethid] = useState([])
     const navigate = useNavigate();
     const myEmail = localStorage.getItem('email') || '';
     useEffect(() => {
-    (async () => {
-      try {
-            const response = await axios.get('http://localhost:5005/listings',{});
-            console.log("myemail",myEmail)
-            console.log(response.data.listings)
-            const host = (response.data.listings || []).filter(
-                 (item) => item.owner === myEmail)
-            console.log("host",host)
-            sethlist(host)
+        (async () => {
+        try {
+                const response = await axios.get('http://localhost:5005/listings',{});
+                console.log("myemail",myEmail)
+                // console.log(response.data.listings)
+                const host = (response.data.listings || []).filter(
+                    (item) => item.owner === myEmail)
+                const id = host.map(item => item.id);
+                // console.log("id",id);
+                
+                const details = await Promise.all(
+                id.map(async (listingId) => {
+                    const d = await axios.get(`http://localhost:5005/listings/${listingId}`);
+                    const full = d.data?.listing || d.data || {};
+                    full.id = listingId;
+                    return full;
+                })
+                );
+                sethlist(details);
+                console.log("details",details)
+
+
+
+                }
+            catch (error){
+                console.log(error);
+                alert(error.response?.data?.error || 'Something went wrong')
             }
-        catch (error){
-            console.log(error);
-            alert(error.response?.data?.error || 'Something went wrong')
-        }
-    })();
-  }, []);
+        })();
+    }, []);
   return (
     <div>
       <h2>My Hosted Listings</h2>
@@ -115,11 +130,14 @@ function Hostlist(){
       {hlist.map(item => (
         <div key={item.id} style={{border:'1px solid #ddd', borderRadius:8, padding:12, marginBottom:12}}>
           <h3 style={{margin:'4px 0'}}>{item.title}</h3>
-          <div><b>Owner:</b> {item.owner}</div>
-          <div><b>Price:</b> ${item.price}</div>
-          <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div>
+          <div><b>Property type:</b> {item.metadata.propertyType}</div>
+          <div><b>Beds number/Beds Type:</b> {item.metadata.beds} / {item.metadata.type}</div>
+          <div><b>Bathrooms number:</b> {item.metadata.bathrooms}</div>
+          <div><b>Price(per night):</b> ${item.price}</div>
+          {/* <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div> */}
+          <div><b>Total reviews:</b> {item.reviews.length}</div>
           {item.thumbnail && (
-            <img src={item.thumbnail} alt={item.title} style={{width:200, marginTop:8, borderRadius:6}} />
+            <img src={item.thumbnail} alt={item.title} style={{width:200,height:150, marginTop:8, borderRadius:6}} />
           )}
         </div>
       ))}
@@ -134,10 +152,21 @@ function Alllist(){
     (async () => {
       try {
             const response = await axios.get('http://localhost:5005/listings',{});
-            const all = (response.data.listings || []).filter(
-                 (item) => item.owner === myEmail)
-            console.log(response.data.listings)
-            setalist(all)
+            const all = response.data.listings
+
+            const id = all.map(item => item.id);
+                // console.log("id",id);
+            
+            const details = await Promise.all(
+            id.map(async (listingId) => {
+                const d = await axios.get(`http://localhost:5005/listings/${listingId}`);
+                const full = d.data?.listing || d.data || {};
+                full.id = listingId;
+                return full;
+            })
+            );
+            setalist(details);
+            console.log("details",details)
             }
         catch (error){
             console.log(error);
@@ -151,11 +180,14 @@ function Alllist(){
       {alist.map(item => (
         <div key={item.id} style={{border:'1px solid #ddd', borderRadius:8, padding:12, marginBottom:12}}>
           <h3 style={{margin:'4px 0'}}>{item.title}</h3>
-          <div><b>Owner:</b> {item.owner}</div>
-          <div><b>Price:</b> ${item.price}</div>
-          <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div>
+          <div><b>Property type:</b> {item.metadata.propertyType}</div>
+          <div><b>Beds number/Beds Type:</b> {item.metadata.beds} / {item.metadata.type}</div>
+          <div><b>Bathrooms number:</b> {item.metadata.bathrooms}</div>
+          <div><b>Price(per night):</b> ${item.price}</div>
+          {/* <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div> */}
+          <div><b>Total reviews:</b> {item.reviews.length}</div>
           {item.thumbnail && (
-            <img src={item.thumbnail} alt={item.title} style={{width:200, marginTop:8, borderRadius:6}} />
+            <img src={item.thumbnail} alt={item.title} style={{width:200,height:150, marginTop:8, borderRadius:6}} />
           )}
         </div>
       ))}
