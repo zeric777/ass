@@ -6,7 +6,7 @@ import { Routes, Route, Link, useNavigate } from "react-router-dom"
 import Login from "./Login.jsx"
 import Register from './Register.jsx';
 import Dashboard from './Dashboard.jsx';
-import {Hostlist, Alllist} from './listings';
+import {Hostlist, Alllist, Hcreate} from './listings.jsx';
 import Button from '@mui/material/Button'
 import axios from 'axios'
 
@@ -59,7 +59,8 @@ function App() {
         <Route path='/Register' element={<Register setToken={setToken}/>} />
         <Route path='/Dashboard' element={<Dashboard token={token} setToken={setToken} />} />
         <Route path="/All_listings" element={<Alllist />} />
-        <Route path="/Host_listings" element={<Hostlist />} />  
+        <Route path="/Host_listings" element={<Hostlist />} />
+        <Route path="/Host_listings/Create" element={<Hcreate />} />    
       </Routes>
         
     </div>

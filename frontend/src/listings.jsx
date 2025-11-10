@@ -4,9 +4,90 @@ import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button'
 import axios from 'axios'
 
+function Hcreate() {
+  const navigate = useNavigate();
+  const token = localStorage.getItem('token');
+
+  const [title, setTitle] = useState('');
+  const [street, setStreet] = useState('');
+  const [city, setCity] = useState('');
+  const [country, setCountry] = useState('');
+  const [price, setPrice] = useState('');
+  const [thumbnail, setThumbnail] = useState('');
+  const [propertyType, setPropertyType] = useState('');
+  const [bathrooms, setBathrooms] = useState('');
+  const [beds, setBeds] = useState('');
+  const [amenities, setAmenities] = useState('');
+  const [youtubeUrl, setYoutubeUrl] = useState(''); 
+
+  async function createListing(e) {
+    e.preventDefault(); 
+    if (title === '' || price === '' || propertyType === '') {
+      alert('Please fill in Title, Price, and Property Type');
+      return;
+    }
+    const body = {
+      title: title,
+      address: {street: street,city: city,country: country,},
+      price: Number(price),
+      thumbnail: thumbnail ? thumbnail : 'https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg',
+      metadata: {
+        propertyType: propertyType,
+        bathrooms: Number(bathrooms) || 0,
+        bedrooms: [
+          {
+            name: 'Bedroom 1',
+            beds: [{ type: 'bed', count: Number(beds) || 0 }],
+          },
+        ],
+        amenities: amenities ? amenities.split(',') : [],
+        youtubeUrl: youtubeUrl,
+      },
+    };
+
+    try {
+      const response = await axios.post(
+        'http://localhost:5005/listings/new',
+        body,
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
+      console.log('listing id = ', response.data.listingId);
+      alert('Listing created successfully!');
+      navigate('/Host_listings'); 
+    } catch (error) {
+      console.log(error);
+      alert(error.response?.data?.error || 'Create failed');
+    }
+  }
+
+  return (
+    <div>
+      <h2>Create New Listing</h2>
+      <form onSubmit={createListing}>
+        <div>Title: <input value={title} onChange={(e) => setTitle(e.target.value)} /></div>
+        <div>Street: <input value={street} onChange={(e) => setStreet(e.target.value)} /></div>
+        <div>City: <input value={city} onChange={(e) => setCity(e.target.value)} /></div>
+        <div>Country: <input value={country} onChange={(e) => setCountry(e.target.value)} /></div>
+        <div>Price per night: <input type="number" value={price} onChange={(e) => setPrice(e.target.value)} /></div>
+        <div>Thumbnail: <input value={thumbnail} onChange={(e) => setThumbnail(e.target.value)} /></div>
+        <div>Property Type: <input value={propertyType} onChange={(e) => setPropertyType(e.target.value)} /></div>
+        <div>Bathrooms: <input type="number" value={bathrooms} onChange={(e) => setBathrooms(e.target.value)} /></div>
+        <div>Number of beds: <input type="number" value={beds} onChange={(e) => setBeds(e.target.value)} /></div>
+        <div>Amenities (comma separated): <input value={amenities} onChange={(e) => setAmenities(e.target.value)} /></div>
+        <div>YouTube embed URL (optional): <input value={youtubeUrl} onChange={(e) => setYoutubeUrl(e.target.value)} /></div>
+
+        <button type="submit">Create</button>
+        <button type="button" onClick={() => navigate('/Host_listings')}>Cancel</button>
+      </form>
+    </div>
+  );
+}
 
 function Hostlist(){
     const [hlist,sethlist] = useState([])
+    const navigate = useNavigate();
     const myEmail = localStorage.getItem('email') || '';
     useEffect(() => {
     (async () => {
@@ -28,11 +109,13 @@ function Hostlist(){
   return (
     <div>
       <h2>My Hosted Listings</h2>
+      <Button variant="outlined" color="primary" onClick={() => navigate('/Host_listings/Create')}>create</Button>
       {hlist.map(item => (
         <div key={item.id} style={{border:'1px solid #ddd', borderRadius:8, padding:12, marginBottom:12}}>
           <h3 style={{margin:'4px 0'}}>{item.title}</h3>
           <div><b>Owner:</b> {item.owner}</div>
           <div><b>Price:</b> ${item.price}</div>
+          <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div>
           {item.thumbnail && (
             <img src={item.thumbnail} alt={item.title} style={{width:200, marginTop:8, borderRadius:6}} />
           )}
@@ -68,6 +151,7 @@ function Alllist(){
           <h3 style={{margin:'4px 0'}}>{item.title}</h3>
           <div><b>Owner:</b> {item.owner}</div>
           <div><b>Price:</b> ${item.price}</div>
+          <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div>
           {item.thumbnail && (
             <img src={item.thumbnail} alt={item.title} style={{width:200, marginTop:8, borderRadius:6}} />
           )}
@@ -77,4 +161,4 @@ function Alllist(){
   );
 }
 
-export  {Hostlist,Alllist}
+export  {Hostlist,Alllist,Hcreate}
