@@ -21,8 +21,8 @@ function Hcreate() {
   const [beds, setBeds] = useState('');
   const [amenities, setAmenities] = useState('');
   const [youtubeUrl, setYoutubeUrl] = useState(''); 
-
-    const createListing= async(e)=> {
+  
+  const createListing= async(e)=> {
     e.preventDefault(); 
     if (title === '' || price === '' || propertyType === '') {
       alert('Please fill in Title, Price, and Property Type');
@@ -87,10 +87,13 @@ function Hcreate() {
   );
 }
 
+
+
 function Hostlist(){
     const [hlist,sethlist] = useState([])
     const [hid,sethid] = useState([])
     const navigate = useNavigate();
+    const [refresh,setrefresh] = useState('')
     const myEmail = localStorage.getItem('email') || '';
     useEffect(() => {
         (async () => {
@@ -122,7 +125,22 @@ function Hostlist(){
                 alert(error.response?.data?.error || 'Something went wrong')
             }
         })();
-    }, []);
+    }, [refresh]);
+    async function Delete(id){
+        const token = localStorage.getItem('token');
+        try{ 
+            const response = await axios.delete(`http://localhost:5005/listings/${id}`,
+                {
+                    headers: { Authorization: `Bearer ${token}` },
+                }
+            );
+            alert('delete success')
+            setrefresh('true')
+        }catch (error){
+            console.log(error);
+            alert(error.response?.data?.error || 'Something went wrong')
+        }
+    }
   return (
     <div>
       <h2>My Hosted Listings</h2>
@@ -139,6 +157,8 @@ function Hostlist(){
           {item.thumbnail && (
             <img src={item.thumbnail} alt={item.title} style={{width:200,height:150, marginTop:8, borderRadius:6}} />
           )}
+          <Button variant="outlined" color="primary" >Edit</Button>
+          <Button variant="outlined" color="primary" onClick={() => Delete(item.id)} >Delete</Button>
         </div>
       ))}
     </div>
