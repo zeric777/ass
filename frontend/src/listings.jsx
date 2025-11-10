@@ -16,6 +16,8 @@ function Hcreate() {
   const [thumbnail, setThumbnail] = useState('');
   const [propertyType, setPropertyType] = useState('');
   const [bathrooms, setBathrooms] = useState('');
+  const [bedrooms, setBedrooms] = useState('');
+  const [bedtype, setBedtype] = useState('');
   const [beds, setBeds] = useState('');
   const [amenities, setAmenities] = useState('');
   const [youtubeUrl, setYoutubeUrl] = useState(''); 
@@ -36,8 +38,8 @@ function Hcreate() {
         bathrooms: Number(bathrooms) || 0,
         bedrooms: [
           {
-            name: 'Bedroom 1',
-            beds: [{ type: 'bed', count: Number(beds) || 0 }],
+            number: bedrooms,
+            beds: [{ type: bedtype, count: Number(beds) || 0 }],
           },
         ],
         amenities: amenities ? amenities.split(',') : [],
@@ -74,7 +76,10 @@ function Hcreate() {
         <div>Thumbnail: <input value={thumbnail} onChange={(e) => setThumbnail(e.target.value)} /></div>
         <div>Property Type: <input value={propertyType} onChange={(e) => setPropertyType(e.target.value)} /></div>
         <div>Bathrooms: <input type="number" value={bathrooms} onChange={(e) => setBathrooms(e.target.value)} /></div>
-        <div>Number of beds: <input type="number" value={beds} onChange={(e) => setBeds(e.target.value)} /></div>
+        <div>Number of bedrooms: <input type="number" value={bedrooms} onChange={(e) => setBedrooms(e.target.value)} /></div>
+        <div>Number of beds: <input type="number" value={beds} onChange={(e) => setBeds(e.target.value)} />
+            type:<input value={bedtype} onChange={(e) => setBedtype(e.target.value)} />
+        </div>
         <div>Amenities (comma separated): <input value={amenities} onChange={(e) => setAmenities(e.target.value)} /></div>
         <div>YouTube embed URL (optional): <input value={youtubeUrl} onChange={(e) => setYoutubeUrl(e.target.value)} /></div>
 
