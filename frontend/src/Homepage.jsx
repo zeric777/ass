@@ -102,13 +102,18 @@ function Homelist(){
     })();
   }, [search]);
   return (
-    <div>
-      <div>
-        <input placeholder="search city location/Title" onChange={(e) => setlocate(e.target.value)}/>
-        <input placeholder="Number of bedrooms" type="number" onChange={(e) => setbedroom(e.target.value)}/>
-        Start:<input type="date" onChange={(e) => setstart(e.target.value)} />End:<input type="date" onChange={(e) => setend(e.target.value)} />
-        <div style={{ marginTop: 6 }}>
-            <div style={{ marginBottom: 4 }}>
+    <div className={style_list.homepage_total}>
+      <div className={style_list.filter_total}>
+        <div className={style_list.filter}>
+            <input placeholder="search city location/Title" onChange={(e) => setlocate(e.target.value)}/>
+            <input placeholder="Number of bedrooms" type="number" onChange={(e) => setbedroom(e.target.value)}/>
+            Start:<input type="date" onChange={(e) => setstart(e.target.value)} />End:<input type="date" onChange={(e) => setend(e.target.value)} />
+            <IconButton className={style_list.searchbutton} type="button" aria-label="search" onClick={() => setsearch(k => k + 1)} >
+                <SearchIcon />
+            </IconButton>
+        </div>
+        <div className={style_list.sliderWrap} style={{ marginTop: 6 }}>
+            <div className={style_list.sliderHeader} style={{ marginBottom: 4 }}>
                 Price range: ${priceRange[0]} — ${priceRange[1]}
             </div>
             <Slider
@@ -121,22 +126,20 @@ function Homelist(){
                 disableSwap
             />
         </div>
-        <IconButton type="button" sx={{ p: '10px' }} aria-label="search" onClick={() => setsearch(k => k + 1)} >
-            <SearchIcon />
-        </IconButton>
       </div>
-      <div className={style_list.show_list}>
-        <h2>All Listings</h2>
+      <div className={style_list.sectionDivider} role="separator" aria-hidden="true" />
+      <h2>All The Results</h2>
+      <div className={style_list.homepage}>
         {alist.map(item => (
-          <div key={item.id} style={{border:'1px solid #ddd', borderRadius:8, padding:12, marginBottom:12}}>
+          <div key={item.id} className={style_list.each_item}>
             <h3 style={{margin:'4px 0'}}>{item.title}</h3>
             <div>{item.Title}</div>
             <div><b>Price:</b> ${item.price}(per night)</div>
             <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div>
-            <div>Total reviews: {item.reviews.length}</div>
             {item.thumbnail && (
               <img src={item.thumbnail} alt={item.title} style={{width:200,height:150, marginTop:8, borderRadius:6}} />
             )}
+            <div>Total reviews: {item.reviews.length}</div>
           </div>
         ))}
       </div>
