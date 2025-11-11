@@ -19,6 +19,7 @@ function Homelist(){
     const [end,setend] = useState('')
     const [priceRange, setPriceRange] = useState([300, 500]);
     const [search,setsearch] = useState(0)
+    const[find,setfind] = useState(false)
     useEffect(() => {
     (async () => {
       try {
@@ -82,6 +83,9 @@ function Homelist(){
                             passdate = false;
                         }
                     }
+                    if(password || passbed|| passdate||passprice){
+                        setfind(true)
+                    }
 
                     
 
@@ -133,19 +137,24 @@ function Homelist(){
       <div className={style_list.sectionDivider} role="separator" aria-hidden="true" />
       <h2>All The Results</h2>
       <div className={style_list.homepage}>
-        {alist.map(item => (
-          <div key={item.id} className={style_list.each_item}>
-            <h3 style={{margin:'4px 0'}}>{item.title}</h3>
-            <div>{item.Title}</div>
-            <div><b>Price:</b> ${item.price}(per night)</div>
-            <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div>
-            {item.thumbnail && (
-              <img src={item.thumbnail} alt={item.title} style={{width:200,height:150, marginTop:8, borderRadius:6}} />
-            )}
-            <div>Total reviews: {item.reviews.length}</div>
-          </div>
-        ))}
-      </div>
+        {alist.length > 0 ? (
+            alist.map(item => (
+            <div key={item.id} className={style_list.each_item}>
+                <h3 style={{margin:'4px 0'}}>{item.title}</h3>
+                <div>{item.Title}</div>
+                <div><b>Price:</b> ${item.price}(per night)</div>
+                <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div>
+                {item.thumbnail && (
+                <img src={item.thumbnail} alt={item.title} style={{width:200,height:150, marginTop:8, borderRadius:6}} />
+                )}
+                <div>Total reviews: {item.reviews.length}</div>
+            </div>
+            ))
+        ) : (
+            <h3>No listings are available!</h3>
+        )}
+        </div>
+
     </div>
   );
 }
