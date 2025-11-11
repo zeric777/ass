@@ -107,7 +107,10 @@ function Homelist(){
         <div className={style_list.filter}>
             <input placeholder="search city location/Title" onChange={(e) => setlocate(e.target.value)}/>
             <input placeholder="Number of bedrooms" type="number" onChange={(e) => setbedroom(e.target.value)}/>
-            Start:<input type="date" onChange={(e) => setstart(e.target.value)} />End:<input type="date" onChange={(e) => setend(e.target.value)} />
+            <h4>Start:</h4>
+            <input type="date" onChange={(e) => setstart(e.target.value)} />
+            <h4>End:</h4>
+            <input type="date" onChange={(e) => setend(e.target.value)} />
             <IconButton className={style_list.searchbutton} type="button" aria-label="search" onClick={() => setsearch(k => k + 1)} >
                 <SearchIcon />
             </IconButton>

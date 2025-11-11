@@ -230,7 +230,7 @@
     border-radius: 1px;
 }
 .homepage{
-    max-width: 1200px;
+    max-width: 1500px;
     background-color: #f8faff;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 300px));
@@ -249,6 +249,7 @@
 .each_item:hover{
     transform: translateY(-5px) scale(1.03);
 }
+
 /*mobile*/
 @media(max-width:600px){
     /*title*/
@@ -297,5 +298,40 @@
     }
     .each_item:hover{
         transform: none;
+    }
+    .filter_total{
+        max-width: 100%;
+        width: 100%;
+        margin: 8px 0 6px;          
+        padding: 0 12px;          
+        box-sizing: border-box;
+    }
+    .filter{
+        border-radius: 16px;      
+        padding: 10px;            
+        gap: 8px 10px;         
+    }
+    .filter > *{
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+    .filter input{
+        font-size: 16px;            
+        padding: 10px 12px;
+        border: 1px solid #e5e7eb;  
+        border-radius: 10px;
+        background: #f9fafb;       
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+    .filter h4{
+        text-align: center;
+        margin: 0;
+    }
+    .searchbutton{
+        width: 100%;
+        height: 44px;
+        border-radius: 12px;
     }
 }
