@@ -3,13 +3,15 @@ import reactLogo from './assets/react.svg';
 import viteLogo from '/vite.svg';
 import styles from "./App.module.css"
 import { Routes, Route, Link, useNavigate } from "react-router-dom"
+import Button from '@mui/material/Button'
+import axios from 'axios'
+import style_tit from './App.module.css'
 import Login from "./Login.jsx"
 import Register from './Register.jsx';
 import Dashboard from './Dashboard.jsx';
 import {Hostlist, Alllist, Hcreate,Hedit,Hpub} from './listings.jsx';
-import Button from '@mui/material/Button'
-import axios from 'axios'
-import style_tit from './App.module.css'
+import Homelist from './Homepage.jsx'
+
 
 
 
@@ -60,7 +62,7 @@ function App() {
         </div>
       </nav>
       <Routes>
-        <Route path='/' element={<b className={style_tit.homepage}>Home</b>} />
+        <Route path='/' element={<Homelist />} />
         <Route path='/Login' element={<Login setToken={setToken}/>} />
         <Route path='/Register' element={<Register setToken={setToken}/>} />
         <Route path='/Dashboard' element={<Dashboard token={token} setToken={setToken} />} />
