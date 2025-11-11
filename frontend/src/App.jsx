@@ -6,7 +6,7 @@ import { Routes, Route, Link, useNavigate } from "react-router-dom"
 import Login from "./Login.jsx"
 import Register from './Register.jsx';
 import Dashboard from './Dashboard.jsx';
-import {Hostlist, Alllist, Hcreate,Hedit} from './listings.jsx';
+import {Hostlist, Alllist, Hcreate,Hedit,Hpub} from './listings.jsx';
 import Button from '@mui/material/Button'
 import axios from 'axios'
 import style_tit from './App.module.css'
@@ -67,7 +67,8 @@ function App() {
         <Route path="/All_listings" element={<Alllist />} />
         <Route path="/Host_listings" element={<Hostlist />} />
         <Route path="/Host_listings/Create" element={<Hcreate />} /> 
-        <Route path="/Host_listings/:id/edit" element={<Hedit />} />     
+        <Route path="/Host_listings/:id/edit" element={<Hedit />} /> 
+        <Route path="/Host_listings/:id/publish" element={<Hpub />} />     
       </Routes>
         
     </div>

@@ -190,6 +190,122 @@ function Hedit(){
     )
 }
 
+
+
+function Hpub() {
+  const navigate = useNavigate();
+  const { id } = useParams();
+  const token = localStorage.getItem('token') || '';
+
+  const [ranges, setRanges] = useState([{ start: '', end: '' }]);
+  const [saving, setSaving] = useState(false);
+
+  function addRange() {
+    const next = ranges.concat({ start: '', end: '' });
+    setRanges(next);
+  }
+
+  function removeRange(i) {
+    const next = ranges.slice();
+    next.splice(i, 1);
+    setRanges(next);
+  }
+
+  function changeStart(i, value) {
+    const next = ranges.slice();
+    next[i].start = value;
+    setRanges(next);
+  }
+
+  function changeEnd(i, value) {
+    const next = ranges.slice();
+    next[i].end = value;
+    setRanges(next);
+  }
+  //verify start date and end date
+  function isValid() {
+    if (!ranges || ranges.length === 0) {
+      alert('Please add at least one date range.');
+      return false;
+    }
+    for (var i = 0; i < ranges.length; i++) {
+      const r = ranges[i];
+      if (!r.start || !r.end) {
+        alert('Date range ' + (i + 1) + ': start/end required.');
+        return false;
+      }
+      if (new Date(r.end) < new Date(r.start)) {
+        alert('Date range ' + (i + 1) + ': end must be greater than start.');
+        return false;
+      }
+    }
+    return true;
+  }
+
+  async function Publish(e) {
+    e.preventDefault();
+    setSaving(true);
+    if (!isValid()) return;
+
+    const body = { availability: ranges.map(function (r) {
+      return { start: r.start, end: r.end };
+    }) };
+
+    try {
+      await axios.put('http://localhost:5005/listings/publish/' + id, body, {
+        headers: { Authorization: `Bearer ${token}`}
+      });
+      alert('Published!');
+      setSaving(false);
+      navigate('/Host_listings');
+    } catch (err) {
+      console.log(err);
+      alert((err && err.response && err.response.data && err.response.data.error) || 'Publish failed');
+    }
+  }
+
+  async function Unpublish() {
+    setSaving(true);
+    try {
+      await axios.put('http://localhost:5005/listings/unpublish/' + id, {}, {
+        headers: { Authorization: `Bearer ${token}`}
+      });
+      alert('Unpublished!');
+      setSaving(false);
+      navigate('/Host_listings');
+    } catch (err) {
+      console.log(err);
+      alert((err && err.response && err.response.data && err.response.data.error) || 'Unpublish failed');
+    } 
+  }
+
+  return (
+    <form onSubmit={Publish}>
+      <h3>Please entre available date</h3>
+      {ranges.map(function (r, i) {
+        return (
+          <div key={i}>
+            Start:<input type="date" value={r.start} onChange={function (e) { changeStart(i, e.target.value); }}/>
+            End:<input type="date" value={r.end} onChange={function (e) { changeEnd(i, e.target.value); }}/>
+            <button type="button" onClick={function () { removeRange(i); }}>Remove</button>
+          </div>
+        );
+      })}
+
+      <div>
+        <button type="button" onClick={addRange}>Add date</button>
+      </div>
+
+      <div>
+        <button type="submit" disabled={saving}>Publish</button>
+        <button type="button" onClick={Unpublish} disabled={saving}>Unpublish</button>
+        <button type="button" onClick={function () { navigate('/Host_listings'); }}>Cancel</button>
+      </div>
+    </form>
+  );
+}
+
+
 function Hostlist(){
     const [hlist,sethlist] = useState([])
     const [hid,sethid] = useState([])
@@ -216,7 +332,7 @@ function Hostlist(){
                 })
                 );
                 sethlist(details);
-                // console.log("details",details)
+                console.log("details",details)
 
 
 
@@ -265,6 +381,7 @@ function Hostlist(){
             )}
             <Button variant="outlined" color="primary" onClick={() => navigate(`/Host_listings/${item.id}/edit`)} >Edit</Button>
             <Button variant="outlined" color="primary" onClick={() => Delete(item.id)} >Delete</Button>
+            <Button variant="outlined" color="primary" onClick={() => navigate(`/Host_listings/${item.id}/publish`)} >Publish setting</Button>
           </div>
         ))}
       </div>
@@ -329,4 +446,4 @@ function Alllist(){
   );
 }
 
-export  {Hostlist,Alllist,Hcreate,Hedit}
+export  {Hostlist,Alllist,Hcreate,Hedit,Hpub}
