@@ -13,7 +13,12 @@ import style_list from './App.module.css'
 function Homelist(){
     const [alist,setalist] = useState([])
     const navigate = useNavigate();
+    const [locate,setlocate] = useState('')
+    const [bedroom,setbedroom] = useState('')
+    const [start,setstart] = useState('')
+    const [end,setend] = useState('')
     const [priceRange, setPriceRange] = useState([300, 500]);
+    const [search,setsearch] = useState(0)
     useEffect(() => {
     (async () => {
       try {
@@ -30,13 +35,13 @@ function Homelist(){
             alert(error.response?.data?.error || 'Something went wrong')
         }
     })();
-  }, []);
+  }, [search]);
   return (
     <div>
       <div>
-        <input placeholder="search city location/Title" />
-        <input placeholder="Number of bedrooms" type="number" />
-        Start:<input type="date"  />End:<input type="date" />
+        <input placeholder="search city location/Title" onChange={(e) => setlocate(e.target.value)}/>
+        <input placeholder="Number of bedrooms" type="number" onChange={(e) => setbedroom(e.target.value)}/>
+        Start:<input type="date" onChange={(e) => setstart(e.target.value)} />End:<input type="date" onChange={(e) => setend(e.target.value)} />
         <div style={{ marginTop: 6 }}>
             <div style={{ marginBottom: 4 }}>
                 Price range: ${priceRange[0]} — ${priceRange[1]}
@@ -51,7 +56,7 @@ function Homelist(){
                 disableSwap
             />
         </div>
-        <IconButton type="button" sx={{ p: '10px' }} aria-label="search">
+        <IconButton type="button" sx={{ p: '10px' }} aria-label="search" onClick={() => setsearch(k => k + 1)} >
             <SearchIcon />
         </IconButton>
       </div>
