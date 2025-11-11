@@ -145,6 +145,33 @@
     border-color: #E9E2C7;
     color: #1E40AF;
 }
+/*homepage*/
+.homepage{
+    background-color: #f8faff;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 400px));
+    gap: 15px;
+    justify-content: center;
+}
+.homepage h2{
+    margin: 0 0 16px; 
+    text-align: center;
+    font-size: 30px;
+}
+.homepage h2:hover{
+    font-size: 35px;
+    color: #334155;
+}
+.each_item{
+    width: 80%;
+    padding: 20px;
+    border: 2px solid black;
+    border-radius: 15px;
+    transition: transform .18s ease;
+}
+.each_item:hover{
+    transform: translateY(-5px) scale(1.03);
+}
 /*mobile*/
 @media(max-width:600px){
     /*title*/
