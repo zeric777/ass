@@ -199,6 +199,19 @@ function Hpub() {
 
   const [ranges, setRanges] = useState([{ start: '', end: '' }]);
   const [saving, setSaving] = useState(false);
+  useEffect(() => {
+        (async () => {
+        try {
+            const response = await axios.get(`http://localhost:5005/listings/${id}`);
+            const all = response.data?.listing || {};
+            setRanges(all.availability)
+            
+        } catch (err) {
+            console.log(err);
+            alert(err.response?.data?.error || 'Loading information failed');
+        } 
+        })();
+    }, [id]);
 
   function addRange() {
     const next = ranges.concat({ start: '', end: '' });
