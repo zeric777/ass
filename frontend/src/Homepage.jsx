@@ -24,11 +24,76 @@ function Homelist(){
       try {
             const response = await axios.get('http://localhost:5005/listings',{});
             const all = response.data.listings
-
+            const id = all.map(function (x) { return x.id; });
             
-        
-            setalist(all);
-            console.log("get all detail:",all)
+            const details = await Promise.all(
+                id.map(async (listingId) => {
+                    const d = await axios.get(`http://localhost:5005/listings/${listingId}`);
+                    const full = d.data?.listing || d.data || {};
+                    full.id = listingId;
+                    return full;
+                })
+            );
+            const published = details.filter(x =>
+                x.published === true ||
+                (Array.isArray(x.availability) && x.availability.length != 0)
+            );
+            
+            const filters = published.filter(function(x){
+                var password = false;
+                var passbed = false;
+                var passdate = false;
+                var passprice = false;
+                const words = (locate || '').trim().toLowerCase().split(/\s+/).filter(w => w.length > 0);
+                const title = (x.title || '').toLowerCase();
+                const city  = ((x.address && x.address.city) ? String(x.address.city) : '').toLowerCase();
+                    if (words.length === 0){
+                        password = true;
+                    }
+                    for (var i = 0; i < words.length; i++) {
+                        var w = words[i];
+                        if (title.indexOf(w) !== -1 || city.indexOf(w) !== -1) {
+                            password = true;
+                        }
+                    }
+                    if (bedroom==''){
+                        passbed = true;
+                    }
+                    if (Number(x.metadata.bedrooms)>=bedroom){
+                        passbed = true;
+                    }
+                    
+                    if (x.price >= priceRange[0] && x.price <= priceRange[1]) {
+                        passprice = true;
+                    }
+
+                    if (start=='' && end==''){
+                        passdate = true
+                    }else{
+                        passdate = false;
+                        for (var j = 0; j < x.availability.length; j++) {
+                            if (new Date(x.availability[j].start) <= new Date(start) &&
+                                new Date(x.availability[j].end) >= new Date(end)) {
+                                passdate = true;
+                                break;
+                            }
+                        }
+                        if (new Date(end) < new Date(start)) {
+                            passdate = false;
+                        }
+                    }
+
+                    
+
+                    return password && passbed && passprice && passdate;
+                });
+            if(search==0){
+                setalist(all);
+            }else{
+                setalist(filters);
+            }
+            
+            console.log("home detail:",published)
             }
         catch (error){
             console.log(error);
@@ -51,7 +116,7 @@ function Homelist(){
                 onChange={(e, v) => setPriceRange(v)}   
                 valueLabelDisplay="auto"
                 min={0}
-                max={2000}
+                max={10000}
                 step={10}
                 disableSwap
             />
