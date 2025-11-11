@@ -311,9 +311,9 @@ function Hpub() {
 
       <div>
         <button type="submit" disabled={saving}>Publish</button>
-        <button type="button" onClick={Unpublish} disabled={saving}>Unpublish</button>
         <button type="button" onClick={function () { navigate('/Host_listings'); }}>Cancel</button>
       </div>
+      <Link to="/Host_listings" onClick={Unpublish}>Click here to cnacel publish!</Link>
     </form>
   );
 }
