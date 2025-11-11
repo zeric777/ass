@@ -174,26 +174,35 @@ function Hedit(){
 
     }
     return(
-        <form onSubmit={collect}>
-            <h2>Change Listing information</h2>
-            <div>Title: <input value={title} onChange={(e) => setTitle(e.target.value)} /></div>
-            <div>Street: <input value={street} onChange={(e) => setStreet(e.target.value)} /></div>
-            <div>City: <input value={city} onChange={(e) => setCity(e.target.value)} /></div>
-            <div>Country: <input value={country} onChange={(e) => setCountry(e.target.value)} /></div>
-            <div>Price per night: <input type="number" value={price} onChange={(e) => setPrice(e.target.value)} /></div>
-            <div>Thumbnail: <input value={thumbnail} onChange={(e) => setThumbnail(e.target.value)} /></div>
-            <div>Property Type: <input value={propertyType} onChange={(e) => setPropertyType(e.target.value)} /></div>
-            <div>Bathrooms: <input type="number" value={bathrooms} onChange={(e) => setBathrooms(e.target.value)} /></div>
-            <div>Number of bedrooms: <input type="number" value={bedrooms} onChange={(e) => setBedrooms(e.target.value)} /></div>
-            <div>Number of beds: <input type="number" value={beds} onChange={(e) => setBeds(e.target.value)} />
-                type:<input value={bedtype} onChange={(e) => setBedtype(e.target.value)} />
+      <div className={style_list.create_total}>
+        <h2>Change Listing information</h2>
+        <form className={style_list.create} onSubmit={collect}>
+          <div className={style_list.create_input}>
+            <div className={style_list.input_side}>
+              <div>Title: <input value={title} onChange={(e) => setTitle(e.target.value)} /></div>
+              <div>Street: <input value={street} onChange={(e) => setStreet(e.target.value)} /></div>
+              <div>City: <input value={city} onChange={(e) => setCity(e.target.value)} /></div>
+              <div>Country: <input value={country} onChange={(e) => setCountry(e.target.value)} /></div>
+              <div>Price per night: <input type="number" value={price} onChange={(e) => setPrice(e.target.value)} /></div>
+              <div>Thumbnail: <input value={thumbnail} onChange={(e) => setThumbnail(e.target.value)} /></div>
             </div>
-            <div>Amenities (comma separated): <input value={amenities} onChange={(e) => setAmenities(e.target.value)} /></div>
-            <div>YouTube embed URL (optional): <input value={youtubeUrl} onChange={(e) => setYoutubeUrl(e.target.value)} /></div>
-
-            <button type="submit">Change</button>
-            <button type="button" onClick={() => navigate('/Host_listings')}>Cancel</button>
+            <div className={style_list.input_side}>
+              <div>Property Type: <input value={propertyType} onChange={(e) => setPropertyType(e.target.value)} /></div>
+              <div>Bathrooms: <input type="number" value={bathrooms} onChange={(e) => setBathrooms(e.target.value)} /></div>
+              <div>Number of bedrooms: <input type="number" value={bedrooms} onChange={(e) => setBedrooms(e.target.value)} /></div>
+              <div>Number of beds: <input type="number" value={beds} onChange={(e) => setBeds(e.target.value)} />
+                  type:<input value={bedtype} onChange={(e) => setBedtype(e.target.value)} />
+              </div>
+              <div>Amenities (comma separated): <input value={amenities} onChange={(e) => setAmenities(e.target.value)} /></div>
+              <div>YouTube embed URL (optional): <input value={youtubeUrl} onChange={(e) => setYoutubeUrl(e.target.value)} /></div>
+            </div>
+          </div>
+          <div className={style_list.button_total}>
+            <button className={style_list.button_submit} type="submit">Change</button>
+            <button className={style_list.button_cannel} type="button" onClick={() => navigate('/Host_listings')}>Cancel</button>
+          </div>
         </form>
+      </div>
     )
 }
 
