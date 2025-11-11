@@ -34,8 +34,7 @@ function Homelist(){
   return (
     <div>
       <div>
-        <input placeholder="search city location" />
-        <input placeholder="Number of bedrooms" type="number" />
+        <input placeholder="search city location/Title" />
         <input placeholder="Number of bedrooms" type="number" />
         Start:<input type="date"  />End:<input type="date" />
         <div style={{ marginTop: 6 }}>
