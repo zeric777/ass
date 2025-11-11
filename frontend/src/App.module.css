@@ -79,9 +79,15 @@
   color: #1E6AE1;
   text-decoration: underline;
 }
-/*host list*/
+/*list*/
+.list_total{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 .choose_list{
-    background-color: #def0ff;
+    border: 1px solid #def0ff;
+    border-radius: 25px;
     height: 40px;
     flex-direction: row;
     align-items: center;

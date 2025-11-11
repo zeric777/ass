@@ -372,26 +372,26 @@ function Hostlist(){
         }
     }
   return (
-    <div>
+    <div className={style_list.list_total}>
       <div className={style_list.choose_list}>
         <button  onClick={() => navigate('/Host_listings')}>host list</button>|
         <button  onClick={() => navigate('/All_listings')}>all list</button>
       </div>
-      <div className={style_list.show_list}>
-        <h2>My Hosted Listings</h2>
-        <Button variant="outlined" color="primary" onClick={() => navigate('/Host_listings/Create')}>create</Button>
+      <h2>My Hosted Listings</h2>
+      <Button variant="outlined" color="primary" onClick={() => navigate('/Host_listings/Create')}>create</Button>
+      <div className={style_list.homepage}>
         {hlist.map(item => (
-          <div key={item.id} style={{border:'1px solid #ddd', borderRadius:8, padding:12, marginBottom:12}}>
+          <div key={item.id} className={style_list.each_item}>
             <h3 style={{margin:'4px 0'}}>{item.title}</h3>
             <div><b>Property type:</b> {item.metadata.propertyType}</div>
             <div><b>Beds number/Beds Type:</b> {item.metadata.beds} / {item.metadata.type}</div>
             <div><b>Bathrooms number:</b> {item.metadata.bathrooms}</div>
             <div><b>Price(per night):</b> ${item.price}</div>
             {/* <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div> */}
-            <div><b>Total reviews:</b> {item.reviews.length}</div>
             {item.thumbnail && (
               <img src={item.thumbnail} alt={item.title} style={{width:200,height:150, marginTop:8, borderRadius:6}} />
             )}
+            <div><b>Total reviews:</b> {item.reviews.length}</div>
             <Button variant="outlined" color="primary" onClick={() => navigate(`/Host_listings/${item.id}/edit`)} >Edit</Button>
             <Button variant="outlined" color="primary" onClick={() => Delete(item.id)} >Delete</Button>
             <Button variant="outlined" color="primary" onClick={() => navigate(`/Host_listings/${item.id}/publish`)} >Publish setting</Button>
@@ -433,25 +433,25 @@ function Alllist(){
     })();
   }, []);
   return (
-    <div>
+    <div className={style_list.list_total}>
       <div className={style_list.choose_list}>
         <button  onClick={() => navigate('/Host_listings')}>host list</button>|
         <button  onClick={() => navigate('/All_listings')}>all list</button>
       </div>
-      <div className={style_list.show_list}>
-        <h2>All Listings</h2>
+      <h2>All Listings</h2>
+      <div className={style_list.homepage}>
         {alist.map(item => (
-          <div key={item.id} style={{border:'1px solid #ddd', borderRadius:8, padding:12, marginBottom:12}}>
+          <div key={item.id} className={style_list.each_item}>
             <h3 style={{margin:'4px 0'}}>{item.title}</h3>
             <div><b>Property type:</b> {item.metadata.propertyType}</div>
             <div><b>Beds number/Beds Type:</b> {item.metadata.beds} / {item.metadata.type}</div>
             <div><b>Bathrooms number:</b> {item.metadata.bathrooms}</div>
             <div><b>Price(per night):</b> ${item.price}</div>
             {/* <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div> */}
-            <div><b>Total reviews:</b> {item.reviews.length}</div>
             {item.thumbnail && (
               <img src={item.thumbnail} alt={item.title} style={{width:200,height:150, marginTop:8, borderRadius:6}} />
             )}
+            <div><b>Total reviews:</b> {item.reviews.length}</div>
           </div>
         ))}
       </div>
