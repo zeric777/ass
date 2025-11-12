@@ -179,6 +179,7 @@ function Hdetail() {
   const [bookinf,setbookinf] = useState('');
   const [bookarea,setbookarea] = useState(false);
   const [ranges, setRanges] = useState([{ start: '', end: '' }]);
+  const [available,setavailable] = useState([]);
   const location = useLocation();
   const days = location.state?.days;
   console.log('days',days)
@@ -208,8 +209,14 @@ function Hdetail() {
     alert('Date range ' + ': end must be greater than start.');
     return false;
     }
-
-    return true;
+    for (var j = 0; j < available.length; j++) {
+        if (new Date(available[j].start) <= new Date(ranges[0].start) &&
+            new Date(available[j].end) >= new Date(ranges[0].end)) {
+            return true;
+        }
+    }
+    alert('Please choose available date in showing range')
+    return false;
   }
   useEffect(() => {
         (async () => {
@@ -217,10 +224,13 @@ function Hdetail() {
             const response = await axios.get(`http://localhost:5005/listings/${id}`);
             const all = response.data?.listing || {};
             setinf(all)
+            setavailable(Array.isArray(all.availability) ? all.availability : [])
             const res = await axios.get('http://localhost:5005/bookings',{headers: { Authorization: `Bearer ${token}` },});
             const allbooking = (res.data.bookings || []).filter(
                     (item) => item.id === id)
             setbookinf(allbooking);
+
+            
             
         } catch (err) {
             console.log(err);
@@ -228,6 +238,7 @@ function Hdetail() {
         } 
         })();
     }, []);
+    console.log('avail',available)
     console.log('booking',bookinf)
     console.log("listing information:",inf)
     console.log('date',ranges)
@@ -289,16 +300,19 @@ function Hdetail() {
             <div>
                 <form onSubmit={createbooking}>
                     <div>
-                    Date start:<input type="date" value={ranges[0].start} onChange={(e) => {
-                        const copy = [...ranges];
-                        copy[0].start = e.target.value;
-                        setRanges(copy);
-                        }}/>
-                    Date end:<input type="date" value={ranges[0].end} onChange={(e) => {
-                        const copy = [...ranges];
-                        copy[0].end = e.target.value;
-                        setRanges(copy);
-                        }}/>
+                        <div>Available booking date:{available.map((r, i) => (
+                            <div key={i}>{r.start} to {r.end}</div>
+                        ))}</div>
+                        Date start:<input type="date" value={ranges[0].start} onChange={(e) => {
+                            const copy = [...ranges];
+                            copy[0].start = e.target.value;
+                            setRanges(copy);
+                            }}/>
+                        Date end:<input type="date" value={ranges[0].end} onChange={(e) => {
+                            const copy = [...ranges];
+                            copy[0].end = e.target.value;
+                            setRanges(copy);
+                            }}/>
                     </div>
                 <button type='submit'>Booing confirm</button>
                 <button onClick={()=>setbookarea(false)}>cancel</button>  
