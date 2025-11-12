@@ -10,7 +10,7 @@ import Login from "./Login.jsx"
 import Register from './Register.jsx';
 import Dashboard from './Dashboard.jsx';
 import {Hostlist, Alllist, Hcreate,Hedit,Hpub} from './listings.jsx';
-import Homelist from './Homepage.jsx'
+import {Homelist,Hdetail} from './Homepage.jsx'
 
 
 
@@ -63,6 +63,7 @@ function App() {
       </nav>
       <Routes>
         <Route path='/' element={<Homelist />} />
+        <Route path='/:id' element={<Hdetail />} />
         <Route path='/Login' element={<Login setToken={setToken}/>} />
         <Route path='/Register' element={<Register setToken={setToken}/>} />
         <Route path='/Dashboard' element={<Dashboard token={token} setToken={setToken} />} />
@@ -70,7 +71,8 @@ function App() {
         <Route path="/Host_listings" element={<Hostlist />} />
         <Route path="/Host_listings/Create" element={<Hcreate />} /> 
         <Route path="/Host_listings/:id/edit" element={<Hedit />} /> 
-        <Route path="/Host_listings/:id/publish" element={<Hpub />} />     
+        <Route path="/Host_listings/:id/publish" element={<Hpub />} /> 
+          
       </Routes>
         
     </div>

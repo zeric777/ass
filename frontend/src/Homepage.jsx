@@ -1,5 +1,5 @@
 import React, { useState,useEffect } from 'react';
-import { Link, useNavigate,useParams } from "react-router-dom"
+import { Link, useNavigate,useParams,useLocation } from "react-router-dom"
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button'
 import Slider from '@mui/material/Slider';
@@ -81,6 +81,7 @@ function Homelist(){
                         }
                         if (new Date(end) < new Date(start)) {
                             passdate = false;
+
                         }
                     }
                     if(password || passbed|| passdate||passprice){
@@ -139,7 +140,18 @@ function Homelist(){
       <div className={style_list.homepage}>
         {alist.length > 0 ? (
             alist.map(item => (
-            <div key={item.id} className={style_list.each_item}>
+            <div key={item.id} className={style_list.each_item} onClick={function () {
+                let d = 0;
+                if (start && end) {
+                const S = new Date(start);
+                const E = new Date(end);
+                if (!isNaN(S) && !isNaN(E) && E >= S) {
+                    d = Math.ceil((E - S) / 86400000);
+                    if (d < 1) d = 1;
+                }
+                }
+                navigate(`/${item.id}`, { state: { days: d } });
+            }}>
                 <h3 style={{margin:'4px 0'}}>{item.title}</h3>
                 <div>{item.Title}</div>
                 <div><b>Price:</b> ${item.price}(per night)</div>
@@ -158,5 +170,57 @@ function Homelist(){
     </div>
   );
 }
+function Hdetail() {
+  const navigate = useNavigate();
+  const { id } = useParams();
+  const token = localStorage.getItem('token') || '';
+  const [inf,setinf] = useState('')
+  const location = useLocation();
+  const days = location.state?.days;
+  console.log('days',days)
+  useEffect(() => {
+        (async () => {
+        try {
+            const response = await axios.get(`http://localhost:5005/listings/${id}`);
+            const all = response.data?.listing || {};
+            setinf(all)
+            
+        } catch (err) {
+            console.log(err);
+            alert(err.response?.data?.error || 'Loading information failed');
+        } 
+        })();
+    }, []);
+    console.log("listing information:",inf)
+    const allprice = Number(inf.price)*10
+    return(
+        <>
+        <Button variant="contained" color="primary" onClick={() => navigate('/')}>Back</Button><br />
+        <div><b>Title:</b> {inf.title}</div>
+        <div><b>Address:</b> 
+        {(inf.address && inf.address.street) ? inf.address.street : ''}{inf.address && inf.address.street ? ', ' : ''}
+        {(inf.address && inf.address.city) ? inf.address.city : ''}{inf.address && inf.address.city ? ', ' : ''}
+        {(inf.address && inf.address.country) ? inf.address.country : ''}
+        </div>
 
-export default Homelist
+        <div><b>Amenities:</b> 
+        {Array.isArray(inf.metadata && inf.metadata.amenities) ? inf.metadata.amenities.join(', ') : ''}
+        </div>
+
+        <div>
+        {Number(days) > 0
+            ? <div><b>Price (per stay):</b> ${Number(inf.price || 0) * Number(days)}</div>
+            : <div><b>Price (per night):</b> ${inf.price || 0}</div>}
+        </div>
+
+        <div><b>Property type:</b> {(inf.metadata && inf.metadata.propertyType) || ''}</div>
+         <div><b>Reviews:</b> {(inf.reviews) || 'None review'}</div>
+        <div><b>Bedrooms number:</b> {(inf.metadata && inf.metadata.bedrooms) || 0}</div>
+        <div><b>Beds number/Beds Type:</b> {(inf.metadata && inf.metadata.beds) || 0} / {(inf.metadata && inf.metadata.type) || ''}</div>
+        <div><b>Bathrooms number:</b> {(inf.metadata && inf.metadata.bathrooms) || 0}</div>
+                
+            
+        </>
+    )
+}
+export {Homelist,Hdetail}
