@@ -175,15 +175,51 @@ function Hdetail() {
   const { id } = useParams();
   const token = localStorage.getItem('token') || '';
   const [inf,setinf] = useState('')
+  const [bookinf,setbookinf] = useState('');
+  const [bookarea,setbookarea] = useState(false);
+  const [ranges, setRanges] = useState([{ start: '', end: '' }]);
   const location = useLocation();
   const days = location.state?.days;
   console.log('days',days)
+  function changeStart(i, value) {
+    const next = ranges.slice();
+    next[i].start = value;
+    setRanges(next);
+  }
+
+  function changeEnd(i, value) {
+    const next = ranges.slice();
+    next[i].end = value;
+    setRanges(next);
+  }
+  function isValid() {
+    if (!ranges || ranges.length === 0) {
+      alert('Please add at least one date range.');
+      return false;
+    }
+    
+    const r = ranges[0];
+    if (!r.start || !r.end) {
+    alert('Date range ' + ': start/end required.');
+    return false;
+    }
+    if (new Date(r.end) < new Date(r.start)) {
+    alert('Date range ' + ': end must be greater than start.');
+    return false;
+    }
+
+    return true;
+  }
   useEffect(() => {
         (async () => {
         try {
             const response = await axios.get(`http://localhost:5005/listings/${id}`);
             const all = response.data?.listing || {};
             setinf(all)
+            const res = await axios.get('http://localhost:5005/bookings',{headers: { Authorization: `Bearer ${token}` },});
+            const allbooking = (res.data.bookings || []).filter(
+                    (item) => item.id === id)
+            setbookinf(allbooking);
             
         } catch (err) {
             console.log(err);
@@ -191,8 +227,33 @@ function Hdetail() {
         } 
         })();
     }, []);
+    console.log('booking',bookinf)
     console.log("listing information:",inf)
+    console.log('date',ranges)
     const allprice = Number(inf.price)*10
+    const createbooking= async(e)=> {
+        e.preventDefault(); 
+        if (!isValid()) return;
+        const body = {
+            dateRange:ranges,
+            totalPrice:allprice
+        };
+
+        try {
+            const resp = await axios.post(
+                `http://localhost:5005/bookings/new/${id}`,
+                body,
+                {
+                headers: { Authorization: `Bearer ${token}` },
+                }
+            );
+            alert('Booking successfully! Waiting host confirm');
+        } catch (error) {
+            console.log(error);
+            alert(error.response?.data?.error || 'Booking failed');
+        }
+    }
+
     return(
         <>
         <Button variant="contained" color="primary" onClick={() => navigate('/')}>Back</Button><br />
@@ -219,10 +280,29 @@ function Hdetail() {
         <div><b>Beds number/Beds Type:</b> {(inf.metadata && inf.metadata.beds) || 0} / {(inf.metadata && inf.metadata.type) || ''}</div>
         <div><b>Bathrooms number:</b> {(inf.metadata && inf.metadata.bathrooms) || 0}</div>
         <div>
-            {token ? <Button variant="contained" color="primary" >Booking</Button>
+            {(token && bookinf.length==0)? <Button variant="contained" color="primary" onClick={()=>setbookarea(true)}>Booking now</Button>
                     :<div><Link to="/Login">Please login for booking!</Link></div>
             }
-        </div>      
+        </div> 
+        {bookarea && 
+            <div>
+                <form onSubmit={createbooking}>
+                    <div>
+                    Date start:<input type="date" value={ranges[0].start} onChange={(e) => {
+                        const copy = [...ranges];
+                        copy[0].start = e.target.value;
+                        setRanges(copy);
+                        }}/>
+                    Date end:<input type="date" value={ranges[0].end} onChange={(e) => {
+                        const copy = [...ranges];
+                        copy[0].end = e.target.value;
+                        setRanges(copy);
+                        }}/>
+                    </div>
+                <button type='submit'>Booing confirm</button>
+                <button onClick={()=>setbookarea(false)}>cancel</button>  
+              </form>
+            </div>}     
             
         </>
     )
