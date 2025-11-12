@@ -25,6 +25,7 @@ function Homelist(){
       try {
             const response = await axios.get('http://localhost:5005/listings',{});
             const all = response.data.listings
+            
             const id = all.map(function (x) { return x.id; });
             
             const details = await Promise.all(
@@ -93,7 +94,7 @@ function Homelist(){
                     return password && passbed && passprice && passdate;
                 });
             if(search==0){
-                setalist(all);
+                setalist(published);
             }else{
                 setalist(filters);
             }
