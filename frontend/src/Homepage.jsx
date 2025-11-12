@@ -218,7 +218,11 @@ function Hdetail() {
         <div><b>Bedrooms number:</b> {(inf.metadata && inf.metadata.bedrooms) || 0}</div>
         <div><b>Beds number/Beds Type:</b> {(inf.metadata && inf.metadata.beds) || 0} / {(inf.metadata && inf.metadata.type) || ''}</div>
         <div><b>Bathrooms number:</b> {(inf.metadata && inf.metadata.bathrooms) || 0}</div>
-                
+        <div>
+            {token ? <Button variant="contained" color="primary" >Booking</Button>
+                    :<div><Link to="/Login">Please login for booking!</Link></div>
+            }
+        </div>      
             
         </>
     )
