@@ -178,6 +178,9 @@ function Hdetail() {
   const [inf,setinf] = useState('')
   const [bookinf,setbookinf] = useState('');
   const [bookarea,setbookarea] = useState(false);
+  const [bookbutton,setbookbutton] = useState(true);
+  const [bookcheck,setbookcheck] = useState(false);
+//   const [bookprice,setbookprice] = useState(0);
   const [ranges, setRanges] = useState([{ start: '', end: '' }]);
   const [available,setavailable] = useState([]);
   const location = useLocation();
@@ -194,6 +197,18 @@ function Hdetail() {
     next[i].end = value;
     setRanges(next);
   }
+  function calcDays() {
+    if (!ranges || ranges.length === 0) return 0;
+    const r = ranges[0];
+    if (!r.start || !r.end) return 0;
+    const startDate = new Date(r.start);
+    const endDate = new Date(r.end);
+    if (isNaN(startDate) || isNaN(endDate)) return 0;
+    const diffMs = endDate - startDate;
+    const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+    return diffDays > 0 ? diffDays : 1; 
+    }
+  const bookprice = Number(inf.price || 0) * calcDays();
   function isValid() {
     if (!ranges || ranges.length === 0) {
       alert('Please add at least one date range.');
@@ -226,8 +241,9 @@ function Hdetail() {
             setinf(all)
             setavailable(Array.isArray(all.availability) ? all.availability : [])
             const res = await axios.get('http://localhost:5005/bookings',{headers: { Authorization: `Bearer ${token}` },});
-            const allbooking = (res.data.bookings || []).filter(
-                    (item) => item.id === id)
+            const allbooking = (res.data.bookings || [])
+            // .filter(
+            //         (item) => item.id === id)
             setbookinf(allbooking);
 
             
@@ -242,7 +258,7 @@ function Hdetail() {
     console.log('booking',bookinf)
     console.log("listing information:",inf)
     console.log('date',ranges)
-    const allprice = Number(inf.price)*10
+    const allprice = Number(inf.price)*calcDays();
     const createbooking= async(e)=> {
         e.preventDefault(); 
         if (!isValid()) return;
@@ -292,32 +308,50 @@ function Hdetail() {
         <div><b>Beds number/Beds Type:</b> {(inf.metadata && inf.metadata.beds) || 0} / {(inf.metadata && inf.metadata.type) || ''}</div>
         <div><b>Bathrooms number:</b> {(inf.metadata && inf.metadata.bathrooms) || 0}</div>
         <div>
-            {(token && bookinf.length==0)? <Button variant="contained" color="primary" onClick={()=>setbookarea(true)}>Booking now</Button>
-                    :<div><Link to="/Login">Please login for booking!</Link></div>
-            }
+            {token ? (
+            bookbutton ? (
+                <Button
+                variant="contained"
+                color="primary"
+                onClick={() => setbookarea(true)}
+                >
+                Booking now
+                </Button>
+            ) : (<div><b>Booking confirm</b></div>)
+            ) : (
+            <div>
+                <Link to="/Login">Please login for booking!</Link>
+            </div>
+            )}
         </div> 
         {bookarea && 
             <div>
-                <form onSubmit={createbooking}>
-                    <div>
-                        <div>Available booking date:{available.map((r, i) => (
-                            <div key={i}>{r.start} to {r.end}</div>
-                        ))}</div>
-                        Date start:<input type="date" value={ranges[0].start} onChange={(e) => {
-                            const copy = [...ranges];
-                            copy[0].start = e.target.value;
-                            setRanges(copy);
-                            }}/>
-                        Date end:<input type="date" value={ranges[0].end} onChange={(e) => {
-                            const copy = [...ranges];
-                            copy[0].end = e.target.value;
-                            setRanges(copy);
-                            }}/>
-                    </div>
-                <button type='submit'>Booing confirm</button>
+                <div>
+                    <div>Available booking date:{available.map((r, i) => (
+                        <div key={i}>{r.start} to {r.end}</div>
+                    ))}</div>
+                    Date start:<input type="date" value={ranges[0].start} onChange={(e) => {
+                        const copy = [...ranges];
+                        copy[0].start = e.target.value;
+                        setRanges(copy);
+                        }}/>
+                    Date end:<input type="date" value={ranges[0].end} onChange={(e) => {
+                        const copy = [...ranges];
+                        copy[0].end = e.target.value;
+                        setRanges(copy);
+                        }}/>
+                </div>
+                <button type='submit' onClick={()=>{setbookarea(false);setbookcheck(true);setbookbutton(false)}}>Booing confirm</button>
                 <button onClick={()=>setbookarea(false)}>cancel</button>  
-              </form>
-            </div>}     
+            </div>} 
+        {bookcheck && 
+            <div>
+                <div>Total price:{bookprice}$</div>
+                <div>Booking's length:{calcDays()} days</div>
+                <button type='submit' onClick={createbooking}>Booing confirm</button>
+                <button onClick={()=>{setbookarea(true);setbookcheck(false);setbookbutton(true)}}>Cancel</button>
+            </div>  
+            }  
             
         </>
     )
