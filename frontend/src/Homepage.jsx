@@ -346,9 +346,10 @@ function Hdetail() {
             </div>} 
         {bookcheck && 
             <div>
+                <div>{ranges[0].start} to {ranges[0].end} </div>
                 <div>Total price:{bookprice}$</div>
                 <div>Booking's length:{calcDays()} days</div>
-                <button type='submit' onClick={createbooking}>Booing confirm</button>
+                <button type='submit' onClick={createbooking}>Booking</button>
                 <button onClick={()=>{setbookarea(true);setbookcheck(false);setbookbutton(true)}}>Cancel</button>
             </div>  
             }  
