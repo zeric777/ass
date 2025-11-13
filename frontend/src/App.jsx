@@ -9,7 +9,7 @@ import style_tit from './App.module.css'
 import Login from "./Login.jsx"
 import Register from './Register.jsx';
 import Dashboard from './Dashboard.jsx';
-import {Hostlist, Alllist, Hcreate,Hedit,Hpub} from './listings.jsx';
+import {Hostlist, Alllist, Hcreate,Hedit,Hpub,Hbook} from './listings.jsx';
 import {Homelist,Hdetail} from './Homepage.jsx'
 
 
@@ -72,6 +72,7 @@ function App() {
         <Route path="/Host_listings/Create" element={<Hcreate />} /> 
         <Route path="/Host_listings/:id/edit" element={<Hedit />} /> 
         <Route path="/Host_listings/:id/publish" element={<Hpub />} /> 
+        <Route path="/Host_listings/:id/bookstatus" element={<Hbook />}/> 
           
       </Routes>
         

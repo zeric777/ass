@@ -334,6 +334,66 @@ function Hpub() {
   );
 }
 
+function Hbook(){
+    const navigate = useNavigate();
+    const token = localStorage.getItem('token') || '';
+    const { id } = useParams();
+    const[allbook,setallbook] = useState([])
+    const[allbookacp,setallbookacp] = useState([])
+    
+    useEffect(() => {
+        (async () => {
+        try {
+            const res = await axios.get('http://localhost:5005/bookings',{headers: { Authorization: `Bearer ${token}` },});
+            const allbooking = (res.data.bookings || []).filter((item) => item.listingId === id)
+            const allaccept = allbooking.filter((item) => item.states == 'accept')
+            setallbook(allbooking);
+            setallbookacp(allaccept)
+            // const response = await axios.get(`http://localhost:5005/bookings/accept/${allbooking.id}`,{headers: { Authorization: `Bearer ${token}` },});
+
+            
+            
+        } catch (err) {
+            console.log(err);
+            alert(err.response?.data?.error || 'Loading information failed');
+        } 
+        })();
+    }, []);
+    console.log('allbooking',allbook)
+    return(
+        
+        <div>
+            <Button variant="contained" color="primary" onClick={() => navigate('/Host_listings')}>Back</Button><br />
+            <div>
+                You have accept:
+                {allbookacp.length>0?allbookacp.map(item => (
+                    <div key={item.id}>
+                        <div>
+                            Name: {item.owner}
+                            Date: {item.dateRange[0].start} to {item.dateRange[0].end}
+                            Total price: {item.totalPrice}
+                            <button>decline</button>
+                        </div>
+                    </div>
+                )):<div>No accept</div>}
+            </div>
+            <div>
+                Booking confirm
+                {allbook.map(item => (
+                    <div key={item.id}>
+                        <div>
+                            Name: {item.owner}
+                            Date: {item.dateRange[0].start} to {item.dateRange[0].end}
+                            Total price: {item.totalPrice}
+                            <button>accept</button>
+                            <button>decline</button>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    )
+}
 
 function Hostlist(){
     const [hlist,sethlist] = useState([])
@@ -411,6 +471,7 @@ function Hostlist(){
             <Button variant="outlined" color="primary" onClick={() => navigate(`/Host_listings/${item.id}/edit`)} >Edit</Button>
             <Button variant="outlined" color="primary" onClick={() => Delete(item.id)} >Delete</Button>
             <Button variant="outlined" color="primary" onClick={() => navigate(`/Host_listings/${item.id}/publish`)} >Publish setting</Button>
+            <Button variant="outlined" color="primary" onClick={() => navigate(`/Host_listings/${item.id}/bookstatus`)} >Booking confirm</Button>
           </div>
         ))}
       </div>
@@ -475,4 +536,4 @@ function Alllist(){
   );
 }
 
-export  {Hostlist,Alllist,Hcreate,Hedit,Hpub}
+export  {Hostlist,Alllist,Hcreate,Hedit,Hpub,Hbook}
