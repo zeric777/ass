@@ -309,27 +309,33 @@ function Hpub() {
   }
 
   return (
-    <form onSubmit={Publish}>
-      <h3>Please entre available date</h3>
-      {ranges.map(function (r, i) {
-        return (
-          <div key={i}>
-            Start:<input type="date" value={r.start} onChange={function (e) { changeStart(i, e.target.value); }}/>
-            End:<input type="date" value={r.end} onChange={function (e) { changeEnd(i, e.target.value); }}/>
-            <button type="button" onClick={function () { removeRange(i); }}>Remove</button>
-          </div>
-        );
-      })}
-
+    <form className={style_list.publish_page} onSubmit={Publish}>
       <div>
-        <button type="button" onClick={addRange}>Add date</button>
+        <h1>Publish page</h1>
+        <h2>Add one or more date ranges when this listing is available.</h2>
       </div>
-
-      <div>
+      <div className={style_list.add_date}>
+        <div>
+          <button type="button" onClick={addRange}>+Add date</button>
+        </div>
+        {ranges.map(function (r, i) {
+          return (
+            <div className={style_list.date_line} key={i}>
+              Start:<input type="date" value={r.start} onChange={function (e) { changeStart(i, e.target.value); }}/>
+              End:<input type="date" value={r.end} onChange={function (e) { changeEnd(i, e.target.value); }}/>
+              <button type="button" onClick={function () { removeRange(i); }}>Remove</button>
+            </div>
+          );
+        })}
+      </div>
+      
+      <div className={style_list.publish_low}>
+        <div>
+          <button type="button" onClick={function () { navigate('/Host_listings'); }}>Back</button>
+          <Link to="/Host_listings" onClick={Unpublish}>Click here to cancel publish!</Link>
+        </div>
         <button type="submit" disabled={saving}>Publish</button>
-        <button type="button" onClick={function () { navigate('/Host_listings'); }}>Cancel</button>
       </div>
-      <Link to="/Host_listings" onClick={Unpublish}>Click here to cancel publish!</Link>
     </form>
   );
 }
