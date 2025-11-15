@@ -633,21 +633,27 @@ function Hostlist(){
         <button  onClick={() => navigate('/Host_listings')}>host list</button>|
         <button  onClick={() => navigate('/All_listings')}>all list</button>
       </div>
-      <div style={{ marginTop: 20, marginBottom: 20 }}>
-        <h3>Profit in the last 30 days</h3>
-        <BarChart
-          xAxis={[{ 
-            data: daysAxis, 
-            label: 'Days ago (0 = today)', 
-            scaleType: 'band'               
-          }]}
-          series={[{ data: profits, label: 'Profit ($)' }]}
-          width={600}
-          height={300}
-        />
+      <section className={style_list.profitFrame}>
+        <header className={style_list.profitFrameHead}>
+          <h3 className={style_list.profitFrameTitle}>Profit in the last 30 days</h3>
+        </header>
+        <div className={style_list.profitFrameBody}>
+          <BarChart
+            xAxis={[{
+              data: daysAxis,
+              label: 'Days ago (0 = today)',
+              scaleType: 'band'
+            }]}
+            series={[{ data: profits, label: 'Profit ($)' }]}
+            width={600}
+            height={300}
+          />
+        </div>
+      </section>
+      <div className={style_list.list_tit}>
+        <h2>My Hosted Listings</h2>
+        <button className={style_list.createBtn} onClick={() => navigate('/Host_listings/Create')}>create</button>
       </div>
-      <h2>My Hosted Listings</h2>
-      <Button variant="outlined" color="primary" onClick={() => navigate('/Host_listings/Create')}>create</Button>
       <div className={style_list.homepage}>
         {hlist.map(item => (
           <div key={item.id} className={style_list.each_item}>
@@ -661,12 +667,17 @@ function Hostlist(){
               <img src={item.thumbnail} alt={item.title} style={{width:200,height:150, marginTop:8, borderRadius:6}} />
             )}
             <div><b>Total reviews:</b> {item.reviews.length}</div>
-            <Button variant="outlined" color="primary" onClick={() => navigate(`/Host_listings/${item.id}/edit`)} >Edit</Button>
-            <Button variant="outlined" color="primary" onClick={() => Delete(item.id)} >Delete</Button>
-            <Button variant="outlined" color="primary" onClick={() => navigate(`/Host_listings/${item.id}/publish`)} >Publish setting</Button>
-            <Button variant="outlined" color="primary" onClick={() => Unpublish(item.id)} >Unpublish</Button>
-            <Button variant="outlined" color="primary" onClick={() => navigate(`/Host_listings/${item.id}/bookstatus`)} >Booking confirm</Button>
-            
+            <div className={style_list.total_btn}>
+              <div className={style_list.delete_edit_button}>
+                <button className={style_list.edit_btn} onClick={() => navigate(`/Host_listings/${item.id}/edit`)} >Edit</button>
+                <button className={style_list.delete_btn} onClick={() => Delete(item.id)} >Delete</button>
+              </div>
+              <div className={style_list.other_button}>
+                <button onClick={() => navigate(`/Host_listings/${item.id}/publish`)} >Publish setting</button>
+                <button onClick={() => Unpublish(item.id)} >Unpublish</button>
+                <button onClick={() => navigate(`/Host_listings/${item.id}/bookstatus`)} >Booking confirm</button>
+              </div>
+            </div>
           </div>
         ))}
       </div>
