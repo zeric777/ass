@@ -183,6 +183,10 @@ function Hdetail() {
   const [bookcheck,setbookcheck] = useState(false);
   const [bookinformation,setbookinformaion] = useState(false);
   const[allbook,setallbook] = useState([])
+  const[bookreview,setbookreview] = useState(false)
+  const[review,setreview] = useState([{ score: '', comment: '' }])
+  const [score,setscore] = useState('');
+  const [comment,setcomment] = useState('');
 //   const [bookprice,setbookprice] = useState(0);
   const [ranges, setRanges] = useState([{ start: '', end: '' }]);
   const [available,setavailable] = useState([]);
@@ -253,7 +257,11 @@ function Hdetail() {
             if (bookname.length>0){
                 setbookinformaion(true)
             }
-
+            //if accept,show review area
+            const bookaccept = bookname.filter((item)=>item.status=='accepted')
+            if (bookaccept.length>0){
+                setbookreview(true)
+            }
             
             
         } catch (err) {
@@ -292,6 +300,28 @@ function Hdetail() {
             alert(error.response?.data?.error || 'Booking failed');
         }
     }
+    async function submitReview() {
+        const bookaccept = allbook.filter((item)=>item.status=='accepted')
+        if (!score || !comment) {
+            alert('Please fill in score and comment.');
+            return;
+        }
+        try{
+            const body={
+                review: {score: score,comment: comment,},
+            }
+            const reviews =await axios.put(
+                `http://localhost:5005/listings/${id}/review/${bookaccept[0].id}`,
+                body,
+                {
+                headers: { Authorization: `Bearer ${token}` },
+                }
+            );
+        }catch (err) {
+            console.log(err);
+            alert(err.response?.data?.error || 'Loading information failed');
+        } 
+    }
 
 
     return(
@@ -315,7 +345,20 @@ function Hdetail() {
         </div>
 
         <div><b>Property type:</b> {(inf.metadata && inf.metadata.propertyType) || ''}</div>
-         <div><b>Reviews:</b> {(inf.reviews) || 'None review'}</div>
+         {/* <div><b>Reviews:</b> {(inf.reviews) || 'None review'}</div> */}
+         <div>
+            <b>Reviews:</b>{' '}
+            {Array.isArray(inf.reviews) && inf.reviews.length > 0
+                ? inf.reviews.length + ' review(s)'
+                : 'None review'}
+            </div>
+
+            {Array.isArray(inf.reviews) && inf.reviews.map((rv, idx) => (
+            <div key={idx} style={{ border: '1px solid #eee', padding: 6, marginTop: 4 }}>
+                <div><b>Score:</b> {rv.score ?? rv.rating ?? 0}</div>
+                <div><b>Comment:</b> {rv.comment || ''}</div>
+            </div>
+            ))}
         <div><b>Bedrooms number:</b> {(inf.metadata && inf.metadata.bedrooms) || 0}</div>
         <div><b>Beds number/Beds Type:</b> {(inf.metadata && inf.metadata.beds) || 0} / {(inf.metadata && inf.metadata.type) || ''}</div>
         <div><b>Bathrooms number:</b> {(inf.metadata && inf.metadata.bathrooms) || 0}</div>
@@ -367,6 +410,7 @@ function Hdetail() {
             } 
         {bookinformation && 
             <div>
+                <div>You have booked</div>
                 {allbook.map(item => (
                     <div key={item.id}>
                         <div>
@@ -379,6 +423,14 @@ function Hdetail() {
                 ))}
             </div>
             }
+        {bookreview && 
+            <div>
+              <form onSubmit={submitReview}>
+                <div>Score: <input type='number' onChange={(e) => setscore(e.target.value)} /></div>
+                <div>Comment: <input onChange={(e) => setcomment(e.target.value)} /></div>
+                <button type='submit'>post</button>
+              </form>
+            </div>}
          
             
         </>
