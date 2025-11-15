@@ -340,31 +340,31 @@ function Hbook(){
     const { id } = useParams();
     const[allbook,setallbook] = useState([])
     const[allbookacp,setallbookacp] = useState([])
+    const [statuschange,setstatuschange] = useState(0)
+    var num=0;
     
     useEffect(() => {
         (async () => {
         try {
             const res = await axios.get('http://localhost:5005/bookings',{headers: { Authorization: `Bearer ${token}` },});
             const allbooking = (res.data.bookings || []).filter((item) => item.listingId === id)
+            const bookingstatus = allbooking.filter((item) => item.status != 'accepted' && item.status != 'declined')
             const allaccept = allbooking.filter((item) => item.status == 'accepted')
-            setallbook(allbooking);
+            setallbook(bookingstatus);
             setallbookacp(allaccept)
-            
-            
-            
-
-            
-            
+            // add some logic!!!! filter all repeat date amd others
+                
         } catch (err) {
             console.log(err);
             alert(err.response?.data?.error || 'Loading information failed');
         } 
         })();
-    }, []);
+    }, [statuschange]);
     async function acceptBooking(bookingId) {
         try {
             const response = await axios.put(`http://localhost:5005/bookings/accept/${bookingId}`,{},{headers: { Authorization: `Bearer ${token}` },});
             alert('Accept!');
+            setstatuschange(prev => prev + 1)
         } catch (err) {
             console.log(err);
             alert(err.response?.data?.error || 'Loading information failed');
@@ -374,6 +374,7 @@ function Hbook(){
         try {
             const response = await axios.put(`http://localhost:5005/bookings/decline/${bookingId}`,{},{headers: { Authorization: `Bearer ${token}` },});
             alert('Decline!');
+            setstatuschange(prev => prev + 1)
         } catch (err) {
             console.log(err);
             alert(err.response?.data?.error || 'Loading information failed');

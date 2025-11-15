@@ -175,11 +175,14 @@ function Hdetail() {
   const navigate = useNavigate();
   const { id } = useParams();
   const token = localStorage.getItem('token') || '';
+  const email = localStorage.getItem('email') || '';
   const [inf,setinf] = useState('')
   const [bookinf,setbookinf] = useState('');
   const [bookarea,setbookarea] = useState(false);
   const [bookbutton,setbookbutton] = useState(true);
   const [bookcheck,setbookcheck] = useState(false);
+  const [bookinformation,setbookinformaion] = useState(false);
+  const[allbook,setallbook] = useState([])
 //   const [bookprice,setbookprice] = useState(0);
   const [ranges, setRanges] = useState([{ start: '', end: '' }]);
   const [available,setavailable] = useState([]);
@@ -245,6 +248,11 @@ function Hdetail() {
             // .filter(
             //         (item) => item.id === id)
             setbookinf(allbooking);
+            const bookname = allbooking.filter((item)=>item.owner == email&&item.listingId==id)
+            setallbook(bookname)
+            if (bookname.length>0){
+                setbookinformaion(true)
+            }
 
             
             
@@ -256,6 +264,7 @@ function Hdetail() {
     }, []);
     console.log('avail',available)
     console.log('booking',bookinf)
+    console.log('mybook',allbook)
     console.log("listing information:",inf)
     console.log('date',ranges)
     const allprice = Number(inf.price)*calcDays();
@@ -276,11 +285,14 @@ function Hdetail() {
                 }
             );
             alert('Booking successfully! Waiting host confirm');
+            setbookcheck(false)
+            setbookinformaion(true)
         } catch (error) {
             console.log(error);
             alert(error.response?.data?.error || 'Booking failed');
         }
     }
+
 
     return(
         <>
@@ -352,7 +364,21 @@ function Hdetail() {
                 <button type='submit' onClick={createbooking}>Booking</button>
                 <button onClick={()=>{setbookarea(true);setbookcheck(false);setbookbutton(true)}}>Cancel</button>
             </div>  
-            }  
+            } 
+        {bookinformation && 
+            <div>
+                {allbook.map(item => (
+                    <div key={item.id}>
+                        <div>
+                            Name: {item.owner}
+                            Date: {item.dateRange[0].start} to {item.dateRange[0].end}
+                            Total price: {item.totalPrice}
+                        </div>
+                    </div>
+                ))}
+            </div>
+            }
+         
             
         </>
     )
