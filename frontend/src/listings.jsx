@@ -2,6 +2,8 @@ import React, { useState,useEffect } from 'react';
 import { Link, useNavigate,useParams } from "react-router-dom"
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button'
+import { LineChart } from '@mui/x-charts/LineChart';
+import { BarChart } from '@mui/x-charts/BarChart';
 import axios from 'axios'
 import style_list from './App.module.css'
 
@@ -510,6 +512,7 @@ function Hostlist(){
     const navigate = useNavigate();
     const [refresh,setrefresh] = useState('')
     const myEmail = localStorage.getItem('email') || '';
+    const [profits, setProfits] = useState(new Array(31).fill(0));
     useEffect(() => {
         (async () => {
         try {
@@ -532,9 +535,59 @@ function Hostlist(){
                 sethlist(details);
                 console.log("details",details)
 
+                //2.6.2
+                const token = localStorage.getItem('token') || '';
+                if (token && id.length > 0) {
+                  const res = await axios.get('http://localhost:5005/bookings', {
+                    headers: { Authorization: `Bearer ${token}` },
+                  });
+                  const hostIds = host.map(item => String(item.id));
+                  const allBookings = res.data.bookings || [];
+
+                 // status = 'accepted'
+                  const hostBookings = allBookings.filter(function (b) {
+                    return hostIds.indexOf(String(b.listingId)) !== -1 && b.status === 'accepted';
+                  });
+
+                  const now = new Date();
+                  const msPerDay = 1000 * 60 * 60 * 24;
+
+                  var arr = [];
+                  for (var i = 0; i <= 30; i++) {
+                    arr.push(0);   
+                  }
+
+                  for (var j = 0; j < hostBookings.length; j++) {
+                    var bk = hostBookings[j];
+                    if (!bk.dateRange || bk.dateRange.length === 0) continue;
+
+                    var s = new Date(bk.dateRange[0].start);
+                    var e = new Date(bk.dateRange[0].end);
+
+                    var diff = e.getTime() - s.getTime();
+                    var nights = Math.ceil(diff / msPerDay);
+                    if (nights < 1) nights = 1;
+
+            
+                    var perNight = Number(bk.totalPrice) / nights;
+
+                    for (var d = 0; d < nights; d++) {
+                      var oneDay = new Date(s.getTime() + d * msPerDay);
+                      var daysAgo = Math.floor((now.getTime() - oneDay.getTime()) / msPerDay);
+
+                      // 0-30
+                      if (daysAgo >= 0 && daysAgo <= 30) {
+                        arr[daysAgo] += perNight;
+                      }
+                    }
+                  }
+
+                  setProfits(arr);
+                  console.log('profits per day (0=today): ', arr);
 
 
-                }
+
+                }}
             catch (error){
                 console.log(error);
                 alert(error.response?.data?.error || 'Something went wrong')
@@ -570,11 +623,28 @@ function Hostlist(){
         alert((err && err.response && err.response.data && err.response.data.error) || 'Unpublish failed');
       } 
     }
+  var daysAxis = [];
+  for (var i = 0; i <= 30; i++) {
+    daysAxis.push(i);
+  }
   return (
     <div className={style_list.list_total}>
       <div className={style_list.choose_list}>
         <button  onClick={() => navigate('/Host_listings')}>host list</button>|
         <button  onClick={() => navigate('/All_listings')}>all list</button>
+      </div>
+      <div style={{ marginTop: 20, marginBottom: 20 }}>
+        <h3>Profit in the last 30 days</h3>
+        <BarChart
+          xAxis={[{ 
+            data: daysAxis, 
+            label: 'Days ago (0 = today)', 
+            scaleType: 'band'               
+          }]}
+          series={[{ data: profits, label: 'Profit ($)' }]}
+          width={600}
+          height={300}
+        />
       </div>
       <h2>My Hosted Listings</h2>
       <Button variant="outlined" color="primary" onClick={() => navigate('/Host_listings/Create')}>create</Button>
