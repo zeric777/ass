@@ -318,7 +318,7 @@ function Hpub() {
       </div>
       <div className={style_list.add_date}>
         <div>
-          <button type="button" onClick={addRange}>+Add date</button>
+          <button className={style_list.add_btn} type="button" onClick={addRange}>+Add date</button>
         </div>
         {ranges.map(function (r, i) {
           return (
