@@ -635,4 +635,75 @@
         height: 44px;
         border-radius: 12px;
     }
+    /*publish*/
+    .publish_page{
+        margin: 12px;
+        padding: 16px;
+        gap: 12px;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(17,24,39,.05);
+    }
+    .publish_page h1{
+        font-size: 20px;
+    }
+    .publish_page h2{
+        margin-top: 4px;
+        font-size: 13px;
+    }
+    .add_date{
+        padding: 12px;
+        gap: 10px;
+        border-radius: 12px;
+    }
+    .add_btn{
+        height: 36px;
+        padding: 0 14px;           
+        font-size: 13px;
+        border-radius: 9999px;
+    }
+    .date_line{
+        grid-template-columns: 1fr; 
+        gap: 8px;
+        padding: 10px;
+        border-radius: 10px;
+    }
+    .date_line h3{
+        margin: 0;
+        font-size: 13px;
+    }
+    .date_line input[type="date"]{
+        height: 36px;
+        font-size: 13px;
+    }
+    .date_line button[type="button"]{
+        justify-self: end;          
+        height: 34px;
+        padding: 0 10px;
+        font-size: 13px;
+        border-radius: 8px;
+    }
+    .publish_low{
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 0;
+    }
+    .public_low_left{
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+    .public_low_left a{
+        font-size: 13px;
+        text-align: center;
+        line-height: 1.2;
+    }
+    .low_back,
+    .low_publish{
+        width: 100%;
+        height: 38px;
+        border-radius: 10px;
+        padding: 0 14px;
+        font-size: 14px;
+    }
 }
