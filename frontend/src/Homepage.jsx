@@ -373,6 +373,7 @@ function Hdetail() {
                             Name: {item.owner}
                             Date: {item.dateRange[0].start} to {item.dateRange[0].end}
                             Total price: {item.totalPrice}
+                            Status:{item.status}
                         </div>
                     </div>
                 ))}
