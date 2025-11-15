@@ -347,8 +347,69 @@ function Hbook(){
     const[allbook,setallbook] = useState([])
     const[allbookacp,setallbookacp] = useState([])
     const [statuschange,setstatuschange] = useState(0)
+    const [inf,setinf] = useState('')
     var num=0;
-    
+    function onlineDuration(postedOn) {
+      if (!postedOn) return '';
+
+      const posted = new Date(postedOn);
+      const now = new Date();
+
+      const diffMs = now.getTime() - posted.getTime();
+      if (diffMs <= 0) return 'Just now';
+
+      const dayMs = 1000 * 60 * 60 * 24;
+      const hourMs = 1000 * 60 * 60;
+
+      const days = Math.floor(diffMs / dayMs);
+      const hours = Math.floor((diffMs % dayMs) / hourMs);
+
+      if (days === 0 && hours === 0) {
+        return 'Just now';
+      } else if (days === 0) {
+        return hours + (hours === 1 ? ' hour' : ' hours');
+      } else if (hours === 0) {
+        return days + (days === 1 ? ' day' : ' days');
+      } else {
+        return (
+          days + (days === 1 ? ' day ' : ' days ') +
+          hours + (hours === 1 ? ' hour' : ' hours')
+        );
+      }
+    }
+    function countBookedDaysThisYear() {
+      const year = new Date().getFullYear();
+      var days = 0;
+
+      for (var i = 0; i < allbookacp.length; i++) {
+        var b = allbookacp[i];
+        var start = new Date(b.dateRange[0].start);
+        var end = new Date(b.dateRange[0].end);
+
+       //current year booking
+        if (start.getFullYear() === year || end.getFullYear() === year) {
+          var diff = end.getTime() - start.getTime();
+          var d = Math.ceil(diff / (1000 * 60 * 60 * 24));
+          if (d < 1) d = 1;
+          days += d;
+        }
+      }
+      return days;
+    }
+    function countProfitThisYear() {
+      const year = new Date().getFullYear();
+      var total = 0;
+
+      for (var i = 0; i < allbookacp.length; i++) {
+        var b = allbookacp[i];
+        var start = new Date(b.dateRange[0].start);
+
+        if (start.getFullYear() === year) {
+          total += Number(b.totalPrice);
+        }
+      }
+      return total;
+    }
     useEffect(() => {
         (async () => {
         try {
@@ -357,8 +418,12 @@ function Hbook(){
             const bookingstatus = allbooking.filter((item) => item.status != 'accepted' && item.status != 'declined')
             const allaccept = allbooking.filter((item) => item.status == 'accepted')
             setallbook(bookingstatus);
-            setallbookacp(allaccept)
+            setallbookacp(allbooking)
             // add some logic!!!! filter all repeat date amd others
+
+            const response = await axios.get(`http://localhost:5005/listings/${id}`);
+            const all = response.data?.listing || {};
+            setinf(all)
                 
         } catch (err) {
             console.log(err);
@@ -388,18 +453,31 @@ function Hbook(){
     }
     console.log('allbooking',allbook)
     console.log("all accept",allbookacp)
+    console.log("listing information:",inf)
     return(
         
         <div>
             <Button variant="contained" color="primary" onClick={() => navigate('/Host_listings')}>Back</Button><br />
             <div>
-                You have accept:
+              <b>The listing been up online:</b>
+              {' '}
+              {onlineDuration(inf.postedOn)}
+            </div>
+            <div>
+              <b>Days booked this year:</b> {countBookedDaysThisYear()}
+            </div>
+            <div>
+              <b>Total profit this year:</b> ${countProfitThisYear()}
+            </div>
+            <div>
+                History :
                 {allbookacp.length>0?allbookacp.map(item => (
                     <div key={item.id}>
                         <div>
                             Name: {item.owner}
                             Date: {item.dateRange[0].start} to {item.dateRange[0].end}
                             Total price: {item.totalPrice}
+                            Status:{item.status}
                             {/* <button onClick={function () { declineBooking(item.id); }}>decline</button> */}
                             {/* //accept cannot change to decline */}
                         </div>
