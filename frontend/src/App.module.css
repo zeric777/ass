@@ -324,6 +324,43 @@
 .button_cannel:hover{
     background:#eff6ff;
 }
+/*create publish date*/
+.publish_page{
+    display: flex;
+    flex-direction: column;
+    border: 2px solid blue;
+    border-radius: 40px;
+    margin: 20px 20px 20px 20px;
+    padding: 30px;
+    gap: 20px;
+}
+.publish_page h1{
+    margin-bottom: 0px;
+}
+.publish_page h2{
+    margin-top: 10px;
+    color: #6b6b6d;
+}
+.add_date{
+    display: flex;
+    flex-direction: column;
+    border: 1px solid wheat;
+    border-radius: 40px;
+    padding: 20px;
+}
+.publish_low{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 20px;
+}
+.date_line{
+    display: grid;
+    grid-auto-flow: column; 
+    width: 100%;
+    border: 1px solid black;
+    box-sizing: border-box;
+}
 /*mobile*/
 @media(max-width:600px){
     /*title*/
