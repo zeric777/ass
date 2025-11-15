@@ -346,10 +346,12 @@ function Hbook(){
         try {
             const res = await axios.get('http://localhost:5005/bookings',{headers: { Authorization: `Bearer ${token}` },});
             const allbooking = (res.data.bookings || []).filter((item) => item.listingId === id)
-            const allaccept = allbooking.filter((item) => item.states == 'accept')
+            const allaccept = allbooking.filter((item) => item.status == 'accepted')
             setallbook(allbooking);
             setallbookacp(allaccept)
-            // const response = await axios.get(`http://localhost:5005/bookings/accept/${allbooking.id}`,{headers: { Authorization: `Bearer ${token}` },});
+            
+            
+            
 
             
             
@@ -359,7 +361,26 @@ function Hbook(){
         } 
         })();
     }, []);
+    async function acceptBooking(bookingId) {
+        try {
+            const response = await axios.put(`http://localhost:5005/bookings/accept/${bookingId}`,{},{headers: { Authorization: `Bearer ${token}` },});
+            alert('Accept!');
+        } catch (err) {
+            console.log(err);
+            alert(err.response?.data?.error || 'Loading information failed');
+        } 
+    }
+    async function declineBooking(bookingId) {
+        try {
+            const response = await axios.put(`http://localhost:5005/bookings/decline/${bookingId}`,{},{headers: { Authorization: `Bearer ${token}` },});
+            alert('Decline!');
+        } catch (err) {
+            console.log(err);
+            alert(err.response?.data?.error || 'Loading information failed');
+        } 
+    }
     console.log('allbooking',allbook)
+    console.log("all accept",allbookacp)
     return(
         
         <div>
@@ -372,7 +393,8 @@ function Hbook(){
                             Name: {item.owner}
                             Date: {item.dateRange[0].start} to {item.dateRange[0].end}
                             Total price: {item.totalPrice}
-                            <button>decline</button>
+                            {/* <button onClick={function () { declineBooking(item.id); }}>decline</button> */}
+                            {/* //accept cannot change to decline */}
                         </div>
                     </div>
                 )):<div>No accept</div>}
@@ -385,8 +407,8 @@ function Hbook(){
                             Name: {item.owner}
                             Date: {item.dateRange[0].start} to {item.dateRange[0].end}
                             Total price: {item.totalPrice}
-                            <button>accept</button>
-                            <button>decline</button>
+                            <button onClick={function () { acceptBooking(item.id); }}>accept</button>
+                            <button onClick={function () { declineBooking(item.id); }}>decline</button>
                         </div>
                     </div>
                 ))}
