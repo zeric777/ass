@@ -321,8 +321,10 @@ function Hpub() {
         {ranges.map(function (r, i) {
           return (
             <div className={style_list.date_line} key={i}>
-              Start:<input type="date" value={r.start} onChange={function (e) { changeStart(i, e.target.value); }}/>
-              End:<input type="date" value={r.end} onChange={function (e) { changeEnd(i, e.target.value); }}/>
+              <h3>Start:</h3>
+              <input type="date" value={r.start} onChange={function (e) { changeStart(i, e.target.value); }}/>
+              <h3>End:</h3>
+              <input type="date" value={r.end} onChange={function (e) { changeEnd(i, e.target.value); }}/>
               <button type="button" onClick={function () { removeRange(i); }}>Remove</button>
             </div>
           );
@@ -330,11 +332,11 @@ function Hpub() {
       </div>
       
       <div className={style_list.publish_low}>
-        <div>
-          <button type="button" onClick={function () { navigate('/Host_listings'); }}>Back</button>
+        <div className={style_list.public_low_left}>
+          <button className={style_list.low_back} type="button" onClick={function () { navigate('/Host_listings'); }}>Back</button>
           <Link to="/Host_listings" onClick={Unpublish}>Click here to cancel publish!</Link>
         </div>
-        <button type="submit" disabled={saving}>Publish</button>
+        <button className={style_list.low_publish} type="submit" disabled={saving}>Publish</button>
       </div>
     </form>
   );
