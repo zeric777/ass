@@ -551,6 +551,35 @@
 .add_btn:active {
     transform: translateY(0);
 }
+/*booking list*/
+.bk_wrap{
+    max-width: 980px;
+    margin: 24px auto;
+    padding: 20px 16px;
+    background: #fff;
+}
+.bk_header{
+    display:flex; 
+    align-items:center; 
+    gap:12px; 
+    margin-bottom:12px;
+}
+.bk_title{ 
+    margin:0; 
+    font-size:20px; 
+    color:#0f172a; 
+    text-align: center;
+}
+.bk_btn{
+    height: 36px; 
+    padding: 0 14px; 
+    border-radius: 10px; 
+    font-weight: 800;
+    border: 1px solid transparent; 
+    border-color:#cbd5e1; 
+    background:#fff; 
+    color:#0f172a; 
+}
 /*mobile*/
 @media(max-width:600px){
     /*title*/

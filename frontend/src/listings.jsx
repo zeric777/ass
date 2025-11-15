@@ -459,50 +459,50 @@ function Hbook(){
     console.log("all accept",allbookacp)
     console.log("listing information:",inf)
     return(
-        
-        <div>
-            <Button variant="contained" color="primary" onClick={() => navigate('/Host_listings')}>Back</Button><br />
-            <div>
-              <b>The listing been up online:</b>
-              {' '}
-              {onlineDuration(inf.postedOn)}
-            </div>
-            <div>
-              <b>Days booked this year:</b> {countBookedDaysThisYear()}
-            </div>
-            <div>
-              <b>Total profit this year:</b> ${countProfitThisYear()}
-            </div>
-            <div>
-                History :
-                {allbookacp.length>0?allbookacp.map(item => (
-                    <div key={item.id}>
-                        <div>
-                            Name: {item.owner}
-                            Date: {item.dateRange[0].start} to {item.dateRange[0].end}
-                            Total price: {item.totalPrice}
-                            Status:{item.status}
-                            {/* <button onClick={function () { declineBooking(item.id); }}>decline</button> */}
-                            {/* //accept cannot change to decline */}
-                        </div>
-                    </div>
-                )):<div>No accept</div>}
-            </div>
-            <div>
-                Booking confirm
-                {allbook.map(item => (
-                    <div key={item.id}>
-                        <div>
-                            Name: {item.owner}
-                            Date: {item.dateRange[0].start} to {item.dateRange[0].end}
-                            Total price: {item.totalPrice}
-                            <button onClick={function () { acceptBooking(item.id); }}>accept</button>
-                            <button onClick={function () { declineBooking(item.id); }}>decline</button>
-                        </div>
-                    </div>
-                ))}
-            </div>
+      <div className={style_list.bk_wrap}>
+        <div className={style_list.bk_header}>
+          <button className={style_list.bk_btn} onClick={() => navigate('/Host_listings')}>Back</button>
         </div>
+        <h1 className={style_list.bk_title}>Booking Overview</h1>
+        <div>
+          <b>The listing been up online:</b>{' '}{onlineDuration(inf.postedOn)}
+        </div>
+        <div>
+          <b>Days booked this year:</b> {countBookedDaysThisYear()}
+        </div>
+        <div>
+          <b>Total profit this year:</b> ${countProfitThisYear()}
+        </div>
+        <div>
+          History :
+          {allbookacp.length>0?allbookacp.map(item => (
+            <div key={item.id}>
+              <div>
+                Name: {item.owner}
+                Date: {item.dateRange[0].start} to {item.dateRange[0].end}
+                Total price: {item.totalPrice}
+                Status:{item.status}
+                {/* <button onClick={function () { declineBooking(item.id); }}>decline</button> */}
+                {/* //accept cannot change to decline */}
+              </div>
+            </div>
+          )):<div>No accept</div>}
+        </div>
+        <div>
+          <div>Booking confirm</div>
+            {allbook.map(item => (
+              <div key={item.id}>
+                <div>
+                  Name: {item.owner}
+                  Date: {item.dateRange[0].start} to {item.dateRange[0].end}
+                  Total price: {item.totalPrice}
+                  <button onClick={function () { acceptBooking(item.id); }}>accept</button>
+                  <button onClick={function () { declineBooking(item.id); }}>decline</button>
+                </div>
+              </div>
+            ))}
+        </div>
+      </div>
     )
 }
 
