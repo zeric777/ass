@@ -556,6 +556,20 @@ function Hostlist(){
             alert(error.response?.data?.error || 'Something went wrong')
         }
     }
+    async function Unpublish(id) {
+      const token = localStorage.getItem('token');
+      try {
+        await axios.put('http://localhost:5005/listings/unpublish/' + id, {}, {
+          headers: { Authorization: `Bearer ${token}`}
+        });
+        alert('Unpublished!');
+        setrefresh('true')
+        navigate('/Host_listings');
+      } catch (err) {
+        console.log(err);
+        alert((err && err.response && err.response.data && err.response.data.error) || 'Unpublish failed');
+      } 
+    }
   return (
     <div className={style_list.list_total}>
       <div className={style_list.choose_list}>
@@ -580,7 +594,9 @@ function Hostlist(){
             <Button variant="outlined" color="primary" onClick={() => navigate(`/Host_listings/${item.id}/edit`)} >Edit</Button>
             <Button variant="outlined" color="primary" onClick={() => Delete(item.id)} >Delete</Button>
             <Button variant="outlined" color="primary" onClick={() => navigate(`/Host_listings/${item.id}/publish`)} >Publish setting</Button>
+            <Button variant="outlined" color="primary" onClick={() => Unpublish(item.id)} >Unpublish</Button>
             <Button variant="outlined" color="primary" onClick={() => navigate(`/Host_listings/${item.id}/bookstatus`)} >Booking confirm</Button>
+            
           </div>
         ))}
       </div>
