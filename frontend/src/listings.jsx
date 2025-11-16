@@ -657,14 +657,14 @@ function Hostlist(){
       <div className={style_list.homepage}>
         {hlist.map(item => (
           <div key={item.id} className={style_list.each_item}>
-            <h3 style={{margin:'4px 0'}}>{item.title}</h3>
+            <h3>{item.title}</h3>
             <div><b>Property type:</b> {item.metadata.propertyType}</div>
             <div><b>Beds number/Beds Type:</b> {item.metadata.beds} / {item.metadata.type}</div>
             <div><b>Bathrooms number:</b> {item.metadata.bathrooms}</div>
             <div><b>Price(per night):</b> ${item.price}</div>
             {/* <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div> */}
             {item.thumbnail && (
-              <img src={item.thumbnail} alt={item.title} style={{width:200,height:150, marginTop:8, borderRadius:6}} />
+              <img src={item.thumbnail} alt={item.title} />
             )}
             <div><b>Total reviews:</b> {item.reviews.length}</div>
             <div className={style_list.total_btn}>
@@ -725,14 +725,14 @@ function Alllist(){
       <div className={style_list.homepage}>
         {alist.map(item => (
           <div key={item.id} className={style_list.each_item}>
-            <h3 style={{margin:'4px 0'}}>{item.title}</h3>
+            <h3>{item.title}</h3>
             <div><b>Property type:</b> {item.metadata.propertyType}</div>
             <div><b>Beds number/Beds Type:</b> {item.metadata.beds} / {item.metadata.type}</div>
             <div><b>Bathrooms number:</b> {item.metadata.bathrooms}</div>
             <div><b>Price(per night):</b> ${item.price}</div>
             {/* <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div> */}
             {item.thumbnail && (
-              <img src={item.thumbnail} alt={item.title} style={{width:200,height:150, marginTop:8, borderRadius:6}} />
+              <img src={item.thumbnail} alt={item.title}  />
             )}
             <div><b>Total reviews:</b> {item.reviews.length}</div>
           </div>

@@ -121,8 +121,8 @@ function Homelist(){
                 <SearchIcon />
             </IconButton>
         </div>
-        <div className={style_list.sliderWrap} style={{ marginTop: 6 }}>
-            <div className={style_list.sliderHeader} style={{ marginBottom: 4 }}>
+        <div className={style_list.sliderWrap}>
+            <div className={style_list.sliderHeader}>
                 Price range: ${priceRange[0]} — ${priceRange[1]}
             </div>
             <Slider
@@ -153,12 +153,12 @@ function Homelist(){
                 }
                 navigate(`/${item.id}`, { state: { days: d } });
             }}>
-                <h3 style={{margin:'4px 0'}}>{item.title}</h3>
+                <h3>{item.title}</h3>
                 <div>{item.Title}</div>
                 <div><b>Price:</b> ${item.price}(per night)</div>
                 <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div>
                 {item.thumbnail && (
-                <img src={item.thumbnail} alt={item.title} style={{width:200,height:150, marginTop:8, borderRadius:6}} />
+                <img src={item.thumbnail} alt={item.title}  />
                 )}
                 <div>Total reviews: {item.reviews.length}</div>
             </div>
@@ -327,41 +327,51 @@ function Hdetail() {
     return(
         <>
         <Button variant="contained" color="primary" onClick={() => navigate('/')}>Back</Button><br />
-        <div><b>Title:</b> {inf.title}</div>
-        <div><b>Address:</b> 
-        {(inf.address && inf.address.street) ? inf.address.street : ''}{inf.address && inf.address.street ? ', ' : ''}
-        {(inf.address && inf.address.city) ? inf.address.city : ''}{inf.address && inf.address.city ? ', ' : ''}
-        {(inf.address && inf.address.country) ? inf.address.country : ''}
-        </div>
-
-        <div><b>Amenities:</b> 
-        {Array.isArray(inf.metadata && inf.metadata.amenities) ? inf.metadata.amenities.join(', ') : ''}
-        </div>
-
         <div>
-        {Number(days) > 0
-            ? <div><b>Price (per stay):</b> ${Number(inf.price || 0) * Number(days)}</div>
-            : <div><b>Price (per night):</b> ${inf.price || 0}</div>}
+            <b>Title:</b> {inf.title}
         </div>
-
-        <div><b>Property type:</b> {(inf.metadata && inf.metadata.propertyType) || ''}</div>
+        <div>
+            <b>Address:</b> 
+            {(inf.address && inf.address.street) ? inf.address.street : ''}{inf.address && inf.address.street ? ', ' : ''}
+            {(inf.address && inf.address.city) ? inf.address.city : ''}{inf.address && inf.address.city ? ', ' : ''}
+            {(inf.address && inf.address.country) ? inf.address.country : ''}
+        </div>
+        <div>
+            <b>Amenities:</b> 
+            {Array.isArray(inf.metadata && inf.metadata.amenities) ? inf.metadata.amenities.join(', ') : ''}
+        </div>
+        <div>
+            {Number(days) > 0
+                ? <div><b>Price (per stay):</b> ${Number(inf.price || 0) * Number(days)}</div>
+                : <div><b>Price (per night):</b> ${inf.price || 0}</div>}
+        </div>
+        <div>
+            <b>Property type:</b> 
+            {(inf.metadata && inf.metadata.propertyType) || ''}
+        </div>
          {/* <div><b>Reviews:</b> {(inf.reviews) || 'None review'}</div> */}
          <div>
             <b>Reviews:</b>{' '}
             {Array.isArray(inf.reviews) && inf.reviews.length > 0
                 ? inf.reviews.length + ' review(s)'
                 : 'None review'}
-            </div>
+        </div>
 
-            {Array.isArray(inf.reviews) && inf.reviews.map((rv, idx) => (
-            <div key={idx} style={{ border: '1px solid #eee', padding: 6, marginTop: 4 }}>
-                <div><b>Score:</b> {rv.score ?? rv.rating ?? 0}</div>
-                <div><b>Comment:</b> {rv.comment || ''}</div>
-            </div>
-            ))}
-        <div><b>Bedrooms number:</b> {(inf.metadata && inf.metadata.bedrooms) || 0}</div>
-        <div><b>Beds number/Beds Type:</b> {(inf.metadata && inf.metadata.beds) || 0} / {(inf.metadata && inf.metadata.type) || ''}</div>
-        <div><b>Bathrooms number:</b> {(inf.metadata && inf.metadata.bathrooms) || 0}</div>
+        {Array.isArray(inf.reviews) && inf.reviews.map((rv, idx) => (
+        <div key={idx} >
+            <div><b>Score:</b> {rv.score ?? rv.rating ?? 0}</div>
+            <div><b>Comment:</b> {rv.comment || ''}</div>
+        </div>
+        ))}
+        <div>
+            <b>Bedrooms number:</b> {(inf.metadata && inf.metadata.bedrooms) || 0}
+        </div>
+        <div>
+            <b>Beds number/Beds Type:</b> {(inf.metadata && inf.metadata.beds) || 0} / {(inf.metadata && inf.metadata.type) || ''}
+        </div>
+        <div>
+            <b>Bathrooms number:</b> {(inf.metadata && inf.metadata.bathrooms) || 0}
+        </div>
         <div>
             {token ? (
             bookbutton ? (
@@ -385,27 +395,35 @@ function Hdetail() {
                     <div>Available booking date:{available.map((r, i) => (
                         <div key={i}>{r.start} to {r.end}</div>
                     ))}</div>
-                    Date start:<input type="date" value={ranges[0].start} onChange={(e) => {
+                    <h2>Date start:</h2>
+                    <input type="date" value={ranges[0].start} onChange={(e) => {
                         const copy = [...ranges];
                         copy[0].start = e.target.value;
                         setRanges(copy);
-                        }}/>
-                    Date end:<input type="date" value={ranges[0].end} onChange={(e) => {
+                    }}/>
+                    <h2>Date end:</h2>
+                    <input type="date" value={ranges[0].end} onChange={(e) => {
                         const copy = [...ranges];
                         copy[0].end = e.target.value;
                         setRanges(copy);
-                        }}/>
+                    }}/>
                 </div>
-                <button type='submit' onClick={()=>{setbookarea(false);setbookcheck(true);setbookbutton(false)}}>Booing confirm</button>
-                <button onClick={()=>setbookarea(false)}>cancel</button>  
+                <div>
+                    <button type='submit' onClick={()=>{setbookarea(false);setbookcheck(true);setbookbutton(false)}}>Booing confirm</button>
+                    <button onClick={()=>setbookarea(false)}>cancel</button>  
+                </div>
             </div>} 
         {bookcheck && 
             <div>
-                <div>{ranges[0].start} to {ranges[0].end} </div>
-                <div>Total price:{bookprice}$</div>
-                <div>Booking's length:{calcDays()} days</div>
+                <div>
+                    <div>{ranges[0].start} to {ranges[0].end} </div>
+                    <div>Total price:{bookprice}$</div>
+                    <div>Booking's length:{calcDays()} days</div>
+                </div>
+                <div>
                 <button type='submit' onClick={createbooking}>Booking</button>
                 <button onClick={()=>{setbookarea(true);setbookcheck(false);setbookbutton(true)}}>Cancel</button>
+                </div>
             </div>  
             } 
         {bookinformation && 
@@ -426,13 +444,13 @@ function Hdetail() {
         {bookreview && 
             <div>
               <form onSubmit={submitReview}>
-                <div>Score: <input type='number' onChange={(e) => setscore(e.target.value)} /></div>
-                <div>Comment: <input onChange={(e) => setcomment(e.target.value)} /></div>
+                <div>
+                    <div>Score: <input type='number' onChange={(e) => setscore(e.target.value)} /></div>
+                    <div>Comment: <input onChange={(e) => setcomment(e.target.value)} /></div>
+                </div>
                 <button type='submit'>post</button>
               </form>
-            </div>}
-         
-            
+            </div>}   
         </>
     )
 }

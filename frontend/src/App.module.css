@@ -306,6 +306,13 @@
 .each_item:hover{
     transform: translateY(-5px) scale(1.03);
 }
+.each_item img{
+    max-width: 100%;   
+    height: auto;      
+    display: block;    
+    border-radius: 8px;
+    margin-top: 8px;
+}
 .createBtn{
     display:inline-flex;
     align-items:center;
@@ -681,6 +688,8 @@
     background:#fee2e2; 
     border-color:#fca5a5; 
 }
+/*inf in homepage*/
+
 /*mobile*/
 @media(max-width:600px){
     /*title*/
