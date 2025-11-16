@@ -767,30 +767,7 @@
     margin: 0;
     border: 1px solid #eef2ff;
 }
-.book_check{
-  margin-top: 12px;
-  padding: 12px;
-  border:1px solid #e5e7eb;
-  border-radius:12px;
-  background:#fff;
-}
-.check_top{
-  display:grid;
-  grid-template-columns: 1fr 1fr 1fr; 
-  gap: 10px;
-}
-.check_top > div{
-  border:1px solid #eef2ff;
-  background:#f8fbff;
-  border-radius:10px;
-  padding:10px 12px;
-}
-.check_actions{
-  display:flex;
-  gap:8px;
-  justify-content:flex-end;
-  margin-top:10px;
-}
+
 /*mobile*/
 @media(max-width:600px){
     /*title*/
