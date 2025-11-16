@@ -192,6 +192,9 @@ function Hdetail() {
   const [available,setavailable] = useState([]);
   const location = useLocation();
   const days = location.state?.days;
+  if (token==''){
+    return(<div>Please login in</div>)
+  }
   console.log('days',days)
   function changeStart(i, value) {
     const next = ranges.slice();
