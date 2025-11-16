@@ -635,6 +635,52 @@
     border-radius:10px;
     background:#fff;
 }
+.bk_name{ 
+    font-weight:800; 
+    color:#0f172a; 
+}
+.bk_date{ 
+    color:#475569; 
+}
+.bk_price{ 
+    font-weight:800; 
+    color:#0f172a; 
+}
+.bk_status{
+    font-weight:800; 
+    color:#1e6ae1; 
+}
+.bk_btns{
+    display:flex; 
+    gap:8px; 
+    justify-content:flex-end; 
+}
+.bk_btn_accept{
+    height:34px; 
+    padding:0 14px; 
+    border-radius:10px; 
+    font-weight:800;
+    background:#1e6ae1; 
+    border:1px solid #1e6ae1; 
+    color:#fff;
+}
+.bk_btn_accept:hover{ 
+    background:#1656b8; 
+    border-color:#1656b8; 
+}
+.bk_btn_decline{
+  height:34px; 
+  padding:0 14px; 
+  border-radius:10px; 
+  font-weight:800;
+  background:#fff5f5; 
+  border:1px solid #fecaca; 
+  color:#b91c1c;
+}
+.bk_btn_decline:hover{ 
+    background:#fee2e2; 
+    border-color:#fca5a5; 
+}
 /*mobile*/
 @media(max-width:600px){
     /*title*/

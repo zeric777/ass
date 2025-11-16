@@ -479,14 +479,12 @@ function Hbook(){
           <h2>History :</h2>
           {allbookacp.length>0?allbookacp.map(item => (
             <div key={item.id} className={style_list.bk_row}>
-              <div>
-                Name: {item.owner}
-                Date: {item.dateRange[0].start} to {item.dateRange[0].end}
-                Total price: {item.totalPrice}
-                Status:{item.status}
-                {/* <button onClick={function () { declineBooking(item.id); }}>decline</button> */}
-                {/* //accept cannot change to decline */}
-              </div>
+              <div className={style_list.bk_name}>Name: {item.owner}</div>
+              <div className={style_list.bk_date}>Date: {item.dateRange[0].start} to {item.dateRange[0].end}</div>
+              <div className={style_list.bk_price}>Total price: {item.totalPrice}</div>
+              <div className={style_list.bk_status}>Status:{item.status}</div>
+              {/* <button onClick={function () { declineBooking(item.id); }}>decline</button> */}
+              {/* //accept cannot change to decline */}
             </div>
           )):<div>No accept</div>}
         </div>
@@ -494,12 +492,12 @@ function Hbook(){
           <h2>Booking confirm:</h2>
           {allbook.map(item => (
             <div key={item.id} className={style_list.bk_row}>
-              <div>
-                Name: {item.owner}
-                Date: {item.dateRange[0].start} to {item.dateRange[0].end}
-                Total price: {item.totalPrice}
-                <button onClick={function () { acceptBooking(item.id); }}>accept</button>
-                <button onClick={function () { declineBooking(item.id); }}>decline</button>
+              <div className={style_list.bk_name}>Name: {item.owner}</div>
+              <div className={style_list.bk_date}>Date: {item.dateRange[0].start} to {item.dateRange[0].end}</div>
+              <div className={style_list.bk_price}>Total price: {item.totalPrice}</div>
+              <div className={style_list.bk_btns}>
+                <button className={style_list.bk_btn_accept} onClick={function () { acceptBooking(item.id); }}>accept</button>
+                <button className={style_list.bk_btn_decline} onClick={function () { declineBooking(item.id); }}>decline</button>
               </div>
             </div>
           ))}
