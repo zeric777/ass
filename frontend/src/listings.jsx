@@ -464,19 +464,21 @@ function Hbook(){
           <button className={style_list.bk_btn} onClick={() => navigate('/Host_listings')}>Back</button>
         </div>
         <h1 className={style_list.bk_title}>Booking Overview</h1>
-        <div>
-          <b>The listing been up online:</b>{' '}{onlineDuration(inf.postedOn)}
+        <div className={style_list.bk_inf}>
+          <div>
+            <b>The listing been up online:</b>{' '}{onlineDuration(inf.postedOn)}
+          </div>
+          <div>
+            <b>Days booked this year:</b> {countBookedDaysThisYear()}
+          </div>
+          <div>
+            <b>Total profit this year:</b> ${countProfitThisYear()}
+          </div>
         </div>
-        <div>
-          <b>Days booked this year:</b> {countBookedDaysThisYear()}
-        </div>
-        <div>
-          <b>Total profit this year:</b> ${countProfitThisYear()}
-        </div>
-        <div>
-          History :
+        <div className={style_list.bk_his}>
+          <h2>History :</h2>
           {allbookacp.length>0?allbookacp.map(item => (
-            <div key={item.id}>
+            <div key={item.id} className={style_list.bk_row}>
               <div>
                 Name: {item.owner}
                 Date: {item.dateRange[0].start} to {item.dateRange[0].end}
@@ -488,19 +490,19 @@ function Hbook(){
             </div>
           )):<div>No accept</div>}
         </div>
-        <div>
-          <div>Booking confirm</div>
-            {allbook.map(item => (
-              <div key={item.id}>
-                <div>
-                  Name: {item.owner}
-                  Date: {item.dateRange[0].start} to {item.dateRange[0].end}
-                  Total price: {item.totalPrice}
-                  <button onClick={function () { acceptBooking(item.id); }}>accept</button>
-                  <button onClick={function () { declineBooking(item.id); }}>decline</button>
-                </div>
+        <div className={style_list.bk_con}>
+          <h2>Booking confirm:</h2>
+          {allbook.map(item => (
+            <div key={item.id} className={style_list.bk_row}>
+              <div>
+                Name: {item.owner}
+                Date: {item.dateRange[0].start} to {item.dateRange[0].end}
+                Total price: {item.totalPrice}
+                <button onClick={function () { acceptBooking(item.id); }}>accept</button>
+                <button onClick={function () { declineBooking(item.id); }}>decline</button>
               </div>
-            ))}
+            </div>
+          ))}
         </div>
       </div>
     )

@@ -553,16 +553,21 @@
 }
 /*booking list*/
 .bk_wrap{
-    max-width: 980px;
-    margin: 24px auto;
-    padding: 20px 16px;
-    background: #fff;
+    display:flex; 
+    flex-direction:column;
+    max-width:980px; 
+    margin:24px auto; 
+    padding:20px 16px;
+    background:#fff;
+    border:1px solid #eef2ff;           
+    border-radius:16px;
+    box-shadow:0 12px 36px rgba(17,24,39,.06);
+    gap:16px;
 }
 .bk_header{
     display:flex; 
     align-items:center; 
     gap:12px; 
-    margin-bottom:12px;
 }
 .bk_title{ 
     margin:0; 
@@ -575,10 +580,60 @@
     padding: 0 14px; 
     border-radius: 10px; 
     font-weight: 800;
-    border: 1px solid transparent; 
+    border: 1px solid #cbd5e1; 
     border-color:#cbd5e1; 
     background:#fff; 
     color:#0f172a; 
+}
+.bk_btn:hover{ 
+    background:#f8fafc; 
+}
+.bk_inf{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    background: transparent;
+    padding: 0;
+}
+.bk_inf > div{
+    border:1px solid #eef2ff;
+    background:#f8fafc;
+    border-radius:12px;
+    padding:12px 14px;
+}
+.bk_his{
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    padding:14px;
+    background:#fff;
+}
+.bk_his h2{
+    margin:0 0 10px 0;
+    font-size:18px; 
+    color:#0f172a; 
+    font-weight:800;
+}
+.bk_con{
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    padding:14px;
+    background:#fff;
+}
+.bk_con h2{
+    margin:0 0 10px 0;
+    font-size:18px; 
+    color:#0f172a; 
+    font-weight:800;
+}
+.bk_row{
+    display:grid;
+    grid-template-columns: 1.2fr 1.8fr 0.8fr auto; /* 可按需要微调 */
+    align-items:center;
+    gap:10px;
+    padding:10px 8px;
+    border:1px solid #f1f5f9;
+    border-radius:10px;
+    background:#fff;
 }
 /*mobile*/
 @media(max-width:600px){
