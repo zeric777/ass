@@ -836,4 +836,81 @@
         padding: 0 14px;
         font-size: 14px;
     }
+    /*booking list*/
+    .bk_wrap{
+        margin: 16px 12px;
+        padding: 14px 12px;
+        gap: 12px;
+        border-radius: 14px;
+    }
+    .bk_title{
+        font-size: 18px;
+    }
+    .bk_header{ 
+        gap: 8px; 
+    }
+    .bk_btn{ 
+        height: 32px; 
+        padding: 0 12px; 
+        border-radius: 8px; 
+    }
+    .bk_inf{
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .bk_inf > div{
+        padding: 10px 12px;
+    }
+    .bk_his{
+        padding: 12px;
+        border-radius: 10px;
+    }
+    .bk_con{
+        padding: 12px;
+        border-radius: 10px;
+    }
+    .bk_his h2{ 
+        font-size: 16px; 
+        margin-bottom: 8px; 
+    }
+    .bk_con h2{
+        font-size: 16px; 
+        margin-bottom: 8px; 
+    }
+    .bk_row{
+        grid-template-columns: 1fr;  
+        gap: 6px;
+        padding: 10px;
+    }
+
+    .bk_name{ 
+        font-size: 14px; 
+    }
+    .bk_date{ 
+        font-size: 13px; 
+        color:#475569; 
+    }
+    .bk_price{ 
+        font-size: 14px; 
+    }
+    .bk_status{ 
+        font-size: 13px; 
+    }
+    .bk_btns{
+        justify-content: stretch;
+        gap: 8px;
+        margin-top: 4px;
+    }
+    .bk_btn_accept, .bk_btn_decline{
+        flex: 1 1 0;
+        height: 40px;               
+        padding: 0 12px;
+        border-radius: 10px;
+    }
+    .bk_name{
+        overflow-wrap: anywhere;      
+    }
+    .bk_date{
+        overflow-wrap: anywhere;      
+    }
 }
