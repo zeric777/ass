@@ -791,6 +791,50 @@
   justify-content:flex-end;
   margin-top:10px;
 }
+.book_info{
+    margin-top: 12px;
+    padding: 12px;
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    background:#fff;
+}
+.book_info h3{
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    color:#0f172a;
+}
+.book_item{
+    display:grid;
+    grid-template-columns: 1.2fr 1.6fr 1fr 1fr; 
+    align-items: center;
+    gap: 10px;
+    padding: 10px 8px;
+    border:1px solid #f1f5f9;
+    border-radius:10px;
+    background:#fff;
+    margin-top: 6px;
+}
+.review_form{
+    margin-top: 12px;
+    padding: 12px;
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    background:#fff;
+}
+.review_fields{
+    display:grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.review_fields input{
+    flex:1;
+    height: 36px;
+    border:1px solid #e5e7eb;
+    border-radius:10px;
+    padding: 0 10px;
+    box-sizing: border-box;
+}
 /*mobile*/
 @media(max-width:600px){
     /*title*/

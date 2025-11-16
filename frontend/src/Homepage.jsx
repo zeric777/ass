@@ -427,29 +427,27 @@ function Hdetail() {
                 </div>  
                 } 
             {bookinformation && 
-                <div>
-                    <div>You have booked</div>
+                <div className={style_list.book_info}>
+                    <h3>You have booked</h3>
                     {allbook.map(item => (
-                        <div key={item.id}>
-                            <div>
-                                Name: {item.owner}
-                                Date: {item.dateRange[0].start} to {item.dateRange[0].end}
-                                Total price: {item.totalPrice}
-                                Status:{item.status}
-                            </div>
+                        <div key={item.id} className={style_list.book_item}>
+                            <div>Name: {item.owner}</div>
+                            <div>Date: {item.dateRange[0].start} to {item.dateRange[0].end}</div>
+                            <div>Total price: {item.totalPrice}</div>
+                            <div>Status:{item.status}</div>
                         </div>
                     ))}
                 </div>
                 }
             {bookreview && 
-                <div>
-                <form onSubmit={submitReview}>
-                    <div>
-                        <div>Score: <input type='number' onChange={(e) => setscore(e.target.value)} /></div>
-                        <div>Comment: <input onChange={(e) => setcomment(e.target.value)} /></div>
-                    </div>
-                    <button type='submit'>post</button>
-                </form>
+                <div className={style_list.review_form}>
+                    <form onSubmit={submitReview}>
+                        <div className={style_list.review_fields}>
+                            <div>Score: <input type='number' onChange={(e) => setscore(e.target.value)} /></div>
+                            <div>Comment: <input onChange={(e) => setcomment(e.target.value)} /></div>
+                        </div>
+                        <button type='submit'>post</button>
+                    </form>
                 </div>}   
         </div>
     )
