@@ -323,135 +323,135 @@ function Hdetail() {
         } 
     }
 
-
     return(
-        <>
-        <Button variant="contained" color="primary" onClick={() => navigate('/')}>Back</Button><br />
-        <div>
-            <b>Title:</b> {inf.title}
-        </div>
-        <div>
-            <b>Address:</b> 
-            {(inf.address && inf.address.street) ? inf.address.street : ''}{inf.address && inf.address.street ? ', ' : ''}
-            {(inf.address && inf.address.city) ? inf.address.city : ''}{inf.address && inf.address.city ? ', ' : ''}
-            {(inf.address && inf.address.country) ? inf.address.country : ''}
-        </div>
-        <div>
-            <b>Amenities:</b> 
-            {Array.isArray(inf.metadata && inf.metadata.amenities) ? inf.metadata.amenities.join(', ') : ''}
-        </div>
-        <div>
-            {Number(days) > 0
-                ? <div><b>Price (per stay):</b> ${Number(inf.price || 0) * Number(days)}</div>
-                : <div><b>Price (per night):</b> ${inf.price || 0}</div>}
-        </div>
-        <div>
-            <b>Property type:</b> 
-            {(inf.metadata && inf.metadata.propertyType) || ''}
-        </div>
-         {/* <div><b>Reviews:</b> {(inf.reviews) || 'None review'}</div> */}
-         <div>
-            <b>Reviews:</b>{' '}
-            {Array.isArray(inf.reviews) && inf.reviews.length > 0
-                ? inf.reviews.length + ' review(s)'
-                : 'None review'}
-        </div>
-
-        {Array.isArray(inf.reviews) && inf.reviews.map((rv, idx) => (
-        <div key={idx} >
-            <div><b>Score:</b> {rv.score ?? rv.rating ?? 0}</div>
-            <div><b>Comment:</b> {rv.comment || ''}</div>
-        </div>
-        ))}
-        <div>
-            <b>Bedrooms number:</b> {(inf.metadata && inf.metadata.bedrooms) || 0}
-        </div>
-        <div>
-            <b>Beds number/Beds Type:</b> {(inf.metadata && inf.metadata.beds) || 0} / {(inf.metadata && inf.metadata.type) || ''}
-        </div>
-        <div>
-            <b>Bathrooms number:</b> {(inf.metadata && inf.metadata.bathrooms) || 0}
-        </div>
-        <div>
-            {token ? (
-            bookbutton ? (
-                <Button
-                variant="contained"
-                color="primary"
-                onClick={() => setbookarea(true)}
-                >
-                Booking now
-                </Button>
-            ) : (<div><b>Booking confirm</b></div>)
-            ) : (
-            <div>
-                <Link to="/Login">Please login for booking!</Link>
-            </div>
-            )}
-        </div> 
-        {bookarea && 
-            <div>
+        <div className={style_list.comment_page}>
+            <button onClick={() => navigate('/')}>Back</button>
+            <div className={style_list.page_high}>
                 <div>
-                    <div>Available booking date:{available.map((r, i) => (
-                        <div key={i}>{r.start} to {r.end}</div>
-                    ))}</div>
-                    <h2>Date start:</h2>
-                    <input type="date" value={ranges[0].start} onChange={(e) => {
-                        const copy = [...ranges];
-                        copy[0].start = e.target.value;
-                        setRanges(copy);
-                    }}/>
-                    <h2>Date end:</h2>
-                    <input type="date" value={ranges[0].end} onChange={(e) => {
-                        const copy = [...ranges];
-                        copy[0].end = e.target.value;
-                        setRanges(copy);
-                    }}/>
+                    <b>Title:</b> {inf.title}
                 </div>
                 <div>
-                    <button type='submit' onClick={()=>{setbookarea(false);setbookcheck(true);setbookbutton(false)}}>Booing confirm</button>
-                    <button onClick={()=>setbookarea(false)}>cancel</button>  
-                </div>
-            </div>} 
-        {bookcheck && 
-            <div>
-                <div>
-                    <div>{ranges[0].start} to {ranges[0].end} </div>
-                    <div>Total price:{bookprice}$</div>
-                    <div>Booking's length:{calcDays()} days</div>
+                    <b>Address:</b> 
+                    {(inf.address && inf.address.street) ? inf.address.street : ''}{inf.address && inf.address.street ? ', ' : ''}
+                    {(inf.address && inf.address.city) ? inf.address.city : ''}{inf.address && inf.address.city ? ', ' : ''}
+                    {(inf.address && inf.address.country) ? inf.address.country : ''}
                 </div>
                 <div>
-                <button type='submit' onClick={createbooking}>Booking</button>
-                <button onClick={()=>{setbookarea(true);setbookcheck(false);setbookbutton(true)}}>Cancel</button>
+                    <b>Amenities:</b> 
+                    {Array.isArray(inf.metadata && inf.metadata.amenities) ? inf.metadata.amenities.join(', ') : ''}
                 </div>
-            </div>  
-            } 
-        {bookinformation && 
-            <div>
-                <div>You have booked</div>
-                {allbook.map(item => (
-                    <div key={item.id}>
-                        <div>
-                            Name: {item.owner}
-                            Date: {item.dateRange[0].start} to {item.dateRange[0].end}
-                            Total price: {item.totalPrice}
-                            Status:{item.status}
+                <div>
+                    {Number(days) > 0
+                        ? <div>
+                            <b>Price (per stay):</b> ${Number(inf.price || 0) * Number(days)}
                         </div>
-                    </div>
-                ))}
-            </div>
-            }
-        {bookreview && 
-            <div>
-              <form onSubmit={submitReview}>
-                <div>
-                    <div>Score: <input type='number' onChange={(e) => setscore(e.target.value)} /></div>
-                    <div>Comment: <input onChange={(e) => setcomment(e.target.value)} /></div>
+                        : <div>
+                            <b>Price (per night):</b> ${inf.price || 0}
+                        </div>}
                 </div>
-                <button type='submit'>post</button>
-              </form>
-            </div>}   
-        </>
+                <div>
+                    <b>Property type:</b> 
+                    {(inf.metadata && inf.metadata.propertyType) || ''}
+                </div>
+                {/* <div><b>Reviews:</b> {(inf.reviews) || 'None review'}</div> */}
+                <div>
+                    <b>Reviews:</b>{' '}
+                    {Array.isArray(inf.reviews) && inf.reviews.length > 0
+                        ? inf.reviews.length + ' review(s)'
+                        : 'None review'}
+                </div>
+
+                {Array.isArray(inf.reviews) && inf.reviews.map((rv, idx) => (
+                <div key={idx} >
+                    <div><b>Score:</b> {rv.score ?? rv.rating ?? 0}</div>
+                    <div><b>Comment:</b> {rv.comment || ''}</div>
+                </div>
+                ))}
+                <div>
+                    <b>Bedrooms number:</b> {(inf.metadata && inf.metadata.bedrooms) || 0}
+                </div>
+                <div>
+                    <b>Beds number/Beds Type:</b> {(inf.metadata && inf.metadata.beds) || 0} / {(inf.metadata && inf.metadata.type) || ''}
+                </div>
+                <div>
+                    <b>Bathrooms number:</b> {(inf.metadata && inf.metadata.bathrooms) || 0}
+                </div>
+            </div>
+            <div className={style_list.book_now}>
+                {token ? (
+                bookbutton ? (
+                    <button onClick={() => setbookarea(true)}>Booking now</button>
+                ) : (<div><b>Booking confirm</b></div>)
+                ) : (
+                <div>
+                    <Link to="/Login">Please login for booking!</Link>
+                </div>
+                )}
+            </div> 
+            {bookarea && 
+                <div className={style_list.book_now_show}>
+                    <div className={style_list.show_high}>
+                        <div className={style_list.avail}>Available booking date:{available.map((r, i) => (
+                            <h5 key={i}>{r.start} to {r.end}</h5>
+                        ))}
+                        </div>
+                        <h2>Date start:</h2>
+                        <input type="date" value={ranges[0].start} onChange={(e) => {
+                            const copy = [...ranges];
+                            copy[0].start = e.target.value;
+                            setRanges(copy);
+                        }}/>
+                        <h2>Date end:</h2>
+                        <input type="date" value={ranges[0].end} onChange={(e) => {
+                            const copy = [...ranges];
+                            copy[0].end = e.target.value;
+                            setRanges(copy);
+                        }}/>
+                    </div>
+                    <div className={style_list.show_low}>
+                        <button type='submit' onClick={()=>{setbookarea(false);setbookcheck(true);setbookbutton(false)}}>Booing confirm</button>
+                        <button onClick={()=>setbookarea(false)}>cancel</button>  
+                    </div>
+                </div>} 
+            {bookcheck && 
+                <div className={style_list.book_check}>
+                    <div className={style_list.check_top}>
+                        <div>{ranges[0].start} to {ranges[0].end} </div>
+                        <div>Total price:{bookprice}$</div>
+                        <div>Booking's length:{calcDays()} days</div>
+                    </div>
+                    <div className={style_list.check_actions}>
+                        <button type='submit' onClick={createbooking}>Booking</button>
+                        <button onClick={()=>{setbookarea(true);setbookcheck(false);setbookbutton(true)}}>Cancel</button>
+                    </div>
+                </div>  
+                } 
+            {bookinformation && 
+                <div>
+                    <div>You have booked</div>
+                    {allbook.map(item => (
+                        <div key={item.id}>
+                            <div>
+                                Name: {item.owner}
+                                Date: {item.dateRange[0].start} to {item.dateRange[0].end}
+                                Total price: {item.totalPrice}
+                                Status:{item.status}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+                }
+            {bookreview && 
+                <div>
+                <form onSubmit={submitReview}>
+                    <div>
+                        <div>Score: <input type='number' onChange={(e) => setscore(e.target.value)} /></div>
+                        <div>Comment: <input onChange={(e) => setcomment(e.target.value)} /></div>
+                    </div>
+                    <button type='submit'>post</button>
+                </form>
+                </div>}   
+        </div>
     )
 }
 export {Homelist,Hdetail}

@@ -676,20 +676,121 @@
     border-color:#1656b8; 
 }
 .bk_btn_decline{
-  height:34px; 
-  padding:0 14px; 
-  border-radius:10px; 
-  font-weight:800;
-  background:#fff5f5; 
-  border:1px solid #fecaca; 
-  color:#b91c1c;
+    height:34px; 
+    padding:0 14px; 
+    border-radius:10px; 
+    font-weight:800;
+    background:#fff5f5; 
+    border:1px solid #fecaca; 
+    color:#b91c1c;
 }
 .bk_btn_decline:hover{ 
     background:#fee2e2; 
     border-color:#fca5a5; 
 }
-/*inf in homepage*/
-
+/*booking comment page*/
+.comment_page{
+    max-width: 1280px;
+    margin: 24px auto;
+    padding: 20px 16px;
+    background:#fff;
+    border:1px solid #eef2ff;        
+    border-radius:16px;
+}
+.comment_page button{
+    height:34px; 
+    padding:0 14px; 
+    border-radius:10px; 
+    font-weight:800;
+    background:#1e6ae1; 
+    border:1px solid #1e6ae1; 
+    color:#fff;
+    margin-bottom: 10px;
+}
+.comment_page button:hover{ 
+    background:#1656b8; 
+    border-color:#1656b8; 
+}
+.page_high{
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;   
+    gap: 12px;
+    border: 1px solid #eef2ff;
+    border-radius: 20px;
+    padding: 5px;
+}
+.page_high > div{
+    border:1px solid #eef2ff;
+    border-radius:12px;
+    background:#f8fbff;
+    padding:10px 12px;
+}
+.book_now{
+    margin: 8px 0 2px;
+    padding: 10px 12px;
+    border:1px solid transparent;
+}
+.book_now_show{
+    display: flex;
+    flex-direction: column;
+}
+.show_high{
+    border: 1px solid #eef2ff;
+    background-color: #fff;
+}
+.show_low{
+    display: flex;
+    padding: 15px 15px 0 0;
+    border: 1px solid transparent;
+    background-color: #fff;
+    justify-content: space-between;
+}
+.show_high h2{
+    font-size: 20px;
+    font-weight: 600;
+}
+.show_high input{
+    width: 100%;
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #fff;
+    color: #111827;
+    box-sizing: border-box;
+}
+.avail{
+    font-size: 16px;
+    font-weight: 400;
+}
+.avail h5{
+    margin: 0;
+    border: 1px solid #eef2ff;
+}
+.book_check{
+  margin-top: 12px;
+  padding: 12px;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  background:#fff;
+}
+.check_top{
+  display:grid;
+  grid-template-columns: 1fr 1fr 1fr; 
+  gap: 10px;
+}
+.check_top > div{
+  border:1px solid #eef2ff;
+  background:#f8fbff;
+  border-radius:10px;
+  padding:10px 12px;
+}
+.check_actions{
+  display:flex;
+  gap:8px;
+  justify-content:flex-end;
+  margin-top:10px;
+}
 /*mobile*/
 @media(max-width:600px){
     /*title*/
