@@ -1206,4 +1206,57 @@
     .other_button button{
         height: 44px;                
     }
+    /*create list page*/
+    .create_total{ 
+        padding: 12px; 
+    }
+    .create{
+        padding: 16px;
+        gap: 14px;
+        border-radius: 12px;
+    }
+    .create_input{
+        grid-template-columns: 1fr;  
+        row-gap: 12px;
+    }
+    .input_side > div{
+        grid-template-columns: 1fr;   
+        row-gap: 8px;
+    }
+    .button_total{
+        flex-direction: column;
+        gap: 8px;
+    }
+    .button_submit{
+        height: 40px;
+        width: 100%;
+    }
+    .button_cannel{
+        height: 40px;
+        width: 100%;
+    }
+    .profitFrame{
+        margin: 10px 12px;
+        padding: 8px 10px;
+        border-radius: 10px;
+    }
+    /*login*/
+    .login{
+        padding: 16px;
+        min-height: calc(100vh - 60px);
+    }
+    .register{
+        padding: 16px;
+        min-height: calc(100vh - 60px);
+    }
+    .login_emailandpassword{
+        padding: 6px 10px;
+    }
+    .register_fullin{
+        padding: 6px 10px;
+    }
+    .word_style{
+        font-size: 20px;
+        padding: 4px 0;
+    }
 }
