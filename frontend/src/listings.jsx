@@ -33,6 +33,9 @@ function Hcreate() {
       alert('Please fill in Title, Price, and Property Type');
       return;
     }
+    const bathroomsNum = bathrooms === '' ? 0 : Number(bathrooms);
+    const bedroomsNum  = bedrooms  === '' ? 0 : Number(bedrooms);
+    const bedsNum      = beds      === '' ? 0 : Number(beds);
     const body = {
       title: title,
       address: {street: street,city: city,country: country,},
@@ -40,9 +43,9 @@ function Hcreate() {
       thumbnail: thumbnail ? thumbnail : 'https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg',
       metadata: {
         propertyType: propertyType,
-        bathrooms: Number(bathrooms) || 0,
-        bedrooms: bedrooms||0,
-        beds:beds || 0 ,
+        bathrooms: bathroomsNum,
+        bedrooms: bedroomsNum,
+        beds: bedsNum,
         type:bedtype||'Single',
         amenities: amenities ? amenities.split(',') : [],
         youtubeUrl: youtubeUrl,
