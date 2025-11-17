@@ -84,7 +84,7 @@ function Hcreate() {
             <div>Bathrooms: <input type="number" value={bathrooms} onChange={(e) => setBathrooms(e.target.value)} /></div>
             <div>Number of bedrooms: <input type="number" value={bedrooms} onChange={(e) => setBedrooms(e.target.value)} /></div>
             <div>Number of beds: <input type="number" value={beds} onChange={(e) => setBeds(e.target.value)} />
-                type:<input value={bedtype} onChange={(e) => setBedtype(e.target.value)} />
+                Bed type:<input value={bedtype} onChange={(e) => setBedtype(e.target.value)} />
             </div>
             <div>Amenities (comma separated): <input value={amenities} onChange={(e) => setAmenities(e.target.value)} /></div>
             <div>YouTube embed URL (optional): <input value={youtubeUrl} onChange={(e) => setYoutubeUrl(e.target.value)} /></div>
@@ -131,7 +131,7 @@ function Hedit(){
             setThumbnail(all.thumbnail || '');
 
             const meta = all.metadata || {};
-            setPropertyType(meta.propertyType || '');
+            setPropertyType(meta.propertyType || 'House');
             setBathrooms(meta.bathrooms ?? '');
             setBedrooms(meta.bedrooms ?? '');
             setBeds(meta.beds ?? '');
@@ -195,7 +195,7 @@ function Hedit(){
               <div>Bathrooms: <input type="number" value={bathrooms} onChange={(e) => setBathrooms(e.target.value)} /></div>
               <div>Number of bedrooms: <input type="number" value={bedrooms} onChange={(e) => setBedrooms(e.target.value)} /></div>
               <div>Number of beds: <input type="number" value={beds} onChange={(e) => setBeds(e.target.value)} />
-                  type:<input value={bedtype} onChange={(e) => setBedtype(e.target.value)} />
+                  Bed type:<input value={bedtype} onChange={(e) => setBedtype(e.target.value)} />
               </div>
               <div>Amenities (comma separated): <input value={amenities} onChange={(e) => setAmenities(e.target.value)} /></div>
               <div>YouTube embed URL (optional): <input value={youtubeUrl} onChange={(e) => setYoutubeUrl(e.target.value)} /></div>
@@ -261,8 +261,10 @@ function Hpub() {
       alert('Please add at least one date range.');
       return false;
     }
+
+
     for (var i = 0; i < ranges.length; i++) {
-      const r = ranges[i];
+      var r = ranges[i];
       if (!r.start || !r.end) {
         alert('Date range ' + (i + 1) + ': start/end required.');
         return false;
@@ -272,13 +274,43 @@ function Hpub() {
         return false;
       }
     }
+
+
+    var sorted = ranges.slice().sort(function (a, b) {
+      return new Date(a.start) - new Date(b.start);
+    });
+
+    for (var j = 1; j < sorted.length; j++) {
+      var prevEnd = new Date(sorted[j - 1].end);
+      var curStart = new Date(sorted[j].start);
+
+      if (curStart < prevEnd) {
+        alert(
+          'Date ranges overlap or touch: "' +
+            sorted[j - 1].start +
+            ' to ' +
+            sorted[j - 1].end +
+            '" and "' +
+            sorted[j].start +
+            ' to ' +
+            sorted[j].end +
+            '".'
+        );
+        return false;
+      }
+    }
+
     return true;
   }
+
 
   async function Publish(e) {
     e.preventDefault();
     setSaving(true);
-    if (!isValid()) return;
+    if (!isValid()) {
+      setSaving(false);   
+      return;
+    }
 
     const body = { availability: ranges.map(function (r) {
       return { start: r.start, end: r.end };
@@ -757,7 +789,9 @@ function Alllist(){
       </div>
       <h2>All Listings</h2>
       <div className={style_list.homepage}>
-        {alist.map(item => (
+        {alist.map(item => {
+          const avg = getAverageRating(item.reviews);
+        return (
           <div key={item.id} className={style_list.each_item}>
             <h3>{item.title}</h3>
             <div><b>Property type:</b> {item.metadata.propertyType}</div>
@@ -768,9 +802,26 @@ function Alllist(){
             {item.thumbnail && (
               <img src={item.thumbnail} alt={item.title}  />
             )}
+            <div style={{ margin: '6px 0' }}>
+              <b>Rating:</b>{" "}
+              {item.reviews.length > 0 ? (
+                <>
+                  <Rating
+                    style={{ maxWidth: 120 }}
+                    value={avg}
+                    readOnly
+                  />
+                  <span style={{ marginLeft: 4 }}>
+                    {avg.toFixed(1)} / 5
+                  </span>
+                </>
+              ) : (
+                "No rating yet"
+              )}
+            </div>
             <div><b>Total reviews:</b> {item.reviews.length}</div>
           </div>
-        ))}
+        )})}
       </div>
     </div>
   );
