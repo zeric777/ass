@@ -306,12 +306,17 @@
 .each_item:hover{
     transform: translateY(-5px) scale(1.03);
 }
-.each_item img{
-    max-width: 100%;   
-    height: auto;      
-    display: block;    
+.box{
+    width: 100%;
+    aspect-ratio: 4 / 3;   
+    overflow: hidden;
     border-radius: 8px;
-    margin-top: 8px;
+}
+.box img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;     
+    display: block;
 }
 .createBtn{
     display:inline-flex;
