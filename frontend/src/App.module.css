@@ -934,6 +934,11 @@
     flex-direction: column;
     gap: 10px;                
 }
+.bk_warning {
+  color: #c62828;
+  font-weight: bold;
+  margin-top: 4px;
+}
 
 /*mobile*/
 @media(max-width:600px){

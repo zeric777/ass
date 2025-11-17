@@ -374,7 +374,7 @@ function Hdetail() {
             alert(err.response?.data?.error || 'Loading information failed');
         } 
         })();
-    }, []);
+    }, [bookcheck,bookarea]);
     console.log('avail',available)
     console.log('booking',bookinf)
     console.log('mybook',allbook)

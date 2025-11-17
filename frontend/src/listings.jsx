@@ -451,6 +451,30 @@ function Hbook(){
       }
       return total;
     }
+    function rangesOverlap(aStart, aEnd, bStart, bEnd) {
+      const s1 = new Date(aStart);
+      const e1 = new Date(aEnd);
+      const s2 = new Date(bStart);
+      const e2 = new Date(bEnd);
+
+      return s1 < e2 && s2 < e1;
+    }
+
+    function hasOverlapWithAccepted(booking, allBookings) {
+      if (!booking.dateRange || booking.dateRange.length === 0) return false;
+
+      const s = booking.dateRange[0].start;
+      const e = booking.dateRange[0].end;
+
+      return allBookings.some((b) => {
+        if (b.status !== 'accepted') return false;
+        if (!b.dateRange || b.dateRange.length === 0) return false;
+
+        const bs = b.dateRange[0].start;
+        const be = b.dateRange[0].end;
+        return rangesOverlap(s, e, bs, be);
+      });
+    }
     useEffect(() => {
         (async () => {
         try {
@@ -527,17 +551,25 @@ function Hbook(){
         </div>
         <div className={style_list.bk_con}>
           <h2>Booking confirm:</h2>
-          {allbook.map(item => (
+          {allbook.map(item => {
+            const conflict = hasOverlapWithAccepted(item, allbookacp);
+
+            return (
             <div key={item.id} className={style_list.bk_row}>
               <div className={style_list.bk_name}>Name: {item.owner}</div>
               <div className={style_list.bk_date}>Date: {item.dateRange[0].start} to {item.dateRange[0].end}</div>
               <div className={style_list.bk_price}>Total price: {item.totalPrice}</div>
+              {conflict && (
+                <div className={style_list.bk_warning}>
+                  ⚠️ This booking overlaps with an already accepted booking!
+                </div>
+              )}
               <div className={style_list.bk_btns}>
                 <button className={style_list.bk_btn_accept} onClick={function () { acceptBooking(item.id); }}>accept</button>
                 <button className={style_list.bk_btn_decline} onClick={function () { declineBooking(item.id); }}>decline</button>
               </div>
             </div>
-          ))}
+          )})}
         </div>
       </div>
     )
