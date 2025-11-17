@@ -124,6 +124,7 @@ function Homelist() {
           }
           if (password || passbed || passdate || passprice) {
             setfind(true)
+        
           }
 
 
@@ -179,6 +180,7 @@ function Homelist() {
       }
     })();
   }, [search, sortMode]);
+  console.log(find)
   return (
     <div className={style_list.homepage_total}>
       <div className={style_list.filter_total}>
@@ -295,17 +297,6 @@ function Hdetail() {
     return (<Link to="/Login">Please login for booking!</Link>)
   }
   console.log('days', days)
-  function changeStart(i, value) {
-    const next = ranges.slice();
-    next[i].start = value;
-    setRanges(next);
-  }
-
-  function changeEnd(i, value) {
-    const next = ranges.slice();
-    next[i].end = value;
-    setRanges(next);
-  }
   function calcDays() {
     if (!ranges || ranges.length === 0) return 0;
     const r = ranges[0];
@@ -377,6 +368,7 @@ function Hdetail() {
   console.log('mybook', allbook)
   console.log("listing information:", inf)
   console.log('date', ranges)
+  console.log('review',review)
   const allprice = Number(inf.price) * calcDays();
   const createbooking = async (e) => {
     e.preventDefault();
@@ -395,6 +387,7 @@ function Hdetail() {
         }
       );
       alert('Booking successfully! Waiting host confirm');
+      console.log(resp)
       setbookcheck(false)
       setbookinformaion(true)
       setbookarea(false);
@@ -424,7 +417,9 @@ function Hdetail() {
         {
           headers: { Authorization: `Bearer ${token}` },
         }
+        
       );
+      console.log('reviews',reviews)
     } catch (err) {
       console.log(err);
       alert(err.response?.data?.error || 'Loading information failed');
@@ -529,7 +524,7 @@ function Hdetail() {
                   <div className={style_list.check_top}>
                     <div>{ranges[0].start} to {ranges[0].end} </div>
                     <div>Total price:{bookprice}$</div>
-                    <div>Booking's length:{calcDays()} days</div>
+                    <div>Booking length:{calcDays()} days</div>
                   </div>
                   <div className={style_list.check_actions}>
                     <button type='submit' onClick={createbooking}>Booking</button>
