@@ -195,7 +195,7 @@ function Hdetail() {
   const location = useLocation();
   const days = location.state?.days;
   if (token==''){
-    return(<div>Please login in</div>)
+    return(<Link to="/Login">Please login for booking!</Link>)
   }
   console.log('days',days)
   function changeStart(i, value) {
