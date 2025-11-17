@@ -293,9 +293,6 @@ function Hdetail() {
   const [available, setavailable] = useState([]);
   const location = useLocation();
   const days = location.state?.days;
-  if (token == '') {
-    return (<Link to="/Login">Please login for booking!</Link>)
-  }
   console.log('days', days)
   function calcDays() {
     if (!ranges || ranges.length === 0) return 0;
@@ -334,6 +331,7 @@ function Hdetail() {
     return false;
   }
   useEffect(() => {
+    if (!token) return;
     (async () => {
       try {
         const response = await axios.get(`http://localhost:5005/listings/${id}`);
@@ -363,6 +361,9 @@ function Hdetail() {
       }
     })();
   }, [bookcheck, bookarea]);
+  if (token == '') {
+    return (<Link to="/Login">Please login for booking!</Link>)
+  }
   console.log('avail', available)
   console.log('booking', bookinf)
   console.log('mybook', allbook)
