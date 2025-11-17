@@ -6,6 +6,8 @@ import { LineChart } from '@mui/x-charts/LineChart';
 import { BarChart } from '@mui/x-charts/BarChart';
 import axios from 'axios'
 import style_list from './App.module.css'
+import { Rating } from '@smastrom/react-rating'
+import '@smastrom/react-rating/style.css'
 
 function Hcreate() {
   const navigate = useNavigate();
@@ -506,6 +508,18 @@ function Hbook(){
     )
 }
 
+//SVG rating
+function getAverageRating(reviews) {
+  if (!reviews || reviews.length === 0) return 0;
+
+  let sum = 0;
+  for (let i = 0; i < reviews.length; i++) {
+    sum += Number(reviews[i].rating ?? reviews[i].score ?? 0)/2;
+  }
+  return sum / reviews.length;
+}
+
+
 function Hostlist(){
     const [hlist,sethlist] = useState([])
     const [hid,sethid] = useState([])
@@ -655,7 +669,9 @@ function Hostlist(){
         <button className={style_list.createBtn} onClick={() => navigate('/Host_listings/Create')}>create</button>
       </div>
       <div className={style_list.homepage}>
-        {hlist.map(item => (
+        {hlist.map(item => {
+          const avg = getAverageRating(item.reviews);
+          return(
           <div key={item.id} className={style_list.each_item}>
             <h3>{item.title}</h3>
             <div><b>Property type:</b> {item.metadata.propertyType}</div>
@@ -666,6 +682,24 @@ function Hostlist(){
             {item.thumbnail && (
               <img src={item.thumbnail} alt={item.title} />
             )}
+            <div style={{ margin: '6px 0' }}>
+              <b>Rating:</b>{" "}
+              {item.reviews.length > 0 ? (
+                <>
+                  <Rating
+                    style={{ maxWidth: 120 }}
+                    value={avg}
+                    readOnly
+                  />
+                  <span style={{ marginLeft: 4 }}>
+                    {avg.toFixed(1)} / 5
+                  </span>
+                </>
+              ) : (
+                "No rating yet"
+              )}
+            </div>
+
             <div><b>Total reviews:</b> {item.reviews.length}</div>
             <div className={style_list.total_btn}>
               <div className={style_list.delete_edit_button}>
@@ -679,7 +713,7 @@ function Hostlist(){
               </div>
             </div>
           </div>
-        ))}
+)})}
       </div>
     </div>
   );

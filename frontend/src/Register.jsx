@@ -45,7 +45,7 @@ function Register(prop) {
                 <TextField id="reigister-email" label="Email" variant="outlined" value={email} onChange={(event) => setEmail(event.target.value)}/>
                 <TextField id="register-password" label="Password" type="password" variant="outlined" value={password} onChange={(event) => setPassword(event.target.value)}/>
                 <TextField id="register-confirm_password" label="Confirm_Password" type="password" variant="outlined" value={Confirmpassword} onChange={(event) => setConfirmpassword(event.target.value)}/>
-                <TextField id="reigister-name" label="name" variant="outlined" value={name} onChange={(event) => setName(event.target.value)}/>
+                <TextField id="reigister-name" label="Name" variant="outlined" value={name} onChange={(event) => setName(event.target.value)}/>
                 <Button type='submit' variant='contained' >Register</Button>
             </form>
         </div>
