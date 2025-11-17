@@ -711,9 +711,11 @@ function Hostlist(){
             <div><b>Bathrooms number:</b> {item.metadata.bathrooms}</div>
             <div><b>Price(per night):</b> ${item.price}</div>
             {/* <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div> */}
-            {item.thumbnail && (
-              <img src={item.thumbnail} alt={item.title} />
-            )}
+            <div className={style_list.box}>
+              {item.thumbnail && (
+                <img src={item.thumbnail} alt={item.title} />
+              )}
+            </div>
             <div style={{ margin: '6px 0' }}>
               <b>Rating:</b>{" "}
               {item.reviews.length > 0 ? (
@@ -799,9 +801,11 @@ function Alllist(){
             <div><b>Bathrooms number:</b> {item.metadata.bathrooms}</div>
             <div><b>Price(per night):</b> ${item.price}</div>
             {/* <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div> */}
-            {item.thumbnail && (
-              <img src={item.thumbnail} alt={item.title}  />
-            )}
+            <div className={style_list.box}>
+              {item.thumbnail && (
+                <img src={item.thumbnail} alt={item.title}  />
+              )}
+            </div>
             <div style={{ margin: '6px 0' }}>
               <b>Rating:</b>{" "}
               {item.reviews.length > 0 ? (
