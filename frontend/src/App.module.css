@@ -239,17 +239,19 @@
     box-sizing:border-box;
     }
 .filter > *{
-  flex: 1 1 0;                
-  min-width: 0;                     
+    flex: 0 0 auto;                
+    min-width: 0;                     
 }
 .filter input{
-  border:none; 
-  outline:none; 
-  background:transparent;
-  font-size:14px; 
-  color:#111827; 
-  padding:2px 0; 
-  min-width:0;
+    flex: 1 1 180px;
+    min-width: 140px;
+    border:none; 
+    outline:none; 
+    background:transparent;
+    font-size:14px; 
+    color:#111827; 
+    padding:2px 0; 
+    min-width:0;
 }
 .searchbutton{
     flex:0 0 auto; 
@@ -818,6 +820,7 @@
     border-radius:10px;
     background:#fff;
     margin-top: 6px;
+    background:#f8fbff;
 }
 .review_form{
     margin-top: 12px;
@@ -855,6 +858,16 @@
 }
 .review_each{
     display: grid;
+    grid-template-columns: 4fr minmax(0, 6fr);
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 8px 10px;
+    background:#f8fbff;
+}
+.review_list{
+    display: flex;            
+    flex-direction: column;
+    gap: 10px;                
 }
 .sortDropdown {
   position: relative;
