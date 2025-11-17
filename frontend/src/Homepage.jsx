@@ -12,6 +12,8 @@ import style_list from './App.module.css'
 
 function Homelist(){
     const [alist,setalist] = useState([])
+    const token = localStorage.getItem('token') || '';
+    const email = localStorage.getItem('email') || '';
     const navigate = useNavigate();
     const [locate,setlocate] = useState('')
     const [bedroom,setbedroom] = useState('')
@@ -40,6 +42,20 @@ function Homelist(){
                 x.published === true ||
                 (Array.isArray(x.availability) && x.availability.length != 0)
             );
+            const myBookedListingIds = new Set();
+            if (token && email) {
+            const bkRes = await axios.get('http://localhost:5005/bookings', {
+                headers: { Authorization: `Bearer ${token}` },
+            });
+            const bookings = bkRes.data.bookings || [];
+            const myBookings = bookings.filter(b =>
+                b.owner === email &&
+                (b.status === 'accepted' || b.status === 'pending')
+            );
+            myBookings.forEach(b => {
+                myBookedListingIds.add(String(b.listingId));
+            });
+            }
             
             const filters = published.filter(function(x){
                 var password = false;
@@ -93,12 +109,32 @@ function Homelist(){
 
                     return password && passbed && passprice && passdate;
                 });
-            if(search==0){
-                setalist(published);
-            }else{
-                setalist(filters);
+            const baseList = (search === 0) ? published : filters;
+
+
+            const bookedFirst = [];
+            const others = [];
+
+            baseList.forEach(listing => {
+            const isBookedByMe = myBookedListingIds.has(String(listing.id));
+            if (isBookedByMe) {
+                bookedFirst.push(listing);
+            } else {
+                others.push(listing);
             }
-            
+            });
+
+    
+            const sortByTitle = (a, b) =>
+            (a.title || '').localeCompare(b.title || '', undefined, { sensitivity: 'base' });
+
+            bookedFirst.sort(sortByTitle);
+            others.sort(sortByTitle);
+
+            const finalList = [...bookedFirst, ...others];
+
+            setalist(finalList);
+                
             console.log("home detail:",published)
             }
         catch (error){
