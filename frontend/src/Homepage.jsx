@@ -363,19 +363,6 @@ function Hdetail() {
                 </div>
                 {/* <div><b>Reviews:</b> {(inf.reviews) || 'None review'}</div> */}
                 <div>
-                    <b>Reviews:</b>{' '}
-                    {Array.isArray(inf.reviews) && inf.reviews.length > 0
-                        ? inf.reviews.length + ' review(s)'
-                        : 'None review'}
-                </div>
-
-                {Array.isArray(inf.reviews) && inf.reviews.map((rv, idx) => (
-                <div key={idx} >
-                    <div><b>Score(0-5):</b> {rv.score ?? rv.rating ?? 0}</div>
-                    <div><b>Comment:</b> {rv.comment || ''}</div>
-                </div>
-                ))}
-                <div>
                     <b>Bedrooms number:</b> {(inf.metadata && inf.metadata.bedrooms) || 0}
                 </div>
                 <div>
@@ -384,6 +371,20 @@ function Hdetail() {
                 <div>
                     <b>Bathrooms number:</b> {(inf.metadata && inf.metadata.bathrooms) || 0}
                 </div>
+            </div>
+            <div className={style_list.review_total}>
+                <div className={style_list.review_tit}>
+                    <b>Reviews:</b>{' '}
+                    {Array.isArray(inf.reviews) && inf.reviews.length > 0
+                        ? inf.reviews.length + ' review(s)'
+                        : 'None review'}
+                </div>
+                {Array.isArray(inf.reviews) && inf.reviews.map((rv, idx) => (
+                <div key={idx} className={style_list.review_each}>
+                    <div><b>Score(0-5):</b> {rv.score ?? rv.rating ?? 0}</div>
+                    <div><b>Comment:</b> {rv.comment || ''}</div>
+                </div>
+                ))}
             </div>
             <div className={style_list.book_now}>
                 {token ? (

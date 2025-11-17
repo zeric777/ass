@@ -840,6 +840,22 @@
     padding: 0 10px;
     box-sizing: border-box;
 }
+.review_total{
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 10px;
+}
+.review_tit{
+    font-size: 26px;
+    color: #1e6ae1;
+    text-align: center;
+}
+.review_each{
+    display: grid;
+}
 /*mobile*/
 @media(max-width:600px){
     /*title*/
