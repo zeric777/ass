@@ -1,7 +1,4 @@
 import { useEffect, useState } from 'react';
-import reactLogo from './assets/react.svg';
-import viteLogo from '/vite.svg';
-import styles from "./App.module.css"
 import { Routes, Route, Link, useNavigate } from "react-router-dom"
 import Button from '@mui/material/Button'
 import axios from 'axios'
@@ -28,6 +25,7 @@ function App() {
       const response = await axios.post('http://localhost:5005/user/auth/logout', {},
         { headers: { Authorization: `Bearer ${token}` } }
       );
+      console.log(response)
       localStorage.removeItem('token');
       localStorage.removeItem('email');
       setToken(null);
