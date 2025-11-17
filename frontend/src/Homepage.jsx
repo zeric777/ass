@@ -157,9 +157,11 @@ function Homelist(){
                 <div>{item.Title}</div>
                 <div><b>Price:</b> ${item.price}(per night)</div>
                 <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div>
-                {item.thumbnail && (
-                <img src={item.thumbnail} alt={item.title}  />
-                )}
+                <div className={style_list.box}>
+                    {item.thumbnail && (
+                    <img src={item.thumbnail} alt={item.title}  />
+                    )}
+                </div>
                 <div>Total reviews: {item.reviews.length}</div>
             </div>
             ))
