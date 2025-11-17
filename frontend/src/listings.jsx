@@ -368,7 +368,7 @@ function Hpub() {
     }
 
 
-    var sorted = ranges.slice().sort(function (a, b) {
+    var sorted = ranges.slice().sort((a, b) => {
       return new Date(a.start) - new Date(b.start);
     });
 
@@ -405,7 +405,7 @@ function Hpub() {
     }
 
     const body = {
-      availability: ranges.map(function (r) {
+      availability: ranges.map((r) => {
         return { start: r.start, end: r.end };
       })
     };
@@ -448,7 +448,7 @@ function Hpub() {
         <div>
           <button className={style_list.add_btn} type="button" onClick={addRange}>+Add date</button>
         </div>
-        {ranges.map(function (r, i) {
+        {ranges.map((r, i) => {
           return (
             <div className={style_list.date_line} key={i}>
               <h3>Start:</h3>
@@ -720,7 +720,7 @@ function Hostlist() {
           const allBookings = res.data.bookings || [];
 
           // status = 'accepted'
-          const hostBookings = allBookings.filter(function (b) {
+          const hostBookings = allBookings.filter((b) => {
             return hostIds.indexOf(String(b.listingId)) !== -1 && b.status === 'accepted';
           });
 
