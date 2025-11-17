@@ -400,6 +400,9 @@ function Hdetail() {
             alert('Booking successfully! Waiting host confirm');
             setbookcheck(false)
             setbookinformaion(true)
+            setbookarea(false);
+            setbookcheck(false);
+            setbookbutton(true);
         } catch (error) {
             console.log(error);
             alert(error.response?.data?.error || 'Booking failed');

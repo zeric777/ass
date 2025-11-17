@@ -389,6 +389,7 @@ function Hbook(){
     const[allbookacp,setallbookacp] = useState([])
     const [statuschange,setstatuschange] = useState(0)
     const [inf,setinf] = useState('')
+    const[allaccept,setallaccept] = useState([])
     var num=0;
     function onlineDuration(postedOn) {
       if (!postedOn) return '';
@@ -422,8 +423,8 @@ function Hbook(){
       const year = new Date().getFullYear();
       var days = 0;
 
-      for (var i = 0; i < allbookacp.length; i++) {
-        var b = allbookacp[i];
+      for (var i = 0; i < allaccept.length; i++) {
+        var b = allaccept[i];
         var start = new Date(b.dateRange[0].start);
         var end = new Date(b.dateRange[0].end);
 
@@ -441,8 +442,8 @@ function Hbook(){
       const year = new Date().getFullYear();
       var total = 0;
 
-      for (var i = 0; i < allbookacp.length; i++) {
-        var b = allbookacp[i];
+      for (var i = 0; i < allaccept.length; i++) {
+        var b = allaccept[i];
         var start = new Date(b.dateRange[0].start);
 
         if (start.getFullYear() === year) {
@@ -481,9 +482,10 @@ function Hbook(){
             const res = await axios.get('http://localhost:5005/bookings',{headers: { Authorization: `Bearer ${token}` },});
             const allbooking = (res.data.bookings || []).filter((item) => item.listingId === id)
             const bookingstatus = allbooking.filter((item) => item.status != 'accepted' && item.status != 'declined')
-            const allaccept = allbooking.filter((item) => item.status == 'accepted')
+            const allacc = allbooking.filter((item) => item.status == 'accepted')
             setallbook(bookingstatus);
             setallbookacp(allbooking)
+            setallaccept(allacc)
             // add some logic!!!! filter all repeat date amd others
 
             const response = await axios.get(`http://localhost:5005/listings/${id}`);
