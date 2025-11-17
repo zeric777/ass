@@ -9,7 +9,15 @@ import SearchIcon from '@mui/icons-material/Search';
 import axios from 'axios'
 import style_list from './App.module.css'
 
+function getAverageRating(reviews) {
+  if (!reviews || reviews.length === 0) return 0;
 
+  let sum = 0;
+  for (let i = 0; i < reviews.length; i++) {
+    sum += Number(reviews[i].rating ?? reviews[i].score ?? 0);
+  }
+  return sum / reviews.length;
+}
 function Homelist(){
     const [alist,setalist] = useState([])
     const token = localStorage.getItem('token') || '';
@@ -22,6 +30,22 @@ function Homelist(){
     const [priceRange, setPriceRange] = useState([300, 500]);
     const [search,setsearch] = useState(0)
     const[find,setfind] = useState(false)
+    const [sortMode, setSortMode] = useState('default');
+    const [sortOpen, setSortOpen] = useState(false);
+    function handleChooseSort(mode) {
+        setSortMode(mode);
+        setSortOpen(false);
+
+        setsearch(k => k + 1);
+    }
+
+    function getSortLabel() {
+        if (sortMode === 'ratingAsc') return 'rating ⬆';
+        if (sortMode === 'ratingDesc') return 'rating ⬇';
+        if (sortMode === 'priceAsc') return 'price ⬆';
+        if (sortMode === 'priceDesc') return 'price ⬇';
+        return 'default';
+    }
     useEffect(() => {
     (async () => {
       try {
@@ -132,8 +156,23 @@ function Homelist(){
             others.sort(sortByTitle);
 
             const finalList = [...bookedFirst, ...others];
+            let sortedList = finalList;
 
-            setalist(finalList);
+            if (sortMode === 'ratingAsc') {
+              sortedList = finalList.slice().sort((a, b) => {
+                return getAverageRating(a.reviews) - getAverageRating(b.reviews);
+              });
+            } else if (sortMode === 'ratingDesc') {
+              sortedList = finalList.slice().sort((a, b) => {
+                return getAverageRating(b.reviews) - getAverageRating(a.reviews);
+              });
+            }else if (sortMode === 'priceAsc') {
+              sortedList = finalList.slice().sort((a, b) => a.price - b.price);
+            } else if (sortMode === 'priceDesc') {
+              sortedList = finalList.slice().sort((a, b) => b.price - a.price);
+            }
+
+            setalist(sortedList);
                 
             console.log("home detail:",published)
             }
@@ -142,7 +181,7 @@ function Homelist(){
             alert(error.response?.data?.error || 'Something went wrong')
         }
     })();
-  }, [search]);
+  }, [search, sortMode]);
   return (
     <div className={style_list.homepage_total}>
       <div className={style_list.filter_total}>
@@ -157,6 +196,52 @@ function Homelist(){
                 <SearchIcon />
             </IconButton>
         </div>
+        <div className={style_list.sortDropdown}>
+            <button
+              type="button"
+              className={style_list.sortTrigger}
+              onClick={() => setSortOpen(open => !open)}
+            >
+              {getSortLabel()}
+              <span className={style_list.sortArrow}>▾</span>
+            </button>
+
+            {sortOpen && (
+              <div className={style_list.sortMenu}>
+                <div
+                  className={style_list.sortItem}
+                  onClick={() => handleChooseSort('default')}
+                >
+                  default
+                </div>
+                <div
+                  className={style_list.sortItem}
+                  onClick={() => handleChooseSort('ratingDesc')}
+                >
+                  rating ⬇
+                </div>
+                <div
+                  className={style_list.sortItem}
+                  onClick={() => handleChooseSort('ratingAsc')}
+                >
+                  rating ⬆
+                </div>
+                <div
+                  className={style_list.sortItem}
+                  onClick={() => handleChooseSort('priceDesc')}
+                >
+                  price ⬇
+                </div>
+                <div
+                  className={style_list.sortItem}
+                  onClick={() => handleChooseSort('priceAsc')}
+                >
+                  price ⬇
+                </div>
+              </div>
+            )}
+          </div>
+
         <div className={style_list.sliderWrap}>
             <div className={style_list.sliderHeader}>
                 Price range: ${priceRange[0]} — ${priceRange[1]}

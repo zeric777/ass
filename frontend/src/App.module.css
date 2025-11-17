@@ -856,6 +856,56 @@
 .review_each{
     display: grid;
 }
+.sortDropdown {
+  position: relative;
+  margin-left: 16px;
+}
+
+.sortTrigger {
+  background-color: #272838;
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+}
+
+.sortArrow {
+  margin-left: 4px;
+  font-size: 10px;
+}
+
+.sortMenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 140px;
+  background-color: #272838;
+  color: #fff;
+  border-radius: 2px;
+  margin-top: 4px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  z-index: 20;
+}
+
+.sortItem {
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.sortItem + .sortItem {
+  border-top: 1px solid #36384a;
+}
+
+.sortItem:hover {
+  background-color: #36384a;
+}
+
+
 /*mobile*/
 @media(max-width:600px){
     /*title*/
@@ -1280,4 +1330,5 @@
         font-size: 20px;
         padding: 4px 0;
     }
+    
 }
