@@ -1,8 +1,5 @@
-import React, { useState,useEffect } from 'react';
+import { useState,useEffect } from 'react';
 import { Link, useNavigate,useParams } from "react-router-dom"
-import TextField from '@mui/material/TextField';
-import Button from '@mui/material/Button'
-import { LineChart } from '@mui/x-charts/LineChart';
 import { BarChart } from '@mui/x-charts/BarChart';
 import axios from 'axios'
 import style_list from './App.module.css'
