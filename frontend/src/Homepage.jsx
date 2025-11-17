@@ -195,53 +195,32 @@ function Homelist(){
             <IconButton className={style_list.searchbutton} type="button" aria-label="search" onClick={() => setsearch(k => k + 1)} >
                 <SearchIcon />
             </IconButton>
-        </div>
-        <div className={style_list.sortDropdown}>
-            <button
-              type="button"
-              className={style_list.sortTrigger}
-              onClick={() => setSortOpen(open => !open)}
-            >
+            <div className={style_list.sortDropdown}>
+            <button type="button" className={style_list.sortTrigger} onClick={() => setSortOpen(open => !open)}>
               {getSortLabel()}
               <span className={style_list.sortArrow}>▾</span>
             </button>
-
             {sortOpen && (
               <div className={style_list.sortMenu}>
-                <div
-                  className={style_list.sortItem}
-                  onClick={() => handleChooseSort('default')}
-                >
+                <div className={style_list.sortItem} onClick={() => handleChooseSort('default')}>
                   default
                 </div>
-                <div
-                  className={style_list.sortItem}
-                  onClick={() => handleChooseSort('ratingDesc')}
-                >
+                <div className={style_list.sortItem} onClick={() => handleChooseSort('ratingDesc')}>
                   rating ⬇
                 </div>
-                <div
-                  className={style_list.sortItem}
-                  onClick={() => handleChooseSort('ratingAsc')}
-                >
+                <div className={style_list.sortItem} onClick={() => handleChooseSort('ratingAsc')}>
                   rating ⬆
                 </div>
-                <div
-                  className={style_list.sortItem}
-                  onClick={() => handleChooseSort('priceDesc')}
-                >
+                <div className={style_list.sortItem} onClick={() => handleChooseSort('priceDesc')}>
                   price ⬇
                 </div>
-                <div
-                  className={style_list.sortItem}
-                  onClick={() => handleChooseSort('priceAsc')}
-                >
+                <div className={style_list.sortItem} onClick={() => handleChooseSort('priceAsc')}>
                   price ⬇
                 </div>
               </div>
             )}
           </div>
-
+        </div>
         <div className={style_list.sliderWrap}>
             <div className={style_list.sliderHeader}>
                 Price range: ${priceRange[0]} — ${priceRange[1]}
