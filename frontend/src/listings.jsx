@@ -26,7 +26,89 @@ function Hcreate() {
   const [beds, setBeds] = useState('');
   const [amenities, setAmenities] = useState('');
   const [youtubeUrl, setYoutubeUrl] = useState(''); 
-  
+  const handleJsonUpload = (event) => {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+
+    // tyoe check
+    if (file.type !== 'application/json') {
+      alert('Please upload a .json file');
+      event.target.value = '';
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = (e) => {
+      try {
+        const text = e.target.result;
+        const data = JSON.parse(text);
+        if (!data.title || typeof data.title !== 'string') {
+          alert('Invalid JSON: missing "title"');
+          return;
+        }
+        if (!data.address || typeof data.address !== 'object') {
+          alert('Invalid JSON: missing "address" object');
+          return;
+        }
+        if (data.price === undefined || data.price === null) {
+          alert('Invalid JSON: missing "price"');
+          return;
+        }
+        if (!data.metadata || typeof data.metadata !== 'object') {
+          alert('Invalid JSON: missing "metadata" object');
+          return;
+        }
+
+        setTitle(data.title || '');
+        setStreet(data.address.street || '');
+        setCity(data.address.city || '');
+        setCountry(data.address.country || '');
+
+        setPrice(data.price !== undefined && data.price !== null ? String(data.price) : '');
+
+        setThumbnail(data.thumbnail || '');
+
+        const meta = data.metadata || {};
+        setPropertyType(meta.propertyType || '');
+        setBathrooms(
+          meta.bathrooms !== undefined && meta.bathrooms !== null
+            ? String(meta.bathrooms)
+            : ''
+        );
+        setBedrooms(
+          meta.bedrooms !== undefined && meta.bedrooms !== null
+            ? String(meta.bedrooms)
+            : ''
+        );
+        setBeds(
+          meta.beds !== undefined && meta.beds !== null
+            ? String(meta.beds)
+            : ''
+        );
+        setBedtype(meta.type || '');
+        setAmenities(
+          Array.isArray(meta.amenities) ? meta.amenities.join(',') : ''
+        );
+        setYoutubeUrl(meta.youtubeUrl || '');
+
+        alert('Listing data loaded from JSON!');
+      } catch (err) {
+        console.error(err);
+        alert('Failed to read JSON file: ' + err.message);
+      } finally {
+        event.target.value = '';
+      }
+    };
+
+    reader.onerror = () => {
+      alert('Error reading file');
+      event.target.value = '';
+    };
+
+    reader.readAsText(file);
+  };
+
   const createListing= async(e)=> {
     e.preventDefault(); 
     if (title === '' || price === '' || propertyType === '') {
@@ -72,6 +154,16 @@ function Hcreate() {
   return (
     <div className={style_list.create_total}>
       <h2>Create New Listing</h2>
+      <div style={{ marginBottom: '10px' }}>
+        <label>
+          Import listing from JSON:&nbsp;
+          <input
+            type="file"
+            accept="application/json"
+            onChange={handleJsonUpload}
+          />
+        </label>
+      </div>
       <form className={style_list.create} onSubmit={createListing}>
         <div className={style_list.create_input}>
           <div className={style_list.input_side}>

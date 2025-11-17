@@ -1,0 +1,19 @@
+{
+  "title": "QS Apartment",
+  "address": {
+    "street": "Alison Street",
+    "city": "Sydney",
+    "country": "Australia"
+  },
+  "price": 150,
+  "thumbnail": "https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg",
+  "metadata": {
+    "propertyType": "Unit",
+    "bathrooms": 1,
+    "bedrooms": 2,
+    "beds": 2,
+    "type": "Queen",
+    "amenities": ["wifi", "tv", "kitchen"],
+    "youtubeUrl": "https://www.youtube.com"
+  }
+}
