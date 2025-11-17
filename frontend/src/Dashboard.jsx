@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from "react-router-dom"
 import Button from '@mui/material/Button'
 import axios from 'axios'
-import {Hostlist, Alllist} from './listings'
+import { Hostlist, Alllist } from './listings'
 import guide from './App.module.css'
 
 function Dashboard(props) {
@@ -10,10 +10,10 @@ function Dashboard(props) {
     useEffect(() => {
         console.log(props)
         if (!props.token) {
-            navigate('/');   
+            navigate('/');
         }
     }, [props.token, navigate]);
-    return(
+    return (
         <div className={guide.guide}>
             <button className={guide.button_left} onClick={() => navigate('/Host_listings')}>host list</button>
             <button className={guide.button_right} onClick={() => navigate('/All_listings')}>all list</button>
