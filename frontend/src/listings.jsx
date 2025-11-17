@@ -259,6 +259,7 @@ function Hedit() {
         headers: { Authorization: `Bearer ${token}` },
       });
       const mess = response.data
+      console.log('message',mess)
       console.log("body change", body)
       alert('Listing changed successfully!');
       navigate('/Host_listings');
@@ -481,7 +482,6 @@ function Hbook() {
   const [statuschange, setstatuschange] = useState(0)
   const [inf, setinf] = useState('')
   const [allaccept, setallaccept] = useState([])
-  var num = 0;
   function onlineDuration(postedOn) {
     if (!postedOn) return '';
 
@@ -592,6 +592,7 @@ function Hbook() {
   async function acceptBooking(bookingId) {
     try {
       const response = await axios.put(`http://localhost:5005/bookings/accept/${bookingId}`, {}, { headers: { Authorization: `Bearer ${token}` }, });
+      console.log('response',response)
       alert('Accept!');
       setstatuschange(prev => prev + 1)
     } catch (err) {
@@ -603,6 +604,7 @@ function Hbook() {
     try {
       const response = await axios.put(`http://localhost:5005/bookings/decline/${bookingId}`, {}, { headers: { Authorization: `Bearer ${token}` }, });
       alert('Decline!');
+      console.log('response',response)
       setstatuschange(prev => prev + 1)
     } catch (err) {
       console.log(err);
@@ -683,7 +685,7 @@ function getAverageRating(reviews) {
 
 function Hostlist() {
   const [hlist, sethlist] = useState([])
-  const [hid, sethid] = useState([])
+  // const [hid, sethid] = useState([])
   const navigate = useNavigate();
   const [refresh, setrefresh] = useState('')
   const myEmail = localStorage.getItem('email') || '';
@@ -778,6 +780,7 @@ function Hostlist() {
           headers: { Authorization: `Bearer ${token}` },
         }
       );
+      console.log('response',response)
       alert('delete success')
       setrefresh('true')
     } catch (error) {
@@ -887,7 +890,7 @@ function Hostlist() {
 function Alllist() {
   const [alist, setalist] = useState([])
   const navigate = useNavigate();
-  const myEmail = localStorage.getItem('email') || '';
+  // const myEmail = localStorage.getItem('email') || '';
   useEffect(() => {
     (async () => {
       try {

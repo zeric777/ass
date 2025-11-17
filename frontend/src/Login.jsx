@@ -34,7 +34,7 @@ function Login(prop) {
         <a className={style.word_style}>Welcome to Airbrb!</a>
         <TextField id="login-email" className={style.login_emailandpassword} label="Email" variant="outlined" value={email} onChange={(event) => setEmail(event.target.value)} />
         <TextField id="login-password" className={style.login_emailandpassword} label="Password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} variant="outlined" />
-        <Link to="/Register">Don't have account? Click here register!</Link>
+        <Link to="/Register">Don not have account? Click here register!</Link>
         <Button variant='contained' type='submit'>Submit</Button>
       </form>
     </div>

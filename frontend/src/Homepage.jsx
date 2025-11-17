@@ -285,7 +285,7 @@ function Hdetail() {
   const [bookinformation, setbookinformaion] = useState(false);
   const [allbook, setallbook] = useState([])
   const [bookreview, setbookreview] = useState(false)
-  const [review, setreview] = useState([{ score: '', comment: '' }])
+  //   const [review, setreview] = useState([{ score: '', comment: '' }])
   const [score, setscore] = useState('');
   const [comment, setcomment] = useState('');
   //   const [bookprice,setbookprice] = useState(0);
@@ -368,7 +368,6 @@ function Hdetail() {
   console.log('mybook', allbook)
   console.log("listing information:", inf)
   console.log('date', ranges)
-  console.log('review',review)
   const allprice = Number(inf.price) * calcDays();
   const createbooking = async (e) => {
     e.preventDefault();
