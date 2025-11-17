@@ -310,7 +310,7 @@ function Hdetail() {
         if (!score || !comment) {
             alert('Please fill in score and comment.');
             return;
-        }else if(score>5){
+        }else if(score>5 || score<0){
             alert('Please fill score range 0-5');
             return;
         }
