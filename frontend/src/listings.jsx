@@ -1,5 +1,5 @@
-import { useState,useEffect } from 'react';
-import { Link, useNavigate,useParams } from "react-router-dom"
+import { useState, useEffect } from 'react';
+import { Link, useNavigate, useParams } from "react-router-dom"
 import { BarChart } from '@mui/x-charts/BarChart';
 import axios from 'axios'
 import style_list from './App.module.css'
@@ -22,7 +22,7 @@ function Hcreate() {
   const [bedtype, setBedtype] = useState('');
   const [beds, setBeds] = useState('');
   const [amenities, setAmenities] = useState('');
-  const [youtubeUrl, setYoutubeUrl] = useState(''); 
+  const [youtubeUrl, setYoutubeUrl] = useState('');
   const handleJsonUpload = (event) => {
     const file = event.target.files && event.target.files[0];
     if (!file) return;
@@ -106,18 +106,18 @@ function Hcreate() {
     reader.readAsText(file);
   };
 
-  const createListing= async(e)=> {
-    e.preventDefault(); 
+  const createListing = async (e) => {
+    e.preventDefault();
     if (title === '' || price === '' || propertyType === '') {
       alert('Please fill in Title, Price, and Property Type');
       return;
     }
     const bathroomsNum = bathrooms === '' ? 0 : Number(bathrooms);
-    const bedroomsNum  = bedrooms  === '' ? 0 : Number(bedrooms);
-    const bedsNum      = beds      === '' ? 0 : Number(beds);
+    const bedroomsNum = bedrooms === '' ? 0 : Number(bedrooms);
+    const bedsNum = beds === '' ? 0 : Number(beds);
     const body = {
       title: title,
-      address: {street: street,city: city,country: country,},
+      address: { street: street, city: city, country: country, },
       price: Number(price),
       thumbnail: thumbnail ? thumbnail : 'https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg',
       metadata: {
@@ -125,7 +125,7 @@ function Hcreate() {
         bathrooms: bathroomsNum,
         bedrooms: bedroomsNum,
         beds: bedsNum,
-        type:bedtype||'Single',
+        type: bedtype || 'Single',
         amenities: amenities ? amenities.split(',') : [],
         youtubeUrl: youtubeUrl,
       },
@@ -141,7 +141,7 @@ function Hcreate() {
       );
       console.log('listing id = ', response.data.listingId);
       alert('Listing created successfully!');
-      navigate('/Host_listings'); 
+      navigate('/Host_listings');
     } catch (error) {
       console.log(error);
       alert(error.response?.data?.error || 'Create failed');
@@ -176,7 +176,7 @@ function Hcreate() {
             <div>Bathrooms: <input type="number" value={bathrooms} onChange={(e) => setBathrooms(e.target.value)} /></div>
             <div>Number of bedrooms: <input type="number" value={bedrooms} onChange={(e) => setBedrooms(e.target.value)} /></div>
             <div>Number of beds: <input type="number" value={beds} onChange={(e) => setBeds(e.target.value)} />
-                Bed type:<input value={bedtype} onChange={(e) => setBedtype(e.target.value)} />
+              Bed type:<input value={bedtype} onChange={(e) => setBedtype(e.target.value)} />
             </div>
             <div>Amenities (comma separated): <input value={amenities} onChange={(e) => setAmenities(e.target.value)} /></div>
             <div>YouTube embed URL (optional): <input value={youtubeUrl} onChange={(e) => setYoutubeUrl(e.target.value)} /></div>
@@ -192,114 +192,114 @@ function Hcreate() {
 }
 
 
-function Hedit(){
-    const { id } = useParams();
-    const navigate = useNavigate();
-    const token = localStorage.getItem('token');
-    const [title, setTitle] = useState('');
-    const [street, setStreet] = useState('');
-    const [city, setCity] = useState('');
-    const [country, setCountry] = useState('');
-    const [price, setPrice] = useState('');
-    const [thumbnail, setThumbnail] = useState('');
-    const [propertyType, setPropertyType] = useState('');
-    const [bathrooms, setBathrooms] = useState('');
-    const [bedrooms, setBedrooms] = useState('');
-    const [bedtype, setBedtype] = useState('');
-    const [beds, setBeds] = useState('');
-    const [amenities, setAmenities] = useState('');
-    const [youtubeUrl, setYoutubeUrl] = useState(''); 
-    useEffect(() => {
-        (async () => {
-        try {
-            const res = await axios.get(`http://localhost:5005/listings/${id}`);
-            const all = res.data?.listing || {};
+function Hedit() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const token = localStorage.getItem('token');
+  const [title, setTitle] = useState('');
+  const [street, setStreet] = useState('');
+  const [city, setCity] = useState('');
+  const [country, setCountry] = useState('');
+  const [price, setPrice] = useState('');
+  const [thumbnail, setThumbnail] = useState('');
+  const [propertyType, setPropertyType] = useState('');
+  const [bathrooms, setBathrooms] = useState('');
+  const [bedrooms, setBedrooms] = useState('');
+  const [bedtype, setBedtype] = useState('');
+  const [beds, setBeds] = useState('');
+  const [amenities, setAmenities] = useState('');
+  const [youtubeUrl, setYoutubeUrl] = useState('');
+  useEffect(() => {
+    (async () => {
+      try {
+        const res = await axios.get(`http://localhost:5005/listings/${id}`);
+        const all = res.data?.listing || {};
 
-            setTitle(all.title || '');
-            setStreet(all.address?.street || '');
-            setCity(all.address?.city || '');
-            setCountry(all.address?.country || '');
-            setPrice(all.price ?? '');                   
-            setThumbnail(all.thumbnail || '');
+        setTitle(all.title || '');
+        setStreet(all.address?.street || '');
+        setCity(all.address?.city || '');
+        setCountry(all.address?.country || '');
+        setPrice(all.price ?? '');
+        setThumbnail(all.thumbnail || '');
 
-            const meta = all.metadata || {};
-            setPropertyType(meta.propertyType || 'House');
-            setBathrooms(meta.bathrooms ?? '');
-            setBedrooms(meta.bedrooms ?? '');
-            setBeds(meta.beds ?? '');
-            setBedtype(meta.type ?? '');               
-            setAmenities(Array.isArray(meta.amenities) ? meta.amenities.join(',') : '');
-            setYoutubeUrl(meta.youtubeUrl || '');
-        } catch (err) {
-            console.log(err);
-            alert(err.response?.data?.error || 'Loading information failed');
-        } 
-        })();
-    }, [id]);
-    const collect = async(e)=>{
-        e.preventDefault(); 
-        try {
-            const body = {
-                title: title,
-                address: {street: street,city: city,country: country,},
-                price: Number(price),
-                thumbnail: thumbnail ? thumbnail : 'https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg',
-                metadata: {
-                    propertyType: propertyType,
-                    bathrooms: Number(bathrooms) || 0,
-                    bedrooms: bedrooms||0,
-                    beds:beds || 0 ,
-                    type:bedtype||'Single',
-                    amenities: amenities ? amenities.split(',') : [],
-                    youtubeUrl: youtubeUrl,
-                },
-            };
-            console.log("body",body)
-            const response = await axios.put(`http://localhost:5005/listings/${id}`, body, {
-                headers: { Authorization: `Bearer ${token}` },
-                });
-            const mess = response.data
-            console.log("body change",body)
-            alert('Listing changed successfully!');
-            navigate('/Host_listings'); 
-            } catch (error) {
-                console.log(error);
-                alert(error.response?.data?.error || 'Edit failed');
-        }
-
-
+        const meta = all.metadata || {};
+        setPropertyType(meta.propertyType || 'House');
+        setBathrooms(meta.bathrooms ?? '');
+        setBedrooms(meta.bedrooms ?? '');
+        setBeds(meta.beds ?? '');
+        setBedtype(meta.type ?? '');
+        setAmenities(Array.isArray(meta.amenities) ? meta.amenities.join(',') : '');
+        setYoutubeUrl(meta.youtubeUrl || '');
+      } catch (err) {
+        console.log(err);
+        alert(err.response?.data?.error || 'Loading information failed');
+      }
+    })();
+  }, [id]);
+  const collect = async (e) => {
+    e.preventDefault();
+    try {
+      const body = {
+        title: title,
+        address: { street: street, city: city, country: country, },
+        price: Number(price),
+        thumbnail: thumbnail ? thumbnail : 'https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg',
+        metadata: {
+          propertyType: propertyType,
+          bathrooms: Number(bathrooms) || 0,
+          bedrooms: bedrooms || 0,
+          beds: beds || 0,
+          type: bedtype || 'Single',
+          amenities: amenities ? amenities.split(',') : [],
+          youtubeUrl: youtubeUrl,
+        },
+      };
+      console.log("body", body)
+      const response = await axios.put(`http://localhost:5005/listings/${id}`, body, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const mess = response.data
+      console.log("body change", body)
+      alert('Listing changed successfully!');
+      navigate('/Host_listings');
+    } catch (error) {
+      console.log(error);
+      alert(error.response?.data?.error || 'Edit failed');
     }
-    return(
-      <div className={style_list.create_total}>
-        <h2>Change Listing information</h2>
-        <form className={style_list.create} onSubmit={collect}>
-          <div className={style_list.create_input}>
-            <div className={style_list.input_side}>
-              <div>Title: <input value={title} onChange={(e) => setTitle(e.target.value)} /></div>
-              <div>Street: <input value={street} onChange={(e) => setStreet(e.target.value)} /></div>
-              <div>City: <input value={city} onChange={(e) => setCity(e.target.value)} /></div>
-              <div>Country: <input value={country} onChange={(e) => setCountry(e.target.value)} /></div>
-              <div>Price per night: <input type="number" value={price} onChange={(e) => setPrice(e.target.value)} /></div>
-              <div>Thumbnail: <input value={thumbnail} onChange={(e) => setThumbnail(e.target.value)} /></div>
-            </div>
-            <div className={style_list.input_side}>
-              <div>Property Type: <input value={propertyType} onChange={(e) => setPropertyType(e.target.value)} /></div>
-              <div>Bathrooms: <input type="number" value={bathrooms} onChange={(e) => setBathrooms(e.target.value)} /></div>
-              <div>Number of bedrooms: <input type="number" value={bedrooms} onChange={(e) => setBedrooms(e.target.value)} /></div>
-              <div>Number of beds: <input type="number" value={beds} onChange={(e) => setBeds(e.target.value)} />
-                  Bed type:<input value={bedtype} onChange={(e) => setBedtype(e.target.value)} />
-              </div>
-              <div>Amenities (comma separated): <input value={amenities} onChange={(e) => setAmenities(e.target.value)} /></div>
-              <div>YouTube embed URL (optional): <input value={youtubeUrl} onChange={(e) => setYoutubeUrl(e.target.value)} /></div>
-            </div>
+
+
+  }
+  return (
+    <div className={style_list.create_total}>
+      <h2>Change Listing information</h2>
+      <form className={style_list.create} onSubmit={collect}>
+        <div className={style_list.create_input}>
+          <div className={style_list.input_side}>
+            <div>Title: <input value={title} onChange={(e) => setTitle(e.target.value)} /></div>
+            <div>Street: <input value={street} onChange={(e) => setStreet(e.target.value)} /></div>
+            <div>City: <input value={city} onChange={(e) => setCity(e.target.value)} /></div>
+            <div>Country: <input value={country} onChange={(e) => setCountry(e.target.value)} /></div>
+            <div>Price per night: <input type="number" value={price} onChange={(e) => setPrice(e.target.value)} /></div>
+            <div>Thumbnail: <input value={thumbnail} onChange={(e) => setThumbnail(e.target.value)} /></div>
           </div>
-          <div className={style_list.button_total}>
-            <button className={style_list.button_submit} type="submit">Change</button>
-            <button className={style_list.button_cannel} type="button" onClick={() => navigate('/Host_listings')}>Cancel</button>
+          <div className={style_list.input_side}>
+            <div>Property Type: <input value={propertyType} onChange={(e) => setPropertyType(e.target.value)} /></div>
+            <div>Bathrooms: <input type="number" value={bathrooms} onChange={(e) => setBathrooms(e.target.value)} /></div>
+            <div>Number of bedrooms: <input type="number" value={bedrooms} onChange={(e) => setBedrooms(e.target.value)} /></div>
+            <div>Number of beds: <input type="number" value={beds} onChange={(e) => setBeds(e.target.value)} />
+              Bed type:<input value={bedtype} onChange={(e) => setBedtype(e.target.value)} />
+            </div>
+            <div>Amenities (comma separated): <input value={amenities} onChange={(e) => setAmenities(e.target.value)} /></div>
+            <div>YouTube embed URL (optional): <input value={youtubeUrl} onChange={(e) => setYoutubeUrl(e.target.value)} /></div>
           </div>
-        </form>
-      </div>
-    )
+        </div>
+        <div className={style_list.button_total}>
+          <button className={style_list.button_submit} type="submit">Change</button>
+          <button className={style_list.button_cannel} type="button" onClick={() => navigate('/Host_listings')}>Cancel</button>
+        </div>
+      </form>
+    </div>
+  )
 }
 
 
@@ -312,18 +312,18 @@ function Hpub() {
   const [ranges, setRanges] = useState([{ start: '', end: '' }]);
   const [saving, setSaving] = useState(false);
   useEffect(() => {
-        (async () => {
-        try {
-            const response = await axios.get(`http://localhost:5005/listings/${id}`);
-            const all = response.data?.listing || {};
-            setRanges(all.availability)
-            
-        } catch (err) {
-            console.log(err);
-            alert(err.response?.data?.error || 'Loading information failed');
-        } 
-        })();
-    }, [id]);
+    (async () => {
+      try {
+        const response = await axios.get(`http://localhost:5005/listings/${id}`);
+        const all = response.data?.listing || {};
+        setRanges(all.availability)
+
+      } catch (err) {
+        console.log(err);
+        alert(err.response?.data?.error || 'Loading information failed');
+      }
+    })();
+  }, [id]);
 
   function addRange() {
     const next = ranges.concat({ start: '', end: '' });
@@ -379,14 +379,14 @@ function Hpub() {
       if (curStart < prevEnd) {
         alert(
           'Date ranges overlap or touch: "' +
-            sorted[j - 1].start +
-            ' to ' +
-            sorted[j - 1].end +
-            '" and "' +
-            sorted[j].start +
-            ' to ' +
-            sorted[j].end +
-            '".'
+          sorted[j - 1].start +
+          ' to ' +
+          sorted[j - 1].end +
+          '" and "' +
+          sorted[j].start +
+          ' to ' +
+          sorted[j].end +
+          '".'
         );
         return false;
       }
@@ -400,17 +400,19 @@ function Hpub() {
     e.preventDefault();
     setSaving(true);
     if (!isValid()) {
-      setSaving(false);   
+      setSaving(false);
       return;
     }
 
-    const body = { availability: ranges.map(function (r) {
-      return { start: r.start, end: r.end };
-    }) };
+    const body = {
+      availability: ranges.map(function (r) {
+        return { start: r.start, end: r.end };
+      })
+    };
 
     try {
       await axios.put('http://localhost:5005/listings/publish/' + id, body, {
-        headers: { Authorization: `Bearer ${token}`}
+        headers: { Authorization: `Bearer ${token}` }
       });
       alert('Published!');
       setSaving(false);
@@ -425,7 +427,7 @@ function Hpub() {
     setSaving(true);
     try {
       await axios.put('http://localhost:5005/listings/unpublish/' + id, {}, {
-        headers: { Authorization: `Bearer ${token}`}
+        headers: { Authorization: `Bearer ${token}` }
       });
       alert('Unpublished!');
       setSaving(false);
@@ -433,7 +435,7 @@ function Hpub() {
     } catch (err) {
       console.log(err);
       alert((err && err.response && err.response.data && err.response.data.error) || 'Unpublish failed');
-    } 
+    }
   }
 
   return (
@@ -450,15 +452,15 @@ function Hpub() {
           return (
             <div className={style_list.date_line} key={i}>
               <h3>Start:</h3>
-              <input type="date" value={r.start} onChange={function (e) { changeStart(i, e.target.value); }}/>
+              <input type="date" value={r.start} onChange={function (e) { changeStart(i, e.target.value); }} />
               <h3>End:</h3>
-              <input type="date" value={r.end} onChange={function (e) { changeEnd(i, e.target.value); }}/>
+              <input type="date" value={r.end} onChange={function (e) { changeEnd(i, e.target.value); }} />
               <button type="button" onClick={function () { removeRange(i); }}>Remove</button>
             </div>
           );
         })}
       </div>
-      
+
       <div className={style_list.publish_low}>
         <div className={style_list.public_low_left}>
           <button className={style_list.low_back} type="button" onClick={function () { navigate('/Host_listings'); }}>Back</button>
@@ -470,182 +472,182 @@ function Hpub() {
   );
 }
 
-function Hbook(){
-    const navigate = useNavigate();
-    const token = localStorage.getItem('token') || '';
-    const { id } = useParams();
-    const[allbook,setallbook] = useState([])
-    const[allbookacp,setallbookacp] = useState([])
-    const [statuschange,setstatuschange] = useState(0)
-    const [inf,setinf] = useState('')
-    const[allaccept,setallaccept] = useState([])
-    var num=0;
-    function onlineDuration(postedOn) {
-      if (!postedOn) return '';
+function Hbook() {
+  const navigate = useNavigate();
+  const token = localStorage.getItem('token') || '';
+  const { id } = useParams();
+  const [allbook, setallbook] = useState([])
+  const [allbookacp, setallbookacp] = useState([])
+  const [statuschange, setstatuschange] = useState(0)
+  const [inf, setinf] = useState('')
+  const [allaccept, setallaccept] = useState([])
+  var num = 0;
+  function onlineDuration(postedOn) {
+    if (!postedOn) return '';
 
-      const posted = new Date(postedOn);
-      const now = new Date();
+    const posted = new Date(postedOn);
+    const now = new Date();
 
-      const diffMs = now.getTime() - posted.getTime();
-      if (diffMs <= 0) return 'Just now';
+    const diffMs = now.getTime() - posted.getTime();
+    if (diffMs <= 0) return 'Just now';
 
-      const dayMs = 1000 * 60 * 60 * 24;
-      const hourMs = 1000 * 60 * 60;
+    const dayMs = 1000 * 60 * 60 * 24;
+    const hourMs = 1000 * 60 * 60;
 
-      const days = Math.floor(diffMs / dayMs);
-      const hours = Math.floor((diffMs % dayMs) / hourMs);
+    const days = Math.floor(diffMs / dayMs);
+    const hours = Math.floor((diffMs % dayMs) / hourMs);
 
-      if (days === 0 && hours === 0) {
-        return 'Just now';
-      } else if (days === 0) {
-        return hours + (hours === 1 ? ' hour' : ' hours');
-      } else if (hours === 0) {
-        return days + (days === 1 ? ' day' : ' days');
-      } else {
-        return (
-          days + (days === 1 ? ' day ' : ' days ') +
-          hours + (hours === 1 ? ' hour' : ' hours')
-        );
+    if (days === 0 && hours === 0) {
+      return 'Just now';
+    } else if (days === 0) {
+      return hours + (hours === 1 ? ' hour' : ' hours');
+    } else if (hours === 0) {
+      return days + (days === 1 ? ' day' : ' days');
+    } else {
+      return (
+        days + (days === 1 ? ' day ' : ' days ') +
+        hours + (hours === 1 ? ' hour' : ' hours')
+      );
+    }
+  }
+  function countBookedDaysThisYear() {
+    const year = new Date().getFullYear();
+    var days = 0;
+
+    for (var i = 0; i < allaccept.length; i++) {
+      var b = allaccept[i];
+      var start = new Date(b.dateRange[0].start);
+      var end = new Date(b.dateRange[0].end);
+
+      //current year booking
+      if (start.getFullYear() === year || end.getFullYear() === year) {
+        var diff = end.getTime() - start.getTime();
+        var d = Math.ceil(diff / (1000 * 60 * 60 * 24));
+        if (d < 1) d = 1;
+        days += d;
       }
     }
-    function countBookedDaysThisYear() {
-      const year = new Date().getFullYear();
-      var days = 0;
+    return days;
+  }
+  function countProfitThisYear() {
+    const year = new Date().getFullYear();
+    var total = 0;
 
-      for (var i = 0; i < allaccept.length; i++) {
-        var b = allaccept[i];
-        var start = new Date(b.dateRange[0].start);
-        var end = new Date(b.dateRange[0].end);
+    for (var i = 0; i < allaccept.length; i++) {
+      var b = allaccept[i];
+      var start = new Date(b.dateRange[0].start);
 
-       //current year booking
-        if (start.getFullYear() === year || end.getFullYear() === year) {
-          var diff = end.getTime() - start.getTime();
-          var d = Math.ceil(diff / (1000 * 60 * 60 * 24));
-          if (d < 1) d = 1;
-          days += d;
-        }
+      if (start.getFullYear() === year) {
+        total += Number(b.totalPrice);
       }
-      return days;
     }
-    function countProfitThisYear() {
-      const year = new Date().getFullYear();
-      var total = 0;
+    return total;
+  }
+  function rangesOverlap(aStart, aEnd, bStart, bEnd) {
+    const s1 = new Date(aStart);
+    const e1 = new Date(aEnd);
+    const s2 = new Date(bStart);
+    const e2 = new Date(bEnd);
 
-      for (var i = 0; i < allaccept.length; i++) {
-        var b = allaccept[i];
-        var start = new Date(b.dateRange[0].start);
+    return s1 < e2 && s2 < e1;
+  }
 
-        if (start.getFullYear() === year) {
-          total += Number(b.totalPrice);
-        }
+  function hasOverlapWithAccepted(booking, allBookings) {
+    if (!booking.dateRange || booking.dateRange.length === 0) return false;
+
+    const s = booking.dateRange[0].start;
+    const e = booking.dateRange[0].end;
+
+    return allBookings.some((b) => {
+      if (b.status !== 'accepted') return false;
+      if (!b.dateRange || b.dateRange.length === 0) return false;
+
+      const bs = b.dateRange[0].start;
+      const be = b.dateRange[0].end;
+      return rangesOverlap(s, e, bs, be);
+    });
+  }
+  useEffect(() => {
+    (async () => {
+      try {
+        const res = await axios.get('http://localhost:5005/bookings', { headers: { Authorization: `Bearer ${token}` }, });
+        const allbooking = (res.data.bookings || []).filter((item) => item.listingId === id)
+        const bookingstatus = allbooking.filter((item) => item.status != 'accepted' && item.status != 'declined')
+        const allacc = allbooking.filter((item) => item.status == 'accepted')
+        setallbook(bookingstatus);
+        setallbookacp(allbooking)
+        setallaccept(allacc)
+        // add some logic!!!! filter all repeat date amd others
+
+        const response = await axios.get(`http://localhost:5005/listings/${id}`);
+        const all = response.data?.listing || {};
+        setinf(all)
+
+      } catch (err) {
+        console.log(err);
+        alert(err.response?.data?.error || 'Loading information failed');
       }
-      return total;
+    })();
+  }, [statuschange]);
+  async function acceptBooking(bookingId) {
+    try {
+      const response = await axios.put(`http://localhost:5005/bookings/accept/${bookingId}`, {}, { headers: { Authorization: `Bearer ${token}` }, });
+      alert('Accept!');
+      setstatuschange(prev => prev + 1)
+    } catch (err) {
+      console.log(err);
+      alert(err.response?.data?.error || 'Loading information failed');
     }
-    function rangesOverlap(aStart, aEnd, bStart, bEnd) {
-      const s1 = new Date(aStart);
-      const e1 = new Date(aEnd);
-      const s2 = new Date(bStart);
-      const e2 = new Date(bEnd);
-
-      return s1 < e2 && s2 < e1;
+  }
+  async function declineBooking(bookingId) {
+    try {
+      const response = await axios.put(`http://localhost:5005/bookings/decline/${bookingId}`, {}, { headers: { Authorization: `Bearer ${token}` }, });
+      alert('Decline!');
+      setstatuschange(prev => prev + 1)
+    } catch (err) {
+      console.log(err);
+      alert(err.response?.data?.error || 'Loading information failed');
     }
-
-    function hasOverlapWithAccepted(booking, allBookings) {
-      if (!booking.dateRange || booking.dateRange.length === 0) return false;
-
-      const s = booking.dateRange[0].start;
-      const e = booking.dateRange[0].end;
-
-      return allBookings.some((b) => {
-        if (b.status !== 'accepted') return false;
-        if (!b.dateRange || b.dateRange.length === 0) return false;
-
-        const bs = b.dateRange[0].start;
-        const be = b.dateRange[0].end;
-        return rangesOverlap(s, e, bs, be);
-      });
-    }
-    useEffect(() => {
-        (async () => {
-        try {
-            const res = await axios.get('http://localhost:5005/bookings',{headers: { Authorization: `Bearer ${token}` },});
-            const allbooking = (res.data.bookings || []).filter((item) => item.listingId === id)
-            const bookingstatus = allbooking.filter((item) => item.status != 'accepted' && item.status != 'declined')
-            const allacc = allbooking.filter((item) => item.status == 'accepted')
-            setallbook(bookingstatus);
-            setallbookacp(allbooking)
-            setallaccept(allacc)
-            // add some logic!!!! filter all repeat date amd others
-
-            const response = await axios.get(`http://localhost:5005/listings/${id}`);
-            const all = response.data?.listing || {};
-            setinf(all)
-                
-        } catch (err) {
-            console.log(err);
-            alert(err.response?.data?.error || 'Loading information failed');
-        } 
-        })();
-    }, [statuschange]);
-    async function acceptBooking(bookingId) {
-        try {
-            const response = await axios.put(`http://localhost:5005/bookings/accept/${bookingId}`,{},{headers: { Authorization: `Bearer ${token}` },});
-            alert('Accept!');
-            setstatuschange(prev => prev + 1)
-        } catch (err) {
-            console.log(err);
-            alert(err.response?.data?.error || 'Loading information failed');
-        } 
-    }
-    async function declineBooking(bookingId) {
-        try {
-            const response = await axios.put(`http://localhost:5005/bookings/decline/${bookingId}`,{},{headers: { Authorization: `Bearer ${token}` },});
-            alert('Decline!');
-            setstatuschange(prev => prev + 1)
-        } catch (err) {
-            console.log(err);
-            alert(err.response?.data?.error || 'Loading information failed');
-        } 
-    }
-    console.log('allbooking',allbook)
-    console.log("all accept",allbookacp)
-    console.log("listing information:",inf)
-    return(
-      <div className={style_list.bk_wrap}>
-        <div className={style_list.bk_header}>
-          <button className={style_list.bk_btn} onClick={() => navigate('/Host_listings')}>Back</button>
+  }
+  console.log('allbooking', allbook)
+  console.log("all accept", allbookacp)
+  console.log("listing information:", inf)
+  return (
+    <div className={style_list.bk_wrap}>
+      <div className={style_list.bk_header}>
+        <button className={style_list.bk_btn} onClick={() => navigate('/Host_listings')}>Back</button>
+      </div>
+      <h1 className={style_list.bk_title}>Booking Overview</h1>
+      <div className={style_list.bk_inf}>
+        <div>
+          <b>The listing been up online:</b>{' '}{onlineDuration(inf.postedOn)}
         </div>
-        <h1 className={style_list.bk_title}>Booking Overview</h1>
-        <div className={style_list.bk_inf}>
-          <div>
-            <b>The listing been up online:</b>{' '}{onlineDuration(inf.postedOn)}
-          </div>
-          <div>
-            <b>Days booked this year:</b> {countBookedDaysThisYear()}
-          </div>
-          <div>
-            <b>Total profit this year:</b> ${countProfitThisYear()}
-          </div>
+        <div>
+          <b>Days booked this year:</b> {countBookedDaysThisYear()}
         </div>
-        <div className={style_list.bk_his}>
-          <h2>History :</h2>
-          {allbookacp.length>0?allbookacp.map(item => (
-            <div key={item.id} className={style_list.bk_row}>
-              <div className={style_list.bk_name}>Name: {item.owner}</div>
-              <div className={style_list.bk_date}>Date: {item.dateRange[0].start} to {item.dateRange[0].end}</div>
-              <div className={style_list.bk_price}>Total price: {item.totalPrice}</div>
-              <div className={style_list.bk_status}>Status:{item.status}</div>
-              {/* <button onClick={function () { declineBooking(item.id); }}>decline</button> */}
-              {/* //accept cannot change to decline */}
-            </div>
-          )):<div>No accept</div>}
+        <div>
+          <b>Total profit this year:</b> ${countProfitThisYear()}
         </div>
-        <div className={style_list.bk_con}>
-          <h2>Booking confirm:</h2>
-          {allbook.map(item => {
-            const conflict = hasOverlapWithAccepted(item, allbookacp);
+      </div>
+      <div className={style_list.bk_his}>
+        <h2>History :</h2>
+        {allbookacp.length > 0 ? allbookacp.map(item => (
+          <div key={item.id} className={style_list.bk_row}>
+            <div className={style_list.bk_name}>Name: {item.owner}</div>
+            <div className={style_list.bk_date}>Date: {item.dateRange[0].start} to {item.dateRange[0].end}</div>
+            <div className={style_list.bk_price}>Total price: {item.totalPrice}</div>
+            <div className={style_list.bk_status}>Status:{item.status}</div>
+            {/* <button onClick={function () { declineBooking(item.id); }}>decline</button> */}
+            {/* //accept cannot change to decline */}
+          </div>
+        )) : <div>No accept</div>}
+      </div>
+      <div className={style_list.bk_con}>
+        <h2>Booking confirm:</h2>
+        {allbook.map(item => {
+          const conflict = hasOverlapWithAccepted(item, allbookacp);
 
-            return (
+          return (
             <div key={item.id} className={style_list.bk_row}>
               <div className={style_list.bk_name}>Name: {item.owner}</div>
               <div className={style_list.bk_date}>Date: {item.dateRange[0].start} to {item.dateRange[0].end}</div>
@@ -660,10 +662,11 @@ function Hbook(){
                 <button className={style_list.bk_btn_decline} onClick={function () { declineBooking(item.id); }}>decline</button>
               </div>
             </div>
-          )})}
-        </div>
+          )
+        })}
       </div>
-    )
+    </div>
+  )
 }
 
 //SVG rating
@@ -678,123 +681,124 @@ function getAverageRating(reviews) {
 }
 
 
-function Hostlist(){
-    const [hlist,sethlist] = useState([])
-    const [hid,sethid] = useState([])
-    const navigate = useNavigate();
-    const [refresh,setrefresh] = useState('')
-    const myEmail = localStorage.getItem('email') || '';
-    const [profits, setProfits] = useState(new Array(31).fill(0));
-    useEffect(() => {
-        (async () => {
-        try {
-                const response = await axios.get('http://localhost:5005/listings',{});
-                // console.log("myemail",myEmail)
-                // console.log(response.data.listings)
-                const host = (response.data.listings || []).filter(
-                    (item) => item.owner === myEmail)
-                const id = host.map(item => item.id);
-                // console.log("id",id);
-                
-                const details = await Promise.all(
-                id.map(async (listingId) => {
-                    const d = await axios.get(`http://localhost:5005/listings/${listingId}`);
-                    const full = d.data?.listing || d.data || {};
-                    full.id = listingId;
-                    return full;
-                })
-                );
-                sethlist(details);
-                console.log("details",details)
-
-                //2.6.2
-                const token = localStorage.getItem('token') || '';
-                if (token && id.length > 0) {
-                  const res = await axios.get('http://localhost:5005/bookings', {
-                    headers: { Authorization: `Bearer ${token}` },
-                  });
-                  const hostIds = host.map(item => String(item.id));
-                  const allBookings = res.data.bookings || [];
-
-                 // status = 'accepted'
-                  const hostBookings = allBookings.filter(function (b) {
-                    return hostIds.indexOf(String(b.listingId)) !== -1 && b.status === 'accepted';
-                  });
-
-                  const now = new Date();
-                  const msPerDay = 1000 * 60 * 60 * 24;
-
-                  var arr = [];
-                  for (var i = 0; i <= 30; i++) {
-                    arr.push(0);   
-                  }
-
-                  for (var j = 0; j < hostBookings.length; j++) {
-                    var bk = hostBookings[j];
-                    if (!bk.dateRange || bk.dateRange.length === 0) continue;
-
-                    var s = new Date(bk.dateRange[0].start);
-                    var e = new Date(bk.dateRange[0].end);
-
-                    var diff = e.getTime() - s.getTime();
-                    var nights = Math.ceil(diff / msPerDay);
-                    if (nights < 1) nights = 1;
-
-            
-                    var perNight = Number(bk.totalPrice) / nights;
-
-                    for (var d = 0; d < nights; d++) {
-                      var oneDay = new Date(s.getTime() + d * msPerDay);
-                      var daysAgo = Math.floor((now.getTime() - oneDay.getTime()) / msPerDay);
-
-                      // 0-30
-                      if (daysAgo >= 0 && daysAgo <= 30) {
-                        arr[daysAgo] += perNight;
-                      }
-                    }
-                  }
-
-                  setProfits(arr);
-                  console.log('profits per day (0=today): ', arr);
-
-
-
-                }}
-            catch (error){
-                console.log(error);
-                alert(error.response?.data?.error || 'Something went wrong')
-            }
-        })();
-    }, [refresh]);
-    async function Delete(id){
-        const token = localStorage.getItem('token');
-        try{ 
-            const response = await axios.delete(`http://localhost:5005/listings/${id}`,
-                {
-                    headers: { Authorization: `Bearer ${token}` },
-                }
-            );
-            alert('delete success')
-            setrefresh('true')
-        }catch (error){
-            console.log(error);
-            alert(error.response?.data?.error || 'Something went wrong')
-        }
-    }
-    async function Unpublish(id) {
-      const token = localStorage.getItem('token');
+function Hostlist() {
+  const [hlist, sethlist] = useState([])
+  const [hid, sethid] = useState([])
+  const navigate = useNavigate();
+  const [refresh, setrefresh] = useState('')
+  const myEmail = localStorage.getItem('email') || '';
+  const [profits, setProfits] = useState(new Array(31).fill(0));
+  useEffect(() => {
+    (async () => {
       try {
-        await axios.put('http://localhost:5005/listings/unpublish/' + id, {}, {
-          headers: { Authorization: `Bearer ${token}`}
-        });
-        alert('Unpublished!');
-        setrefresh('true')
-        navigate('/Host_listings');
-      } catch (err) {
-        console.log(err);
-        alert((err && err.response && err.response.data && err.response.data.error) || 'Unpublish failed');
-      } 
+        const response = await axios.get('http://localhost:5005/listings', {});
+        // console.log("myemail",myEmail)
+        // console.log(response.data.listings)
+        const host = (response.data.listings || []).filter(
+          (item) => item.owner === myEmail)
+        const id = host.map(item => item.id);
+        // console.log("id",id);
+
+        const details = await Promise.all(
+          id.map(async (listingId) => {
+            const d = await axios.get(`http://localhost:5005/listings/${listingId}`);
+            const full = d.data?.listing || d.data || {};
+            full.id = listingId;
+            return full;
+          })
+        );
+        sethlist(details);
+        console.log("details", details)
+
+        //2.6.2
+        const token = localStorage.getItem('token') || '';
+        if (token && id.length > 0) {
+          const res = await axios.get('http://localhost:5005/bookings', {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          const hostIds = host.map(item => String(item.id));
+          const allBookings = res.data.bookings || [];
+
+          // status = 'accepted'
+          const hostBookings = allBookings.filter(function (b) {
+            return hostIds.indexOf(String(b.listingId)) !== -1 && b.status === 'accepted';
+          });
+
+          const now = new Date();
+          const msPerDay = 1000 * 60 * 60 * 24;
+
+          var arr = [];
+          for (var i = 0; i <= 30; i++) {
+            arr.push(0);
+          }
+
+          for (var j = 0; j < hostBookings.length; j++) {
+            var bk = hostBookings[j];
+            if (!bk.dateRange || bk.dateRange.length === 0) continue;
+
+            var s = new Date(bk.dateRange[0].start);
+            var e = new Date(bk.dateRange[0].end);
+
+            var diff = e.getTime() - s.getTime();
+            var nights = Math.ceil(diff / msPerDay);
+            if (nights < 1) nights = 1;
+
+
+            var perNight = Number(bk.totalPrice) / nights;
+
+            for (var d = 0; d < nights; d++) {
+              var oneDay = new Date(s.getTime() + d * msPerDay);
+              var daysAgo = Math.floor((now.getTime() - oneDay.getTime()) / msPerDay);
+
+              // 0-30
+              if (daysAgo >= 0 && daysAgo <= 30) {
+                arr[daysAgo] += perNight;
+              }
+            }
+          }
+
+          setProfits(arr);
+          console.log('profits per day (0=today): ', arr);
+
+
+
+        }
+      }
+      catch (error) {
+        console.log(error);
+        alert(error.response?.data?.error || 'Something went wrong')
+      }
+    })();
+  }, [refresh]);
+  async function Delete(id) {
+    const token = localStorage.getItem('token');
+    try {
+      const response = await axios.delete(`http://localhost:5005/listings/${id}`,
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
+      alert('delete success')
+      setrefresh('true')
+    } catch (error) {
+      console.log(error);
+      alert(error.response?.data?.error || 'Something went wrong')
     }
+  }
+  async function Unpublish(id) {
+    const token = localStorage.getItem('token');
+    try {
+      await axios.put('http://localhost:5005/listings/unpublish/' + id, {}, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      alert('Unpublished!');
+      setrefresh('true')
+      navigate('/Host_listings');
+    } catch (err) {
+      console.log(err);
+      alert((err && err.response && err.response.data && err.response.data.error) || 'Unpublish failed');
+    }
+  }
   var daysAxis = [];
   for (var i = 0; i <= 30; i++) {
     daysAxis.push(i);
@@ -802,8 +806,8 @@ function Hostlist(){
   return (
     <div className={style_list.list_total}>
       <div className={style_list.choose_list}>
-        <button  onClick={() => navigate('/Host_listings')}>host list</button>|
-        <button  onClick={() => navigate('/All_listings')}>all list</button>
+        <button onClick={() => navigate('/Host_listings')}>host list</button>|
+        <button onClick={() => navigate('/All_listings')}>all list</button>
       </div>
       <section className={style_list.profitFrame}>
         <header className={style_list.profitFrameHead}>
@@ -829,132 +833,134 @@ function Hostlist(){
       <div className={style_list.homepage}>
         {hlist.map(item => {
           const avg = getAverageRating(item.reviews);
-          return(
-          <div key={item.id} className={style_list.each_item}>
-            <h3>{item.title}</h3>
-            <div><b>Property type:</b> {item.metadata.propertyType}</div>
-            <div><b>Beds number/Beds Type:</b> {item.metadata.beds} / {item.metadata.type}</div>
-            <div><b>Bathrooms number:</b> {item.metadata.bathrooms}</div>
-            <div><b>Price(per night):</b> ${item.price}</div>
-            {/* <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div> */}
-            <div className={style_list.box}>
-              {item.thumbnail && (
-                <img src={item.thumbnail} alt={item.title} />
-              )}
-            </div>
-            <div style={{ margin: '6px 0' }}>
-              <b>Rating:</b>{" "}
-              {item.reviews.length > 0 ? (
-                <>
-                  <Rating
-                    style={{ maxWidth: 120 }}
-                    value={avg}
-                    readOnly
-                  />
-                  <span style={{ marginLeft: 4 }}>
-                    {avg.toFixed(1)} / 5
-                  </span>
-                </>
-              ) : (
-                "No rating yet"
-              )}
-            </div>
+          return (
+            <div key={item.id} className={style_list.each_item}>
+              <h3>{item.title}</h3>
+              <div><b>Property type:</b> {item.metadata.propertyType}</div>
+              <div><b>Beds number/Beds Type:</b> {item.metadata.beds} / {item.metadata.type}</div>
+              <div><b>Bathrooms number:</b> {item.metadata.bathrooms}</div>
+              <div><b>Price(per night):</b> ${item.price}</div>
+              {/* <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div> */}
+              <div className={style_list.box}>
+                {item.thumbnail && (
+                  <img src={item.thumbnail} alt={item.title} />
+                )}
+              </div>
+              <div style={{ margin: '6px 0' }}>
+                <b>Rating:</b>{" "}
+                {item.reviews.length > 0 ? (
+                  <>
+                    <Rating
+                      style={{ maxWidth: 120 }}
+                      value={avg}
+                      readOnly
+                    />
+                    <span style={{ marginLeft: 4 }}>
+                      {avg.toFixed(1)} / 5
+                    </span>
+                  </>
+                ) : (
+                  "No rating yet"
+                )}
+              </div>
 
-            <div><b>Total reviews:</b> {item.reviews.length}</div>
-            <div className={style_list.total_btn}>
-              <div className={style_list.delete_edit_button}>
-                <button className={style_list.edit_btn} onClick={() => navigate(`/Host_listings/${item.id}/edit`)} >Edit</button>
-                <button className={style_list.delete_btn} onClick={() => Delete(item.id)} >Delete</button>
-              </div>
-              <div className={style_list.other_button}>
-                <button onClick={() => navigate(`/Host_listings/${item.id}/publish`)} >Publish setting</button>
-                <button onClick={() => Unpublish(item.id)} >Unpublish</button>
-                <button onClick={() => navigate(`/Host_listings/${item.id}/bookstatus`)} >Booking confirm</button>
+              <div><b>Total reviews:</b> {item.reviews.length}</div>
+              <div className={style_list.total_btn}>
+                <div className={style_list.delete_edit_button}>
+                  <button className={style_list.edit_btn} onClick={() => navigate(`/Host_listings/${item.id}/edit`)} >Edit</button>
+                  <button className={style_list.delete_btn} onClick={() => Delete(item.id)} >Delete</button>
+                </div>
+                <div className={style_list.other_button}>
+                  <button onClick={() => navigate(`/Host_listings/${item.id}/publish`)} >Publish setting</button>
+                  <button onClick={() => Unpublish(item.id)} >Unpublish</button>
+                  <button onClick={() => navigate(`/Host_listings/${item.id}/bookstatus`)} >Booking confirm</button>
+                </div>
               </div>
             </div>
-          </div>
-)})}
+          )
+        })}
       </div>
     </div>
   );
 }
 
-function Alllist(){
-    const [alist,setalist] = useState([])
-    const navigate = useNavigate();
-    const myEmail = localStorage.getItem('email') || '';
-    useEffect(() => {
+function Alllist() {
+  const [alist, setalist] = useState([])
+  const navigate = useNavigate();
+  const myEmail = localStorage.getItem('email') || '';
+  useEffect(() => {
     (async () => {
       try {
-            const response = await axios.get('http://localhost:5005/listings',{});
-            const all = response.data.listings
+        const response = await axios.get('http://localhost:5005/listings', {});
+        const all = response.data.listings
 
-            const id = all.map(item => item.id);
-                // console.log("id",id);
-            
-            const details = await Promise.all(
-            id.map(async (listingId) => {
-                const d = await axios.get(`http://localhost:5005/listings/${listingId}`);
-                const full = d.data?.listing || d.data || {};
-                full.id = listingId;
-                return full;
-            })
-            );
-            setalist(details);
-            console.log("details",details)
-            }
-        catch (error){
-            console.log(error);
-            alert(error.response?.data?.error || 'Something went wrong')
-        }
+        const id = all.map(item => item.id);
+        // console.log("id",id);
+
+        const details = await Promise.all(
+          id.map(async (listingId) => {
+            const d = await axios.get(`http://localhost:5005/listings/${listingId}`);
+            const full = d.data?.listing || d.data || {};
+            full.id = listingId;
+            return full;
+          })
+        );
+        setalist(details);
+        console.log("details", details)
+      }
+      catch (error) {
+        console.log(error);
+        alert(error.response?.data?.error || 'Something went wrong')
+      }
     })();
   }, []);
   return (
     <div className={style_list.list_total}>
       <div className={style_list.choose_list}>
-        <button  onClick={() => navigate('/Host_listings')}>host list</button>|
-        <button  onClick={() => navigate('/All_listings')}>all list</button>
+        <button onClick={() => navigate('/Host_listings')}>host list</button>|
+        <button onClick={() => navigate('/All_listings')}>all list</button>
       </div>
       <h2>All Listings</h2>
       <div className={style_list.homepage}>
         {alist.map(item => {
           const avg = getAverageRating(item.reviews);
-        return (
-          <div key={item.id} className={style_list.each_item}>
-            <h3>{item.title}</h3>
-            <div><b>Property type:</b> {item.metadata.propertyType}</div>
-            <div><b>Beds number/Beds Type:</b> {item.metadata.beds} / {item.metadata.type}</div>
-            <div><b>Bathrooms number:</b> {item.metadata.bathrooms}</div>
-            <div><b>Price(per night):</b> ${item.price}</div>
-            {/* <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div> */}
-            <div className={style_list.box}>
-              {item.thumbnail && (
-                <img src={item.thumbnail} alt={item.title}  />
-              )}
+          return (
+            <div key={item.id} className={style_list.each_item}>
+              <h3>{item.title}</h3>
+              <div><b>Property type:</b> {item.metadata.propertyType}</div>
+              <div><b>Beds number/Beds Type:</b> {item.metadata.beds} / {item.metadata.type}</div>
+              <div><b>Bathrooms number:</b> {item.metadata.bathrooms}</div>
+              <div><b>Price(per night):</b> ${item.price}</div>
+              {/* <div><b>Address:</b> {item.address.street}, {item.address.city}, {item.address.country}</div> */}
+              <div className={style_list.box}>
+                {item.thumbnail && (
+                  <img src={item.thumbnail} alt={item.title} />
+                )}
+              </div>
+              <div style={{ margin: '6px 0' }}>
+                <b>Rating:</b>{" "}
+                {item.reviews.length > 0 ? (
+                  <>
+                    <Rating
+                      style={{ maxWidth: 120 }}
+                      value={avg}
+                      readOnly
+                    />
+                    <span style={{ marginLeft: 4 }}>
+                      {avg.toFixed(1)} / 5
+                    </span>
+                  </>
+                ) : (
+                  "No rating yet"
+                )}
+              </div>
+              <div><b>Total reviews:</b> {item.reviews.length}</div>
             </div>
-            <div style={{ margin: '6px 0' }}>
-              <b>Rating:</b>{" "}
-              {item.reviews.length > 0 ? (
-                <>
-                  <Rating
-                    style={{ maxWidth: 120 }}
-                    value={avg}
-                    readOnly
-                  />
-                  <span style={{ marginLeft: 4 }}>
-                    {avg.toFixed(1)} / 5
-                  </span>
-                </>
-              ) : (
-                "No rating yet"
-              )}
-            </div>
-            <div><b>Total reviews:</b> {item.reviews.length}</div>
-          </div>
-        )})}
+          )
+        })}
       </div>
     </div>
   );
 }
 
-export  {Hostlist,Alllist,Hcreate,Hedit,Hpub,Hbook}
+export { Hostlist, Alllist, Hcreate, Hedit, Hpub, Hbook }
