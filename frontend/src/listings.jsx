@@ -546,7 +546,7 @@ function getAverageRating(reviews) {
 
   let sum = 0;
   for (let i = 0; i < reviews.length; i++) {
-    sum += Number(reviews[i].rating ?? reviews[i].score ?? 0)/2;
+    sum += Number(reviews[i].rating ?? reviews[i].score ?? 0);
   }
   return sum / reviews.length;
 }

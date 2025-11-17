@@ -308,6 +308,9 @@ function Hdetail() {
         if (!score || !comment) {
             alert('Please fill in score and comment.');
             return;
+        }else if(score>5){
+            alert('Please fill score range 0-5');
+            return;
         }
         try{
             const body={
@@ -366,7 +369,7 @@ function Hdetail() {
 
                 {Array.isArray(inf.reviews) && inf.reviews.map((rv, idx) => (
                 <div key={idx} >
-                    <div><b>Score:</b> {rv.score ?? rv.rating ?? 0}</div>
+                    <div><b>Score(0-5):</b> {rv.score ?? rv.rating ?? 0}</div>
                     <div><b>Comment:</b> {rv.comment || ''}</div>
                 </div>
                 ))}
@@ -446,7 +449,7 @@ function Hdetail() {
                 <div className={style_list.review_form}>
                     <form onSubmit={submitReview}>
                         <div className={style_list.review_fields}>
-                            <div>Score: <input type='number' onChange={(e) => setscore(e.target.value)} /></div>
+                            <div>Score(0-5): <input type='number' onChange={(e) => setscore(e.target.value)} /></div>
                             <div>Comment: <input onChange={(e) => setcomment(e.target.value)} /></div>
                         </div>
                         <button type='submit'>post</button>
