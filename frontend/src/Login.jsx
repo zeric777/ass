@@ -6,29 +6,29 @@ import axios from 'axios'
 import style from './App.module.css'
 
 function Login(prop) {
-     const [email, setEmail] = React.useState('');
-     const [password, setPassword] = React.useState('');
-     const navigate = useNavigate();
-     const submit = async(e)=>{
+    const [email, setEmail] = React.useState('');
+    const [password, setPassword] = React.useState('');
+    const navigate = useNavigate();
+    const submit = async (e) => {
         e.preventDefault();
-        console.log("email:",email,"password",password)
+        console.log("email:", email, "password", password)
         try {
-            const response = await axios.post('http://localhost:5005/user/auth/login',{
-                    email,
-                    password,
-                });
+            const response = await axios.post('http://localhost:5005/user/auth/login', {
+                email,
+                password,
+            });
             console.log(response)
-            localStorage.setItem('token',response.data.token);
+            localStorage.setItem('token', response.data.token);
             localStorage.setItem('email', email);
             prop.setToken(response.data.token);
             navigate('/Dashboard')
-            }catch (error){
+        } catch (error) {
             console.log(error);
             alert(error.response?.data?.error || 'Something went wrong')
         }
-        
-     }
-    return(
+
+    }
+    return (
         <div className={style.login}>
             <form onSubmit={submit} className={style.form_style}>
                 <a className={style.word_style}>Welcome to Airbrb!</a>
