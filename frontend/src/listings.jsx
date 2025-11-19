@@ -867,8 +867,8 @@ function Hostlist() {
               <div className={style_list.ratingWrap} onMouseEnter={() => sethoverid(item.id)} onMouseLeave={(e) => {
                 if (!e.currentTarget.contains(e.relatedTarget)) {
                   sethoverid(null);
-                  }
-                }}>
+                }
+              }}>
                 <b>Rating:</b>{" "}
                 {item.reviews.length > 0 ? (
                   <>
@@ -998,8 +998,8 @@ function Alllist() {
               <div className={style_list.ratingWrap} onMouseEnter={() => sethoverid(item.id)} onMouseLeave={(e) => {
                 if (!e.currentTarget.contains(e.relatedTarget)) {
                   sethoverid(null);
-                  }
-                }}>
+                }
+              }}>
                 <b>Rating:</b>{" "}
                 {item.reviews.length > 0 ? (
                   <>
