@@ -1071,8 +1071,9 @@ function getEachRating(reviews) {
 }
 
 function Reviewcomment(){
-  const [alist, setalist] = useState([]);
-  const { id } = useParams();
+  const [alist, setalist] = useState([]);   
+  const { id } = useParams();               
+  const [search] = useSearchParams();       
   const star = Number(search.get('star') || 0);
   const navigate = useNavigate();
   useEffect(() => {
@@ -1089,9 +1090,60 @@ function Reviewcomment(){
       }
     })();
   }, [id]);
+  const cur = alist.find(x => String(x.id) === String(id));
+  const reviews = Array.isArray(cur?.reviews) ? cur.reviews : [];
+  const counts = getEachRating(reviews);
+  const total = counts.reduce((a,b)=>a+b,0) || 1;
+  const pct = counts.map(c => Math.round((c*100)/total));
+  const avg = getAverageRating(reviews);
+  const filtered = (star>=1 && star<=5)
+    ? reviews.filter(rv => Number(rv.rating ?? rv.score ?? 0) === star)
+    : reviews;
   return (
-    <div>
-
+    <div className={style_list.comment_page}>
+      <button onClick={() => navigate(-1)}>Back</button>
+      <div className={style_list.rating_page}>
+        <div className={style_list.each_rating}>
+          {avg.toFixed(1)} / 5 · {total} review{total>1?'s':''}
+        </div>
+        <div className={style_list.rating}>
+          {[5,4,3,2,1].map(s => {
+            const idx = s - 1;
+            return (
+              <div
+                key={s}
+                className={style_list.rating_each}
+                onClick={() => navigate(`/reviews/${id}?star=${s}`)}
+                role="button"
+                tabIndex={0}
+              >
+                <div>{s}★</div>
+                <div className={style_list.rating_bar}>
+                  <div
+                    className={style_list.rating_fill}
+                    style={{ width: `${pct[idx]}%` }}
+                    aria-label={`${s} stars ${pct[idx]}%`}
+                  />
+                </div>
+                <div>{counts[idx]}</div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      <h2>{cur?.title || 'Listing'}</h2>
+      <div className={style_list.review_list}>
+        {filtered.length === 0 ? (
+          <div>No reviews for this rating yet.</div>
+        ) : (
+          filtered.map((rv, idx) => (
+            <div key={idx} className={style_list.review_each}>
+              <div><b>Score(0-5):</b> {rv.score ?? rv.rating ?? 0}</div>
+              <div><b>Comment:</b> {rv.comment || ''}</div>
+            </div>
+          ))
+        )}
+      </div>
     </div>
   );
 }

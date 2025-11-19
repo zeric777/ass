@@ -978,6 +978,13 @@
   position: relative;
   display: inline-block;
 }
+.rating_page{
+    right: 0;
+    width: 240px;
+    background: #e4f0ff;
+    color: #061a39;
+    padding: 15px;
+}
 /*mobile*/
 @media(max-width:600px){
     /*title*/

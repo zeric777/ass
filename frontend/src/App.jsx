@@ -6,7 +6,7 @@ import style_tit from './App.module.css'
 import Login from "./Login.jsx"
 import Register from './Register.jsx';
 import Dashboard from './Dashboard.jsx';
-import { Hostlist, Alllist, Hcreate, Hedit, Hpub, Hbook } from './listings.jsx';
+import { Hostlist, Alllist, Hcreate, Hedit, Hpub, Hbook, Reviewcomment} from './listings.jsx';
 import { Homelist, Hdetail } from './Homepage.jsx'
 
 
