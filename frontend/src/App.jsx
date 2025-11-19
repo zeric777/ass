@@ -71,6 +71,7 @@ function App() {
         <Route path="/Host_listings/:id/edit" element={<Hedit />} />
         <Route path="/Host_listings/:id/publish" element={<Hpub />} />
         <Route path="/Host_listings/:id/bookstatus" element={<Hbook />} />
+        <Route path="/reviews/:id" element={<Reviewcomment />} />
 
       </Routes>
 

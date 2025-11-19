@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, useNavigate, useParams } from "react-router-dom"
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom"
 import { BarChart } from '@mui/x-charts/BarChart';
 import axios from 'axios'
 import style_list from './App.module.css'
@@ -896,7 +896,9 @@ function Hostlist() {
                             </div>
                             <div className={style_list.rating}>
                               {rows.map(r => (
-                                <div key={r.star} className={style_list.rating_each}>
+                                <div key={r.star} className={style_list.rating_each} onClick={() => navigate(`/reviews/${item.id}?star=${r.star}`)}
+                                  role="button"
+                                  tabIndex={0}>
                                   <div>
                                     {r.star}★
                                   </div>
@@ -1025,7 +1027,9 @@ function Alllist() {
                             </div>
                             <div className={style_list.rating}>
                               {rows.map(r => (
-                                <div key={r.star} className={style_list.rating_each}>
+                                <div key={r.star} className={style_list.rating_each} onClick={() => navigate(`/reviews/${item.id}?star=${r.star}`)}
+                                  role="button"
+                                  tabIndex={0}>
                                   <div>
                                     {r.star}★
                                   </div>
@@ -1056,4 +1060,40 @@ function Alllist() {
   );
 }
 
-export { Hostlist, Alllist, Hcreate, Hedit, Hpub, Hbook }
+function getEachRating(reviews) {
+  const ea = [0,0,0,0,0];
+  if (!Array.isArray(reviews)) return ea;
+  for (let i = 0; i < reviews.length; i++) {
+    const v = Number(reviews[i].rating ?? reviews[i].score ?? 0);
+    if (v >= 1 && v <= 5) ea[v - 1]++;
+  }
+  return ea;
+}
+
+function Reviewcomment(){
+  const [alist, setalist] = useState([]);
+  const { id } = useParams();
+  const star = Number(search.get('star') || 0);
+  const navigate = useNavigate();
+  useEffect(() => {
+    (async () => {
+      try {
+        const d = await axios.get(`http://localhost:5005/listings/${id}`);
+        const full = d.data?.listing || d.data || {};
+        full.id = id;
+        setalist([full]); 
+        console.log('detail', full);
+      } catch (error) {
+        console.log(error);
+        alert(error.response?.data?.error || 'Something went wrong');
+      }
+    })();
+  }, [id]);
+  return (
+    <div>
+
+    </div>
+  );
+}
+
+export { Hostlist, Alllist, Hcreate, Hedit, Hpub, Hbook, Reviewcomment}
