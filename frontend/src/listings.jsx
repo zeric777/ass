@@ -904,7 +904,7 @@ function Hostlist() {
                                     <div className={style_list.rating_fill} aria-label={`${r.star} stars ${r.p}%`}/>
                                   </div>
                                   <div>
-                                    {r.count}
+                                    {Number(r.count/all)*100}%
                                   </div>
                                 </div>
                               ))}
@@ -1033,7 +1033,7 @@ function Alllist() {
                                     <div className={style_list.rating_fill} aria-label={`${r.star} stars ${r.p}%`}/>
                                   </div>
                                   <div>
-                                    {r.count}
+                                    {Number(r.count/all)*100}%
                                   </div>
                                 </div>
                               ))}
