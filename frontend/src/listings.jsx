@@ -151,7 +151,7 @@ function Hcreate() {
   return (
     <div className={style_list.create_total}>
       <h2>Create New Listing</h2>
-      <div style={{ marginBottom: '10px' }}>
+      <div >
         <label>
           Import listing from JSON:&nbsp;
           <input
@@ -681,15 +681,30 @@ function getAverageRating(reviews) {
   }
   return sum / reviews.length;
 }
+//get each rating
+function geteachRating(reviews){
+  const null_review = [0,0,0,0,0];
+  if (!reviews || reviews.length === 0) return null_review;
+  
+  let ea = [0,0,0,0,0];
+  for (let i = 0; i < reviews.length; i++) {
+    if (Number(reviews[i].rating ?? reviews[i].score) !== 0){
+      let ra = Number(reviews[i].rating ?? reviews[i].score) - 1;
+      ea[ra]++;
+    }
+  }
+  return ea;
+}
 
 
 function Hostlist() {
   const [hlist, sethlist] = useState([])
   // const [hid, sethid] = useState([])
   const navigate = useNavigate();
-  const [refresh, setrefresh] = useState('')
+  const [refresh, setrefresh] = useState('');
   const myEmail = localStorage.getItem('email') || '';
   const [profits, setProfits] = useState(new Array(31).fill(0));
+  const [hoverid, sethoverid] = useState('');
   useEffect(() => {
     (async () => {
       try {
@@ -849,18 +864,55 @@ function Hostlist() {
                   <img src={item.thumbnail} alt={item.title} />
                 )}
               </div>
-              <div style={{ margin: '6px 0' }}>
+              <div className={style_list.ratingWrap} onMouseEnter={() => sethoverid(item.id)} onMouseLeave={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) {
+                  sethoverid(null);
+                  }
+                }}>
                 <b>Rating:</b>{" "}
                 {item.reviews.length > 0 ? (
                   <>
                     <Rating
-                      style={{ maxWidth: 120 }}
                       value={avg}
                       readOnly
                     />
-                    <span style={{ marginLeft: 4 }}>
-                      {avg.toFixed(1)} / 5
+                    <span >
+                      {avg.toFixed(1)} / 5  
                     </span>
+                    {/*2.4.4hover each rating percent*/}
+                    {hoverid === item.id &&(
+                      (()=>{
+                        const ea = geteachRating(item.reviews);
+                        const all = ea.reduce((a,b) => a+b, 0) || 1;
+                        const pct = ea.map(c => Math.round((c * 100) / all));
+                        const rows = [5,4,3,2,1].map(star => {
+                          const idx = star - 1;
+                          return { star, count: ea[idx], p: pct[idx] };
+                        });
+                        return (
+                          <div className={style_list.each_rating_total}>
+                            <div className={style_list.each_rating}>
+                              {avg.toFixed(1)} / 5 · {all} review{all > 1 ? 's' : ''}
+                            </div>
+                            <div className={style_list.rating}>
+                              {rows.map(r => (
+                                <div key={r.star} className={style_list.rating_each}>
+                                  <div>
+                                    {r.star}★
+                                  </div>
+                                  <div className={style_list.rating_bar}>
+                                    <div className={style_list.rating_fill} aria-label={`${r.star} stars ${r.p}%`}/>
+                                  </div>
+                                  <div>
+                                    {r.count}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        );
+                      })()
+                    )}
                   </>
                 ) : (
                   "No rating yet"
@@ -890,6 +942,7 @@ function Hostlist() {
 function Alllist() {
   const [alist, setalist] = useState([])
   const navigate = useNavigate();
+  const [hoverid, sethoverid] = useState('');
   // const myEmail = localStorage.getItem('email') || '';
   useEffect(() => {
     (async () => {
@@ -940,18 +993,55 @@ function Alllist() {
                   <img src={item.thumbnail} alt={item.title} />
                 )}
               </div>
-              <div style={{ margin: '6px 0' }}>
+              <div className={style_list.ratingWrap} onMouseEnter={() => sethoverid(item.id)} onMouseLeave={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) {
+                  sethoverid(null);
+                  }
+                }}>
                 <b>Rating:</b>{" "}
                 {item.reviews.length > 0 ? (
                   <>
                     <Rating
-                      style={{ maxWidth: 120 }}
                       value={avg}
                       readOnly
                     />
-                    <span style={{ marginLeft: 4 }}>
+                    <span>
                       {avg.toFixed(1)} / 5
                     </span>
+                    {/*2.4.4hover each rating percent*/}
+                    {hoverid === item.id &&(
+                      (()=>{
+                        const ea = geteachRating(item.reviews);
+                        const all = ea.reduce((a,b) => a+b, 0) || 1;
+                        const pct = ea.map(c => Math.round((c * 100) / all));
+                        const rows = [5,4,3,2,1].map(star => {
+                          const idx = star - 1;
+                          return { star, count: ea[idx], p: pct[idx] };
+                        });
+                        return (
+                          <div className={style_list.each_rating_total}>
+                            <div className={style_list.each_rating}>
+                              {avg.toFixed(1)} / 5 · {all} review{all > 1 ? 's' : ''}
+                            </div>
+                            <div className={style_list.rating}>
+                              {rows.map(r => (
+                                <div key={r.star} className={style_list.rating_each}>
+                                  <div>
+                                    {r.star}★
+                                  </div>
+                                  <div className={style_list.rating_bar}>
+                                    <div className={style_list.rating_fill} aria-label={`${r.star} stars ${r.p}%`}/>
+                                  </div>
+                                  <div>
+                                    {r.count}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        );
+                      })()
+                    )}
                   </>
                 ) : (
                   "No rating yet"

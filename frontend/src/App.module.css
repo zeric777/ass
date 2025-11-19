@@ -939,7 +939,45 @@
   font-weight: bold;
   margin-top: 4px;
 }
+/*hover each rating*/
+.each_rating_total{
+    position: absolute;
+    right: 0;
+    width: 240px;
+    background: #e4f0ff;
+    color: #061a39;
+    padding: 15px;
 
+}
+.each_rating{
+    font-size: 12px;
+    color: #04132b;
+    margin-bottom: 6px;
+}
+.rating{
+    display: grid;
+    gap: 6px;
+}
+.rating_each{
+    display: grid;
+    grid-template-columns: 28px 1fr 36px;
+    align-items: center;
+    gap: 8px;
+}
+.rating_bar{
+  height: 8px;
+  background: #cbd5e1;       
+  border-radius: 9999px;
+  overflow: hidden;
+}
+.rating_fill{
+  height: 100%;
+  background: #1e6ae1; 
+}
+.ratingWrap{
+  position: relative;
+  display: inline-block;
+}
 /*mobile*/
 @media(max-width:600px){
     /*title*/
