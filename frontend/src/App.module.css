@@ -985,7 +985,6 @@
     color: #061a39;
     padding: 15px;
 }
-/**/
 /* --- Notifications --- */
 .notiBell {
   position: relative;
@@ -1085,7 +1084,7 @@
   color: #0b57d0; 
 }
 /*mobile*/
-@media(max-width:600px){
+@media(max-width:400px){
     /*title*/
     .title{
         height: 60px;
