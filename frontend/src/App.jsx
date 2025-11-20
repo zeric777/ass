@@ -8,6 +8,10 @@ import Register from './Register.jsx';
 import Dashboard from './Dashboard.jsx';
 import { Hostlist, Alllist, Hcreate, Hedit, Hpub, Hbook, Reviewcomment} from './listings.jsx';
 import { Homelist, Hdetail } from './Homepage.jsx'
+import { NotificationsProvider } from './NotificationsProvider.jsx';
+import { NotificationBell } from './NotificationBell.jsx';
+import { NotificationPanel } from './NotificationPanel.jsx';
+
 
 
 
@@ -15,8 +19,7 @@ import { Homelist, Hdetail } from './Homepage.jsx'
 function App() {
   const [token, setToken] = useState(null);
   useEffect(() => {
-    const lsToken = localStorage.getItem('token');
-    setToken(lsToken);
+    setToken(localStorage.getItem('token'));
   }, []);
   const navigate = useNavigate();
   const logout = async () => {
@@ -37,6 +40,7 @@ function App() {
     }
   }
   return (
+    <NotificationsProvider token={token} email={localStorage.getItem('email') || ''}>
     <div>
       <nav className={style_tit.title}>
         <div className={style_tit.inner_buttonandlink}>
@@ -54,6 +58,7 @@ function App() {
               </>
             )}
           </div>
+          {token && <NotificationBell />}
           {token && (
             <Button variant="contained" onClick={logout} className={style_tit.logoutBtn}>Logout</Button>
           )}
@@ -74,9 +79,10 @@ function App() {
         <Route path="/reviews/:id" element={<Reviewcomment />} />
 
       </Routes>
-
+      <NotificationPanel />
     </div>
-  )
+    </NotificationsProvider>
+  );
 }
 
 export default App
